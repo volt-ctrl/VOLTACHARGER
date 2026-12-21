@@ -71,7 +71,10 @@ function holidayCardHTML(p){
       ${variants ? '<p class="hc-meta">'+variants+'</p>' : ''}
       <p class="hc-price"><span class="hc-current">${now}</span><span class="hc-was">${was}</span></p>
       <p class="hc-avail">${p.availability || 'In stock'}</p>
-      <a class="btn sm hc-buy" href="${href}">Buy Now <i>${icon('arrow')}</i></a>
+      <a class="buy-line hc-buy" href="${href}">
+        <span>BUY NOW</span>
+        <svg class="buy-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+      </a>
     </div>
   </article>`;
 }

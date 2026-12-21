@@ -39,10 +39,10 @@ No new hue was introduced. The glass variables are alpha versions of the existin
 
 The homepage hero is a two-slide carousel (`assets/js/hero.js`, styles in the hero block of `style.css`):
 
-- **Slide 01** — VoltaGo MAX power bank campaign, using the real `voltago_max_image.webp` asset, with a minimal glass gift badge beside it.
-- **Slide 02** — Volta MAX Lite Christmas campaign with BUY 2, GET 3 as the primary focus, using the real `maxlite-page-cable.webp` asset.
+- **Slide 01** — VoltaGo MAX power bank campaign, using the real `voltago_max_image.webp` asset.
+- **Slide 02** — Volta MAX Lite Christmas campaign with BUY 2, GET 3 as the primary focus, using the real `maxlite-page-cable.webp` asset, presented on a warm spotlight stage with a restrained satin ribbon.
 
-The gift badge opens on click/tap to reveal the Max Lite offer and a working CTA, and closes via its close button, the Escape key or slide change. Its `giftShake` keyframe rests for most of its eight-second cycle, gives a short gentle wobble to draw attention, then rests again; reduced motion disables it. No gift-box photograph exists in the supplied references, so the badge uses a simple gift glyph and DS 2.0 glass tokens; the product inside is the real Max Lite asset.
+The gift badge lives in a shared right-hand control rail with the previous/next arrows, so navigation and gift are aligned on one deliberate axis. On desktop the rail is vertical; on tablet and mobile it becomes a horizontal control bar in the reserved space below the product. The badge opens on click/tap to reveal the Max Lite offer and a working CTA, and closes via its close button, the Escape key or slide change. Its `giftShake` keyframe rests for most of its eight-second cycle, gives a short gentle wobble to draw attention, then rests again; reduced motion disables it. No gift-box photograph exists in the supplied references, so the badge uses a simple gift glyph and DS 2.0 glass tokens; the product inside is the real Max Lite asset.
 
 Autoplay runs every six seconds and pauses on hover, focus or touch, resuming after interaction ends. Pagination dots, previous/next arrows, touch swipe, keyboard arrows and `prefers-reduced-motion` are supported. Inactive slides are `inert` and `aria-hidden`.
 
@@ -52,15 +52,15 @@ Autoplay runs every six seconds and pauses on hover, focus or touch, resuming af
 
 The announcement bar carries both preserved messages: "Buy 2, Get 3 on the Volta MAX Cable." and "Over 350,000 customers worldwide. Trustpilot 4.6 stars".
 
-The holiday section keeps the verified heading, supporting copy and a **View All** link to the real `/collections/holiday-offer`. Its four cards are rendered from `data.js` (Volta Zero 240W, Volta MAX Cable campaign label for the real `max-cable-only` product, Volta USB-C & A Extension Cable and Volta Carry Case), so current prices, compare-at prices, images, variants and purchase links are never hardcoded. Both prices are always shown: current in Volta deep orange, original muted with strikethrough, plus a dynamically calculated "30% Off" badge. Cards use restrained glass surfaces, fine borders and a Buy Now link to each real product.
+The holiday section keeps the verified heading, supporting copy and a **View All** link to the real `/collections/holiday-offer`. Its four cards are rendered from `data.js` (Volta Zero 240W, Volta MAX Cable campaign label for the real `max-cable-only` product, Volta USB-C & A Extension Cable and Volta Carry Case), so current prices, compare-at prices, images, variants and purchase links are never hardcoded. Both prices are always shown: current in Volta deep orange, original muted with strikethrough, plus a dynamically calculated "30% Off" badge. Cards use restrained glass surfaces, fine borders and a stroked **BUY NOW** CTA. The CTA is an outlined pill with a thin `--stroke-2` border, generous horizontal padding and a bare arrow icon (no circular background). On hover/focus the text stays still, the arrow advances 6px on `--t-base`/`--ease`, and the stroke and text shift to `--or-deep`; `:active` gives a shorter 3px advance for touch. It uses only DS 2.0 radius, colour and motion tokens.
 
 ### Christmas gift badge and luxury deal reveal
 
-The 3D satin box was replaced with a minimal 44px glass badge (`🎁`) positioned beside the power bank. It uses only existing DS 2.0 tokens (`--glass-bg-strong`, `--glass-line`, `--or-deep`) with an `@supports` opaque fallback; no new colours, radii, shadow tokens or type sizes were introduced. A gentle `giftShake` keyframe (8-second cycle with rests, ±2.5° wobble) draws attention and is disabled under `prefers-reduced-motion`.
+The 3D satin box was replaced with a minimal glass badge (`🎁`) in the shared hero control rail. It uses existing DS 2.0 tokens (`--glass-bg-strong`, `--glass-line`, `--sh-float`, `--glass-blur-sm`) with an `@supports` opaque fallback; no new radii, shadow tokens or type sizes were introduced. A gentle `giftShake` keyframe (8-second cycle with rests, ±2.5° wobble) draws attention and is disabled under `prefers-reduced-motion`.
 
-Opening reveals a premium holiday card: dark frosted glass (`--glass-bg-dark`, `--glass-line-dark`, `blur(16px)`), a fine hairline divider, a delicate sparkle ornament in Volta orange, wide-tracked uppercase kicker, and the **BUY 2, GET 3** offer in Volta orange with a warm radial highlight. It contains real Volta MAX Lite imagery, the approved Christmas copy and a working **Shop Christmas deal** link to the real offer product. No new discount, price or condition was added.
+Opening reveals a premium holiday card art-directed as a gift: deep green-to-ink frosted surface, a thin champagne hairline, a diagonal satin ribbon (muted red with a warm sheen), a warm radial spotlight behind the real MAX Lite cable imagery with layered shadows, a gold sparkle ornament and wide-tracked kicker, fine champagne rules, and **BUY 2, GET 3** set largest in champagne. Three restrained festive accent variables (`--xmas-green`, `--xmas-gold`, `--xmas-red`) are scoped to the Christmas components only; they are decorative and add no new commercial claim. The card uses the same stroked **BUY NOW** CTA in a light variant. No new discount, price or condition was added — the verified BUY 2, GET 3 offer is preserved.
 
-On desktop the card opens to the left of the badge; on mobile (≤900px) it is right-anchored inside the hero frame so it never overflows.
+The card opens to the left of the rail on desktop and is right-anchored inside the hero frame on tablet/mobile, verified to stay within the frame at 375/820/1280px.
 
 ### Homepage cleanup and navigation
 

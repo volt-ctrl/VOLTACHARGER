@@ -189,8 +189,9 @@ h3{font-size:var(--fs-h3);line-height:1.15;letter-spacing:var(--ls-h3)}
 .hero-proof{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--txt-inv-2)}
 .hero-proof b{color:#fff;font-weight:700}
 .hero-offer{font-size:clamp(28px,3vw,44px);font-weight:700;letter-spacing:-.045em;color:var(--or)}
-.hero-product{position:relative;display:grid;place-items:center;height:100%;min-width:0}
-.hero-product img{width:min(100%,760px);height:auto;max-height:88%;object-fit:contain;
+.hero-product{position:relative;display:grid;place-items:center;height:100%;min-width:0;
+  padding-right:clamp(24px,3.5vw,52px)}
+.hero-product img{width:min(100%,760px);height:auto;max-height:min(88%,420px);object-fit:contain;
   filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
 
 /* entrance motion — uses translate/scale so layout transforms stay free */
@@ -217,82 +218,106 @@ h3{font-size:var(--fs-h3);line-height:1.15;letter-spacing:var(--ls-h3)}
 .hero-pagination-line::after{content:"";position:absolute;inset:0 0 auto;height:50%;
   background:var(--or);transition:transform var(--t-slow) var(--ease)}
 .hero-carousel[data-index="1"] .hero-pagination-line::after{transform:translateY(100%)}
-.hero-arrows{position:absolute;right:clamp(20px,3vw,44px);top:50%;transform:translateY(-50%);
-  z-index:6;display:flex;flex-direction:column;gap:8px}
+/* ---------- shared right rail: navigation + gift, intentionally aligned ---- */
+.hero-rail{position:absolute;right:clamp(20px,3vw,44px);top:50%;transform:translateY(-50%);
+  z-index:6;display:flex;flex-direction:column;align-items:center;gap:18px}
+.hero-arrows{display:flex;flex-direction:column;gap:8px}
 .hero-arrow{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
   background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   transition:background var(--t-fast),border-color var(--t-fast)}
 .hero-arrow:hover{background:var(--or);border-color:var(--or)}
 
-/* ---------- minimal Christmas deal reveal ---------- */
-.gift{position:absolute;right:clamp(16px,4vw,56px);bottom:clamp(48px,8vh,80px);
-  width:44px;height:44px;z-index:5}
-.gift-box{position:relative;display grid;place-items:center;width:100%;height:100%;
+/* ---------- Christmas gift badge ---------- */
+.gift{position:relative;width:44px;height:44px;flex:0 0 44px}
+.gift-box{position:relative;display:grid;place-items:center;width:100%;height:100%;
   border-radius:var(--r-pill);background:var(--glass-bg-strong);border:1px solid var(--glass-line);
   box-shadow:var(--sh-float);-webkit-backdrop-filter:blur(var(--glass-blur-sm));backdrop-filter:blur(var(--glass-blur-sm));
   transition:background var(--t-fast),transform var(--t-fast) var(--ease);
   animation:giftShake 8s var(--ease) 1.6s infinite}
 .gift-box:hover{background:var(--glass-bg)}
 .gift-box:focus-visible{outline:3px solid var(--or);outline-offset:3px}
-.gift-box svg{width:20px;height:20px;color:var(--or-deep)}
+.gift-icon{width:24px;height:24px;font-size:18px;line-height:1}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .gift-box{background:var(--glass-bg-strong)}
 }
-.gift.open .gift-box{background:var(--or-deep);color:#fff}
-.gift.open .gift-box svg{color:#fff}
-.gift-icon{width:24px;height:24px}
-
-/* ---------- gift box shake ---------- */
+.gift.open .gift-box{background:var(--or-deep)}
 @keyframes giftShake{
   0%,68%,84%,100%{rotate:0deg}
   71%{rotate:-2.5deg} 74%{rotate:2.5deg} 77%{rotate:-2deg} 80%{rotate:2deg}
 }
-@media(prefers-reduced-motion:reduce){
-  .gift-box{animation:none!important}
-}
-.gift-reveal{position:absolute;right:100%;margin-right:12px;bottom:0;padding:22px;
-  border-radius:var(--r-card);background:var(--glass-bg-dark);color:#fff;
-  border:1px solid var(--glass-line-dark);box-shadow:var(--sh-sticky);
-  min-width:272px;opacity:0;transform:translateY(14px) scale(.96);transform-origin:bottom right;
+
+/* ---------- Christmas campaign card: restrained festive art direction ------ */
+.xmas-card,.xmas-product{--xmas-green:#102b22;--xmas-gold:#c9ad74;--xmas-red:#8a2323}
+.gift-reveal.xmas-card{position:absolute;right:100%;margin-right:14px;bottom:-8px;
+  width:304px;padding:24px;border-radius:var(--r-card);color:#fff;
+  background:radial-gradient(120% 80% at 50% 0%,rgba(201,173,116,.16),transparent 62%),
+    linear-gradient(158deg,var(--xmas-green),var(--ink) 74%);
+  border:1px solid rgba(201,173,116,.34);box-shadow:var(--sh-sticky);
+  opacity:0;transform:translateY(14px) scale(.96);transform-origin:bottom right;
   -webkit-backdrop-filter:blur(var(--glass-blur));backdrop-filter:blur(var(--glass-blur));
   transition:opacity var(--t-base),transform var(--t-base) var(--ease)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .gift-reveal{background:var(--black)}
+  .gift-reveal.xmas-card{background:var(--xmas-green)}
 }
 .gift-reveal[hidden]{display:none}
 .gift.open .gift-reveal{opacity:1;transform:none}
-.gift-reveal-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.10),rgba(255,255,255,0) 60%)}
+.xmas-card .xmas-ribbon{position:absolute;top:-30%;bottom:-30%;left:32%;width:54px;
+  transform:rotate(28deg);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(138,35,35,.3) 28%,rgba(201,173,116,.18) 50%,rgba(138,35,35,.3) 72%,transparent)}
 .gift-reveal-head{position:relative;display:flex;align-items:center;gap:9px}
-.gift-ornament{display:inline-flex;color:var(--or)}
+.gift-ornament{display:inline-flex;color:var(--xmas-gold)}
 .gift-ornament svg{width:16px;height:16px}
-.gift-reveal-kicker{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--txt-inv-2)}
-.gift-reveal-rule{position:relative;display:block;height:1px;background:var(--glass-line-dark);margin:14px 0}
-.gift-reveal img{position:relative;width:100%;height:auto;max-height:112px;object-fit:contain;margin:0}
-.gift-reveal-product{position:relative;display:block;font-size:13px;color:var(--txt-inv-2);margin-top:8px}
-.gift-reveal strong{position:relative;display:block;font-size:clamp(24px,2.4vw,32px);line-height:1;
-  letter-spacing:-.045em;color:var(--or);margin-top:14px}
+.gift-reveal-kicker{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--xmas-gold)}
+.gift-reveal-rule{position:relative;display:block;height:1px;
+  background:linear-gradient(90deg,rgba(201,173,116,.5),rgba(201,173,116,.05));margin:14px 0}
+.xmas-stage{position:relative;display:grid;place-items:center;padding:10px 0}
+.xmas-stage::before{content:"";position:absolute;width:86%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,173,116,.2),transparent 68%);pointer-events:none}
+.xmas-stage img{position:relative;width:100%;height:auto;max-height:116px;object-fit:contain;
+  filter:drop-shadow(0 16px 18px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(201,173,116,.18))}
+.gift-reveal-product{position:relative;display:block;font-size:12px;color:var(--txt-inv-2);margin-top:6px}
+.gift-reveal strong{position:relative;display:block;font-size:clamp(26px,2.6vw,34px);line-height:1;
+  letter-spacing:-.045em;color:var(--xmas-gold);margin-top:12px}
+.xmas-note{position:relative;display:block;font-size:11px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.62);margin-top:6px}
 .gift-reveal p{position:relative;font-size:13px;color:var(--txt-inv-2);margin:10px 0 16px}
-.gift-close{position:absolute;top:12px;right:14px;z-index:1;border:0;background:none;
+.xmas-cta{width:100%}
+.gift-close{position:absolute;top:12px;right:14px;z-index:2;border:0;background:none;
   color:var(--txt-inv-2);font-size:12px}
 .gift-close span{font-size:18px;line-height:1;vertical-align:-2px}
+
+/* slide 02: cable campaign stage with warm spotlight and satin ribbon */
+.xmas-product{position:relative}
+.xmas-product .xmas-halo{position:absolute;left:50%;top:50%;width:min(82%,560px);aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(201,173,116,.16),rgba(201,173,116,.04) 46%,transparent 70%)}
+.xmas-product .xmas-ribbon{position:absolute;left:50%;top:4%;bottom:4%;width:44px;
+  transform:translateX(-50%) rotate(26deg);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(138,35,35,.2) 34%,rgba(201,173,116,.12) 50%,rgba(138,35,35,.2) 66%,transparent)}
+.xmas-product img{position:relative;z-index:1;
+  filter:drop-shadow(0 30px 40px rgba(0,0,0,.55)) drop-shadow(0 0 36px rgba(201,173,116,.12))}
+.xmas-kicker{color:var(--xmas-gold);letter-spacing:.14em;font-size:12px;font-weight:600}
+.xmas-offer{color:var(--xmas-gold);letter-spacing:-.04em}
 
 @media(max-width:900px){
   .hero-frame{height:auto;min-height:740px}
   .hero-slide-inner{grid-template-columns:1fr;align-content:start;gap:8px;
     padding:36px 26px 150px}
   .hero-copy{padding-bottom:0;max-width:none}
-  .hero-product{height:310px;min-height:310px}
-  .gift{right:12px;bottom:16px;width:40px;height:40px}
-  .gift-reveal{right:0;left:auto;margin-right:0;margin-left:0;bottom:0;
-    width:min(272px,calc(100vw - 32px));transform:translateY(14px) scale(.96)}
+  .hero-product{height:310px;min-height:310px;padding-right:0}
+  .hero-product img{width:auto;max-width:100%;max-height:268px}
+  .hero-rail{top:auto;bottom:14px;right:14px;transform:none;flex-direction:row;gap:10px}
+  .hero-arrows{flex-direction:row}
+  .gift{width:40px;height:40px;flex-basis:40px}
+  .gift-reveal.xmas-card{right:0;margin-right:0;bottom:52px;
+    width:min(304px,calc(100vw - 32px));transform:translateY(14px) scale(.96);transform-origin:bottom right}
   .gift.open .gift-reveal{transform:none}
 }
 @media(prefers-reduced-motion:reduce){
   .hero-slide .hero-copy>*,.hero-slide .hero-product,.gift{
     opacity:1!important;translate:none!important;scale:none!important;animation:none!important}
-  .gift-box{transition:none!important}
+  .gift-box{animation:none!important;transition:none!important}
   .gift-box:hover{transform:none}
 }
 
@@ -320,7 +345,21 @@ h3{font-size:var(--fs-h3);line-height:1.15;letter-spacing:var(--ls-h3)}
 .hc-current{color:var(--or-deep);font-size:18px;font-weight:700;letter-spacing:-.02em}
 .hc-was{color:var(--mut);font-size:13px;text-decoration:line-through}
 .hc-avail{font-size:12px;color:var(--mut)}
-.hc-buy{margin-top:auto;width:100%;justify-content:center}
+
+/* refined, stroked BUY NOW navigation CTA — no filled pill, no circular arrow */
+.buy-line{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;
+  min-height:46px;padding:0 20px;border:1px solid var(--stroke-2);border-radius:var(--r-pill);
+  background:transparent;color:var(--ink);font-size:var(--fs-small);font-weight:var(--fw-head);
+  letter-spacing:.1em;white-space:nowrap;
+  transition:border-color var(--t-base) var(--ease),color var(--t-base) var(--ease)}
+.buy-arrow{width:18px;height:18px;flex:0 0 auto;transition:transform var(--t-base) var(--ease)}
+.buy-line:hover,.buy-line:focus-visible{color:var(--or-deep);border-color:var(--or-deep)}
+.buy-line:hover .buy-arrow,.buy-line:focus-visible .buy-arrow{transform:translateX(6px)}
+.buy-line:active .buy-arrow{transform:translateX(3px)}
+.buy-line.light{color:var(--white);border-color:var(--glass-line-dark)}
+.buy-line.light:hover,.buy-line.light:focus-visible{color:var(--xmas-gold);border-color:var(--xmas-gold)}
+.buy-line.light .buy-arrow{width:18px;height:18px}
+.hc-buy{margin-top:auto;width:100%}
 .holiday-proof{display:flex;align-items:center;gap:10px;margin-top:24px;
   font-size:13px;color:var(--mut);justify-content:center}
 @media(max-width:1023px){.holiday-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -330,6 +369,8 @@ h3{font-size:var(--fs-h3);line-height:1.15;letter-spacing:var(--ls-h3)}
   .hc-current{font-size:16px}
   .hc-was{font-size:12px}
   .holiday-head{align-items:flex-start}
+  .buy-line{padding:0 13px;gap:9px;letter-spacing:.04em;min-height:42px}
+  .buy-arrow{width:16px;height:16px}
 }
 
 /* ---------- product cards: spacious and quiet ---------- */

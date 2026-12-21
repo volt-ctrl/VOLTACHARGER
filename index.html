@@ -32,31 +32,6 @@
               <div class="hero-product" aria-hidden="true">
                 <img src="https://www.voltacharger.com/cdn/shop/files/voltago_max_image.webp?v=1774350880&width=1080" alt="" width="1080" height="1080" fetchpriority="high">
               </div>
-              <!-- Christmas deal reveal: minimal side badge + click to expand -->
-          <div class="gift" id="gift" aria-label="Christmas deal">
-            <button class="gift-box" id="gift-toggle" aria-expanded="false" aria-controls="gift-reveal" aria-label="Open the Christmas deal">
-              <span class="gift-icon" aria-hidden="true">🎁</span>
-            </button>
-            <div class="gift-reveal" id="gift-reveal" role="dialog" aria-label="Volta Christmas Special" hidden>
-              <span class="gift-reveal-glow" aria-hidden="true"></span>
-              <button class="gift-close" id="gift-close" aria-label="Close the gift">Close <span aria-hidden="true">×</span></button>
-              <div class="gift-reveal-head">
-                <span class="gift-ornament" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-                    <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
-                  </svg>
-                </span>
-                <span class="gift-reveal-kicker">VOLTA CHRISTMAS SPECIAL</span>
-              </div>
-              <span class="gift-reveal-rule" aria-hidden="true"></span>
-              <img src="https://www.voltacharger.com/cdn/shop/files/maxlite-page-cable.webp?width=1400" alt="Volta MAX Lite magnetic cable" width="140" height="140">
-              <span class="gift-reveal-product">Volta MAX Lite</span>
-              <span class="gift-reveal-rule" aria-hidden="true"></span>
-              <strong>BUY 2, GET 3</strong>
-              <p>Give someone a gift they'll use long after the holidays. Keep a few for yourself, too.</p>
-              <a class="btn sm" href="https://www.voltacharger.com/products/volta-max-240w-cable">Shop Christmas deal <i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#ar"/></svg></i></a>
-            </div>
-          </div>
             </div>
           </article>
 
@@ -64,13 +39,15 @@
             <span class="hero-ghost" aria-hidden="true">BUY 2 GET 3</span>
             <div class="hero-slide-inner">
               <div class="hero-copy">
-                <span class="hero-kicker">Christmas at Volta</span>
+                <span class="hero-kicker xmas-kicker">Christmas at Volta</span>
                 <h2>Gift. Share. Charge.</h2>
                 <p class="hero-lead">Give someone a gift they'll use long after the holidays. Keep a few for yourself, too.</p>
-                <p class="hero-offer">BUY 2, GET 3</p>
+                <p class="hero-offer xmas-offer">BUY 2, GET 3</p>
                 <a class="btn w" href="https://www.voltacharger.com/products/volta-max-240w-cable">Shop now <i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#ar"/></svg></i></a>
               </div>
-              <div class="hero-product" aria-hidden="true">
+              <div class="hero-product xmas-product" aria-hidden="true">
+                <span class="xmas-halo" aria-hidden="true"></span>
+                <span class="xmas-ribbon" aria-hidden="true"></span>
                 <img src="https://www.voltacharger.com/cdn/shop/files/maxlite-page-cable.webp?width=1400" alt="" width="1400" height="1400" loading="lazy">
               </div>
             </div>
@@ -82,9 +59,40 @@
           <span class="hero-pagination-line" aria-hidden="true"></span>
           <button class="hero-dot" data-go="1" aria-label="Go to slide 2"><span>02</span></button>
         </div>
-        <div class="hero-arrows" role="group" aria-label="Carousel navigation">
-          <button class="hero-arrow" data-dir="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="20" height="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12L19 12"/><path d="M11 6C11 6 5 10.42 5 12C5 13.58 11 18 11 18"/></svg></button>
-          <button class="hero-arrow" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="20" height="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 12L5 12"/><path d="M13 18C13 18 19 13.58 19 12C19 10.42 13 6 13 6"/></svg></button>
+        <!-- Shared right-hand control rail: navigation and Christmas gift aligned -->
+        <div class="hero-rail">
+          <div class="hero-arrows" role="group" aria-label="Carousel navigation">
+            <button class="hero-arrow" data-dir="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="20" height="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12L19 12"/><path d="M11 6C11 6 5 10.42 5 12C5 13.58 11 18 11 18"/></svg></button>
+            <button class="hero-arrow" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="20" height="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 12L5 12"/><path d="M13 18C13 18 19 13.58 19 12C19 10.42 13 6 13 6"/></svg></button>
+          </div>
+          <div class="gift" id="gift" aria-label="Christmas deal">
+            <button class="gift-box" id="gift-toggle" aria-expanded="false" aria-controls="gift-reveal" aria-label="Open the Christmas deal">
+              <span class="gift-icon" aria-hidden="true">🎁</span>
+            </button>
+            <div class="gift-reveal xmas-card" id="gift-reveal" role="dialog" aria-label="Volta Christmas Special" hidden>
+              <span class="xmas-ribbon" aria-hidden="true"></span>
+              <button class="gift-close" id="gift-close" aria-label="Close the gift">Close <span aria-hidden="true">×</span></button>
+              <div class="gift-reveal-head">
+                <span class="gift-ornament" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
+                </span>
+                <span class="gift-reveal-kicker">VOLTA CHRISTMAS</span>
+              </div>
+              <span class="gift-reveal-rule" aria-hidden="true"></span>
+              <span class="xmas-stage">
+                <img src="https://www.voltacharger.com/cdn/shop/files/maxlite-page-cable.webp?width=1400" alt="Volta MAX Lite magnetic cable" width="140" height="140">
+              </span>
+              <span class="gift-reveal-product">Volta MAX Lite · magnetic cable</span>
+              <span class="gift-reveal-rule" aria-hidden="true"></span>
+              <strong>BUY 2, GET 3</strong>
+              <span class="xmas-note">The Christmas cable offer</span>
+              <p>Give someone a gift they'll use long after the holidays. Keep a few for yourself, too.</p>
+              <a class="buy-line light xmas-cta" href="https://www.voltacharger.com/products/volta-max-240w-cable">
+                <span>BUY NOW</span>
+                <svg class="buy-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
