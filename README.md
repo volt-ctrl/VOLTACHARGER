@@ -14,7 +14,7 @@ Open `http://localhost:8080`. No build step, no dependencies.
 
 | Page | File | Covers |
 |---|---|---|
-| Homepage | `index.html` | Announcement, floating glass navigation, two-slide product carousel with interactive Christmas gift box, category tiles, spacious product grid, before/after story, three-step how-it-works, real-life scenes, quote + numbers, complementary products, brand story, FAQs, newsletter/footer |
+| Homepage | `index.html` | Announcement, floating glass navigation, hero carousel, Special Holiday Offer, spacious product grid, before/after story, three-step how-it-works, real-life scenes, quote + numbers, complementary products, brand story, FAQs, newsletter/footer |
 | Collection | `collection.html` | Headings, category pills, filters, sort, product cards, ratings, availability, quick add |
 | Product | `product.html?id=max-lite` | Gallery, variants, pack choices, quantity, add to bag, specs, compatibility, shipping, FAQs, real reviews, related products |
 | Cart | `cart.html` | Line items, quantities, variant text, subtotal, cross-sell, secure handoff |
@@ -45,6 +45,14 @@ The homepage hero is a two-slide carousel (`assets/js/hero.js`, styles in the he
 The gift box opens on click/tap to reveal the Max Lite offer and a working CTA, and closes via its close button, the Escape key or slide change. No gift-box photograph exists in the supplied references, so the box is constructed in CSS using the brand ink and orange; the product inside is the real Max Lite asset.
 
 Autoplay runs every six seconds and pauses on hover, focus or touch, resuming after interaction ends. Pagination dots, previous/next arrows, touch swipe, keyboard arrows and `prefers-reduced-motion` are supported. Inactive slides are `inert` and `aria-hidden`.
+
+### Section order and Special Holiday Offer
+
+`index.html` now follows: announcement bar, header/navigation, hero, **Special Holiday Offer**, then the remaining homepage sections. The offer section is not inside the hero and does not replace it.
+
+The announcement bar carries both preserved messages: "Buy 2, Get 3 on the Volta MAX Cable." and "Over 350,000 customers worldwide. Trustpilot 4.6 stars".
+
+The holiday section keeps the verified heading, supporting copy and a **View All** link to the real `/collections/holiday-offer`. Its four cards are rendered from `data.js` (Volta Zero 240W, Volta MAX Cable campaign label for the real `max-cable-only` product, Volta USB-C & A Extension Cable and Volta Carry Case), so current prices, compare-at prices, images, variants and purchase links are never hardcoded. Both prices are always shown: current in Volta deep orange, original muted with strikethrough, plus a dynamically calculated "30% Off" badge. Cards use restrained glass surfaces, fine borders and a Buy Now link to each real product.
 
 ### Christmas gift box
 

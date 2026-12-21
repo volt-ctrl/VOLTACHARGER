@@ -48,6 +48,34 @@ function productCardHTML(p, opts){
   </article>`;
 }
 
+/* --- Special Holiday Offer card: prices always come from product data ---- */
+function discountFor(p){
+  if(!p.price || !p.price.was) return null;
+  return Math.ceil((1 - p.price.amount / p.price.was) * 100);
+}
+function holidayCardHTML(p){
+  const d = discountFor(p);
+  const now = (p.price.from ? 'From ' : '') + money(p.price);
+  const was = money({ amount:p.price.was, currency:p.price.currency });
+  const href = productURL(p);
+  const variants = p.options
+    ? Object.keys(p.options).map(k => p.options[k].join(' / ')).join(' · ')
+    : '';
+  return `<article class="holiday-card">
+    <a class="hc-media" href="${href}" aria-label="View ${p.title}">
+      <img src="${p.image}" alt="${p.title}" width="1080" height="1080" loading="lazy">
+    </a>
+    <div class="hc-body">
+      ${d ? '<span class="hc-badge">'+d+'% Off</span>' : ''}
+      <h3><a href="${href}">${p.cardName || p.title}</a></h3>
+      ${variants ? '<p class="hc-meta">'+variants+'</p>' : ''}
+      <p class="hc-price"><span class="hc-current">${now}</span><span class="hc-was">${was}</span></p>
+      <p class="hc-avail">${p.availability || 'In stock'}</p>
+      <a class="btn sm hc-buy" href="${href}">Buy Now <i>${icon('arrow')}</i></a>
+    </div>
+  </article>`;
+}
+
 /* --- reusable FAQ list --------------------------------------------------- */
 function faqHTML(items){
   return items.map((f,i) => `<details name="q" ${i===0?'open':''}>
@@ -134,7 +162,10 @@ function headerHTML(){
       </div>
     </div>`).join('');
   return `
-  <div class="announce">Free shipping on all Volta MAX orders · <a href="${STORE}/products/volta-max-240w-cable">Buy 2, Get 3 on the MAX Cable</a></div>
+  <div class="announce">
+    <div><a href="${STORE}/products/volta-max-240w-cable">Buy 2, Get 3 on the Volta MAX Cable.</a></div>
+    <div><a href="${STORE}/pages/reviews">Over 350,000 customers worldwide. Trustpilot 4.6 stars</a></div>
+  </div>
   <header class="hdr">
     <div class="hdr-in">
       <button class="iconbtn menu-toggle" aria-label="Open menu" aria-expanded="false">${icon('menu')}</button>

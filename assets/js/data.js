@@ -102,7 +102,7 @@ const PRODUCTS = [
     }
   },
   {
-    id:'max-cable-only', title:'Volta Max Cable Only', handle:'volta-max-cable-only',
+    id:'max-cable-only', title:'Volta Max Cable Only', cardName:'Volta MAX Cable', handle:'volta-max-cable-only',
     category:'magnetic-cables', image:IMG.maxOnly,
     price:{ amount:31800, currency:'NGN', source:'Live store', from:true, was:45400 },
     rating:4.6, reviews:47, availability:'In stock', compat:['USB-C','Lightning','Micro USB'],

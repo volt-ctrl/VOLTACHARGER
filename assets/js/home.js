@@ -7,6 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
     el.innerHTML = starSVG.repeat(parseInt(el.getAttribute('data-stars'),10) || 5);
   });
 
+  /* Special Holiday Offer — products and prices come from data.js */
+  const holiday = document.getElementById('holiday-products');
+  if(holiday) holiday.innerHTML = ['zero','max-cable-only','extension','carry-case']
+    .map(id => holidayCardHTML(productBy(id))).join('');
+
   /* bestsellers and bundles */
   const best = document.getElementById('bestsellers');
   if(best) best.innerHTML = ['max-lite','max-cable','voltago'].map(id => productCardHTML(productBy(id))).join('');
@@ -42,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   bar.innerHTML = '<strong>Volta MAX Lite</strong>' +
     '<a class="btn sm" href="https://www.voltacharger.com/products/volta-max-240w-cable">Buy 2, Get 3 <i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#ar"/></svg></i></a>';
   document.body.appendChild(bar);
-  const hero = document.querySelector('.hero');
+  const hero = document.querySelector('.hero-carousel');
   if(hero && 'IntersectionObserver' in window){
     new IntersectionObserver(entries => {
       bar.classList.toggle('show', !entries[0].isIntersecting);
