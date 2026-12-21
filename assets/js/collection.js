@@ -82,12 +82,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function reset(){
-    document.querySelectorAll('.filters input').forEach(i => i.checked = false);
+    document.querySelectorAll('.filterbar input').forEach(i => i.checked = false);
     document.getElementById('sort').value = 'featured';
     location.href = 'collection.html';
   }
 
-  document.querySelectorAll('.filters input').forEach(i => i.addEventListener('change', render));
+  document.querySelectorAll('.filterbar input').forEach(i => i.addEventListener('change', render));
   document.getElementById('sort').addEventListener('change', render);
   document.getElementById('clear-filters').addEventListener('click', reset);
   render();

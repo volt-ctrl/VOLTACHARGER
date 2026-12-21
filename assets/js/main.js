@@ -34,15 +34,17 @@ function productCardHTML(p, opts){
   opts = opts || {};
   const href = opts.href || ('product.html?id=' + p.id);
   return `<article class="pcard">
-    <a class="pcard-media" href="${href}" aria-label="View ${p.title}">
-      <img src="${p.image}" alt="${p.title}" width="1080" height="1080" loading="lazy">
-    </a>
+    <div style="position:relative">
+      <a class="pcard-media" href="${href}" aria-label="View ${p.title}">
+        <img src="${p.image}" alt="${p.title}" width="1080" height="1080" loading="lazy">
+      </a>
+      <button class="quickadd" data-add="${p.id}" aria-label="Add ${p.title} to bag">${icon('plus')}</button>
+    </div>
     ${p.tag ? '<span class="pcard-tag">'+p.tag+'</span>' : ''}
     <h3><a href="${href}">${p.title}</a></h3>
     ${ratingHTML(p)}
-    <div><span class="price">${priceHTML(p.price)}</span></div>
+    <span class="price">${priceHTML(p.price)}</span>
     <span class="avail">${p.availability || 'In stock'}</span>
-    <button class="btn o sm" data-add="${p.id}">Add to bag <i>${icon('plus')}</i></button>
   </article>`;
 }
 
@@ -75,7 +77,6 @@ function headerHTML(){
         <button class="iconbtn search-toggle" aria-label="Open search" aria-expanded="false">${icon('search')}</button>
         <a class="iconbtn" href="${STORE}/account" aria-label="Account">${icon('user')}</a>
         <button class="iconbtn cart-toggle" aria-label="Open bag">${icon('bag')}<span class="count" data-count hidden>0</span></button>
-        ${arrowBtn('Buy 2, Get 3',STORE+'/products/volta-max-240w-cable','hdr-cta sm')}
       </div>
     </div>
   </header>
@@ -97,39 +98,44 @@ function footerHTML(){
       <div class="foot-grid">
         <div>
           <img class="logo" src="assets/img/volta-logo-white.svg" width="186" height="60" alt="Volta">
-          <p class="lead" style="margin-top:20px;color:var(--txt-inv-2)">The charger that changes lives. Join our Insiders for product drops and exclusive offers. We promise not to spam.</p>
+          <p class="lead" style="margin-top:20px;color:var(--txt-inv-2)">The charger that changes lives. Product drops and considered offers, without the noise.</p>
           <form class="newsletter" id="newsletter" novalidate>
             <label class="visually-hidden" for="nl-email">E-mail</label>
-            <input id="nl-email" type="email" placeholder="E-mail" required>
+            <input id="nl-email" type="email" placeholder="E-mail address" required>
             <button class="btn w sm" type="submit">Subscribe <i>${icon('arrow')}</i></button>
           </form>
           <p class="form-msg" id="nl-msg" role="status"></p>
+          <div class="row" style="margin-top:20px;flex-wrap:wrap">
+            <a class="meta" href="https://www.instagram.com/voltacharger/">Instagram</a>
+            <a class="meta" href="https://www.youtube.com/@VoltaCharger">YouTube</a>
+            <a class="meta" href="https://www.tiktok.com/@voltacharger">TikTok</a>
+            <a class="meta" href="https://discord.gg/8HSGUE6FeK">Discord</a>
+          </div>
         </div>
-        ${col('Products',[
-          ['Shop All',STORE+'/collections/all'],
-          ['Magnetic Cables','collection.html?cat=magnetic-cables'],
+        ${col('Shop',[
+          ['All products',STORE+'/collections/all'],
+          ['Magnetic cables','collection.html?cat=magnetic-cables'],
           ['Chargers','collection.html?cat=chargers'],
-          ['Power Banks','collection.html?cat=power-banks'],
-          ['Accessories','collection.html?cat=accessories'],
-          ['Bulk Order',STORE+'/pages/volta-b2b']
+          ['Power banks','collection.html?cat=power-banks'],
+          ['Accessories','collection.html?cat=accessories']
         ])}
-        ${col('About',[
-          ['Our Story',STORE+'/pages/about-volta-2026'],
-          ['Blog',STORE+'/blogs/news'],
+        ${col('Company',[
+          ['Our story',STORE+'/pages/about-volta-2026'],
+          ['Journal',STORE+'/blogs/news'],
           ['Reviews',STORE+'/pages/happy-customers'],
-          ['Volta Care Projects',STORE+'/blogs/volta-care-projects']
+          ['Bulk orders',STORE+'/pages/volta-b2b']
         ])}
         ${col('Support',[
-          ['Contact Us',STORE+'/pages/contact-us'],
+          ['Contact us',STORE+'/pages/contact-us'],
           ['FAQs',STORE+'/pages/faqs'],
-          ['Return Guidelines',STORE+'/pages/volta-return-instructions'],
-          ['Terms and Conditions',STORE+'/pages/terms-of-service'],
-          ['Privacy Policy',STORE+'/pages/privacy-policy']
+          ['Returns',STORE+'/pages/volta-return-instructions'],
+          ['Privacy',STORE+'/pages/privacy-policy'],
+          ['Terms',STORE+'/pages/terms-of-service']
         ])}
       </div>
       <div class="foot-note">
-        <span>© 2026 VOLTA. All rights reserved. · United Kingdom · English</span>
-        <span class="payments">American Express · Apple Pay · Google Pay · Klarna · Maestro · Mastercard · PayPal · Shop Pay · Visa</span>
+        <span>© 2026 VOLTA. All rights reserved.</span>
+        <span class="payments">American Express · Apple Pay · Google Pay · Klarna · Mastercard · PayPal · Shop Pay · Visa</span>
       </div>
       <p class="meta" style="margin-top:16px;color:var(--txt-inv-2)">Prototype note: GBP figures are the verified Volta Design System 2.0 prices for MAX Lite. Other prices are the verified live-store figures in their displayed currency. No price has been converted or invented.</p>
     </div>

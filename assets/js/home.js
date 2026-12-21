@@ -11,15 +11,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const cats = document.getElementById('categories');
   if(cats){
     cats.innerHTML = CATEGORIES.map(c => `<a class="cat" href="collection.html?cat=${c.id}">
-      <span class="cat-media"><img src="${c.image}" alt="${c.name}" width="800" height="600" loading="lazy"></span>
-      <h3>${c.name}</h3>
-      <span class="meta">Explore ${c.name.toLowerCase()}</span>
+      <img src="${c.image}" alt="${c.name}" width="800" height="600" loading="lazy">
+      <span class="cat-label glass">${c.name}</span>
     </a>`).join('');
   }
 
   /* bestsellers and bundles */
   const best = document.getElementById('bestsellers');
-  if(best) best.innerHTML = ['max-lite','max-cable','zero','voltago'].map(id => productCardHTML(productBy(id))).join('');
+  if(best) best.innerHTML = ['max-lite','max-cable','voltago'].map(id => productCardHTML(productBy(id))).join('');
 
   const bundles = document.getElementById('bundles');
   if(bundles) bundles.innerHTML = ['voltago','gan-140','carry-case'].map(id => productCardHTML(productBy(id))).join('');

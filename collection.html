@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Magnetic Cables — VOLTA</title>
+<title>Shop — VOLTA</title>
 <meta name="description" content="Discover Volta magnetic charging cables, chargers, power banks and accessories. Filter by type, device compatibility and availability.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -14,60 +14,60 @@
 <main id="main" class="c">
   <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span id="crumb-current">Shop</span></nav>
 
-  <div class="section-head" style="margin-bottom:24px">
+  <div class="section-head" style="margin-bottom:28px">
     <h1 id="col-title">Magnetic cables.</h1>
-    <p class="lead" id="col-desc">Upgrade how you power your devices with premium magnetic USB cables. Interchangeable tips snap into place for a secure, fast charge while protecting your device ports from daily wear.</p>
+    <p class="lead" id="col-desc">Interchangeable tips snap into place for a secure, fast charge while protecting your device ports from daily wear.</p>
   </div>
 
-  <div class="pills" id="type-pills" style="margin-bottom:32px" aria-label="Product types">
-    <a class="pill" href="collection.html?cat=magnetic-cables">All</a>
-    <a class="pill" href="collection.html?cat=magnetic-cables&type=cables">Cables</a>
+  <div class="pills" id="type-pills" style="margin-bottom:28px" aria-label="Product types">
+    <a class="pill" href="collection.html?cat=magnetic-cables">All cables</a>
     <a class="pill" href="collection.html?type=tpe">TPE</a>
     <a class="pill" href="collection.html?type=nylon">Nylon braided</a>
-    <a class="pill" href="collection.html?type=tips">Tips</a>
+    <a class="pill" href="collection.html?type=tips">Tips & adapters</a>
   </div>
 
   <div class="col-layout">
-    <aside class="filters" aria-label="Product filters">
-      <div class="fgroup">
-        <h3>Product type</h3>
-        <label class="check"><input type="checkbox" name="cat" value="magnetic-cables"> Magnetic cables</label>
-        <label class="check"><input type="checkbox" name="cat" value="chargers"> Chargers</label>
-        <label class="check"><input type="checkbox" name="cat" value="power-banks"> Power banks</label>
-        <label class="check"><input type="checkbox" name="cat" value="accessories"> Accessories</label>
+    <details class="filterbar" aria-label="Product filters">
+      <summary>Refine products <span class="meta">Filters</span></summary>
+      <div class="filterbody">
+        <div class="fgroup">
+          <h3>Product type</h3>
+          <label class="check"><input type="checkbox" name="cat" value="magnetic-cables"> Magnetic cables</label>
+          <label class="check"><input type="checkbox" name="cat" value="chargers"> Chargers</label>
+          <label class="check"><input type="checkbox" name="cat" value="power-banks"> Power banks</label>
+          <label class="check"><input type="checkbox" name="cat" value="accessories"> Accessories</label>
+        </div>
+        <div class="fgroup">
+          <h3>Compatibility</h3>
+          <label class="check"><input type="checkbox" name="compat" value="USB-C"> USB-C</label>
+          <label class="check"><input type="checkbox" name="compat" value="Lightning"> Lightning</label>
+          <label class="check"><input type="checkbox" name="compat" value="Micro USB"> Micro USB</label>
+        </div>
+        <div class="fgroup">
+          <h3>Availability</h3>
+          <label class="check"><input type="checkbox" name="stock" value="in"> In stock only</label>
+        </div>
+        <div class="fgroup"><button class="btn o sm" id="clear-filters">Clear filters <i></i></button></div>
       </div>
-      <div class="fgroup">
-        <h3>Device compatibility</h3>
-        <label class="check"><input type="checkbox" name="compat" value="USB-C"> USB-C</label>
-        <label class="check"><input type="checkbox" name="compat" value="Lightning"> Lightning</label>
-        <label class="check"><input type="checkbox" name="compat" value="Micro USB"> Micro USB</label>
-      </div>
-      <div class="fgroup">
-        <h3>Availability</h3>
-        <label class="check"><input type="checkbox" name="stock" value="in"> In stock only</label>
-      </div>
-      <div class="fgroup"><button class="btn o sm" id="clear-filters" style="width:100%;justify-content:center">Clear filters <i></i></button></div>
-    </aside>
+    </details>
 
     <section aria-label="Products">
       <div class="col-toolbar">
         <span class="col-count" id="col-count">Showing products</span>
-        <div class="row">
+        <span class="select-wrap">
           <label class="visually-hidden" for="sort">Sort by</label>
-          <span class="select-wrap">
-            <select id="sort">
-              <option value="featured">Sort by: Featured</option>
-              <option value="price-asc">Price, low to high</option>
-              <option value="price-desc">Price, high to low</option>
-              <option value="rating">Top rated</option>
-              <option value="az">Alphabetically, A-Z</option>
-            </select>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
-          </span>
-        </div>
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price, low to high</option>
+            <option value="price-desc">Price, high to low</option>
+            <option value="rating">Top rated</option>
+            <option value="az">A-Z</option>
+          </select>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+        </span>
       </div>
       <div class="grid" id="col-grid"></div>
-      <p class="meta" style="margin-top:24px">Prices are shown in the currency of their verified source. See the product page for full details and the live store for current availability.</p>
+      <p class="meta" style="margin-top:28px">Prices are shown in the currency of their verified source. The live store confirms current pricing and availability.</p>
     </section>
   </div>
 </main>

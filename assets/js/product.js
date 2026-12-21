@@ -14,10 +14,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const shots = (p.gallery && p.gallery.length) ? p.gallery : [p.image];
   const gallery = document.getElementById('gallery');
   gallery.innerHTML =
+    '<div class="mainshot"><img id="main-image" src="'+shots[0]+'" alt="'+p.title+'" width="1400" height="1400"></div>' +
     '<div class="thumbs" role="group" aria-label="Product images">' +
       shots.map((s,i) => '<button class="thumb" data-src="'+s+'" aria-pressed="'+(i===0)+'" aria-label="View image '+(i+1)+' of '+shots.length+'"><img src="'+s+'" alt="" loading="lazy"></button>').join('') +
-    '</div>' +
-    '<div class="mainshot"><img id="main-image" src="'+shots[0]+'" alt="'+p.title+'" width="1400" height="1400"></div>';
+    '</div>';
   gallery.querySelectorAll('.thumb').forEach(b => b.addEventListener('click', () => {
     gallery.querySelectorAll('.thumb').forEach(x => x.setAttribute('aria-pressed','false'));
     b.setAttribute('aria-pressed','true');
@@ -97,27 +97,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const compat = (p.compat||[]).length ? '<p class="small" style="margin-top:14px">Compatible tips: '+p.compat.join(', ')+'.</p>' : '';
   const acc = [
     {
-      title:'Description and how to use',
+      title:'How it works',
       body:'<p>'+ (p.description || p.summary) +'</p><div class="grid-3" style="margin-top:20px">' + steps.map(([t,src]) =>
         '<figure><img src="'+src+'" alt="'+t+'" loading="lazy" style="border-radius:var(--r-card);aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption class="meta" style="margin-top:8px">'+t+'</figcaption></figure>').join('') + '</div>'
     },
     {
-      title:'Materials and build quality',
-      body:'<p>Premium materials crafted to withstand daily use and extreme conditions. Reinforced materials for a premium build and durability.</p>' + (p.id==='max-lite' ? '<p class="small" style="margin-top:10px">Dual head: 100W combined, two devices, 80 g. Single head: 240W one device, 480 Mbps data, 46 g (straight).</p>' : '')
+      title:'Specifications and compatibility',
+      body:'<table><tbody>'+specRows+'<tr><th>Availability</th><td>'+(p.availability||'In stock')+'</td></tr></tbody></table>'+compat+
+        '<p class="meta" style="margin-top:12px">Specifications are taken from the referenced Volta sources.</p>'
     },
     {
-      title:'Power specification and compatible devices',
-      body:'<table><tbody>'+specRows+'</tbody></table>'+compat
-    },
-    {
-      title:'Volta at a glance',
-      body:'<table><tbody>'+specRows+'<tr><th>Availability</th><td>'+(p.availability||'In stock')+'</td></tr></tbody></table><p class="meta" style="margin-top:12px">Specifications shown are taken from the referenced Volta sources. No untested claim is made.</p>'
-    },
-    {
-      title:'Shipping and returns',
+      title:'Delivery and returns',
       body:'<p>Volta ships to 150 countries. Volta MAX orders include free shipping. You have 30 days to return your order. Tax is included and shipping is calculated at checkout on the live store.</p>'
     },
-    { title:'FAQs', body:'<div class="faq" style="margin-top:4px">'+faqHTML(FAQS)+'</div>' }
+    { title:'Frequently asked questions', body:'<div class="faq" style="margin-top:4px">'+faqHTML(FAQS)+'</div>' }
   ];
   document.getElementById('accordion').innerHTML = acc.map((a,i) =>
     '<details'+(i===0?' open':'')+'><summary>'+a.title+'<span class="plus" aria-hidden="true"></span></summary><div class="ans">'+a.body+'</div></details>').join('');

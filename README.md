@@ -1,6 +1,6 @@
 # VOLTA e-commerce redesign — front-end prototype
 
-A responsive, working front-end prototype of the Volta shopping experience, built from the **Volta Design System 2.0** as the single source of truth.
+A responsive, working front-end prototype of the Volta shopping experience. Brand colours, typography, radii and motion come from the **Volta Design System 2.0**; the visual direction is premium editorial minimalism with strategic, subtle glassmorphism.
 
 ## Run it
 
@@ -14,7 +14,7 @@ Open `http://localhost:8080`. No build step, no dependencies.
 
 | Page | File | Covers |
 |---|---|---|
-| Homepage | `index.html` | Announcement, navigation, hero, categories, bestsellers, problem/before-after, how-it-works, benefits, lifestyle, review + numbers, bundles, brand story, FAQs, newsletter/footer |
+| Homepage | `index.html` | Announcement, floating glass navigation, editorial hero, category tiles, spacious product grid, before/after story, three-step how-it-works, real-life scenes, quote + numbers, complementary products, brand story, FAQs, newsletter/footer |
 | Collection | `collection.html` | Headings, category pills, filters, sort, product cards, ratings, availability, quick add |
 | Product | `product.html?id=max-lite` | Gallery, variants, pack choices, quantity, add to bag, specs, compatibility, shipping, FAQs, real reviews, related products |
 | Cart | `cart.html` | Line items, quantities, variant text, subtotal, cross-sell, secure handoff |
@@ -23,7 +23,17 @@ Cart state persists in `localStorage`. **No payment is collected.** Every checko
 
 ## Design foundation
 
-`assets/css/tokens.css` is a copy of the verified Volta Design System 2.0 token block (colour, type, radius, elevation, layout, motion). All component styles in `assets/css/style.css` use only those tokens. Logo files are the real supplied SVGs, placed as files rather than retyped text. Icons are inline Hugeicons-style Stroke Rounded paths, used only where a control needs one. Trustpilot green appears only in the proof line.
+`assets/css/tokens.css` is a copy of the verified Volta Design System 2.0 token block (colour, type, radius, elevation, layout, motion). Logo files are the real supplied SVGs, placed as files rather than retyped text. Icons are inline Hugeicons-style Stroke Rounded paths, used only where a control needs one. Trustpilot green appears only in the proof line.
+
+## Visual direction and glassmorphism
+
+The redesign uses a calmer editorial composition: a floating pill header with minimal navigation, a two-column immersive hero, large category tiles, three-product rows with quiet cards, generous section spacing and fewer repeated white sheets.
+
+Glass is applied deliberately, not everywhere: header, search bar, category labels, floating add control, editorial captions, before/after handle and labels, glass sheets/sheets-on-grey, buy box, cart summary, cart and menu drawers, sticky buy bar and toast. Opaque fallbacks are supplied through `@supports not (backdrop-filter: blur(...))`, and reduced-motion rules disable transitions.
+
+No new hue was introduced. The glass variables are alpha versions of the existing white, ink and page-grey values, with blur values taken from the two frosted treatments already specified in DS 2.0 (the blurred header and the frosted video caption). This extends the system's existing glass language; it is a deliberate departure from its "almost flat" default and should be signed off by the design lead.
+
+**Cannondale reference:** the referenced site was not supplied in the workspace or the brief beyond a written description. The composition follows that description (immersive product presentation, editorial typography, minimal navigation) without copying any Cannondale branding, colours or content.
 
 ## Data integrity — read this
 
@@ -62,8 +72,9 @@ The design system documents landing, product and campaign sections only. It has 
 - Announcement bar (added to satisfy the brief; the DS header has none)
 - Hamburger navigation and cart icon (the DS landing header has neither)
 - Availability dot, pack-card text layout, mobile header compression
+- Glass surface layer: alpha backgrounds/borders derived from the existing palette, blur values extending the DS's existing 14 px / 16 px frosted treatments, and opaque fallbacks
 
-Per design-system rule 1, no new colour, radius, shadow or type size was introduced.
+No new hue, radius token, shadow token or type size was introduced. The additions are compositional uses of the verified brand colours.
 
 ## QA performed
 
