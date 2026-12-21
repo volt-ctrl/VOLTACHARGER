@@ -14,7 +14,7 @@ Open `http://localhost:8080`. No build step, no dependencies.
 
 | Page | File | Covers |
 |---|---|---|
-| Homepage | `index.html` | Announcement, floating glass navigation, editorial hero, category tiles, spacious product grid, before/after story, three-step how-it-works, real-life scenes, quote + numbers, complementary products, brand story, FAQs, newsletter/footer |
+| Homepage | `index.html` | Announcement, floating glass navigation, two-slide product carousel with interactive Christmas gift box, category tiles, spacious product grid, before/after story, three-step how-it-works, real-life scenes, quote + numbers, complementary products, brand story, FAQs, newsletter/footer |
 | Collection | `collection.html` | Headings, category pills, filters, sort, product cards, ratings, availability, quick add |
 | Product | `product.html?id=max-lite` | Gallery, variants, pack choices, quantity, add to bag, specs, compatibility, shipping, FAQs, real reviews, related products |
 | Cart | `cart.html` | Line items, quantities, variant text, subtotal, cross-sell, secure handoff |
@@ -33,7 +33,18 @@ Glass is applied deliberately, not everywhere: header, search bar, category labe
 
 No new hue was introduced. The glass variables are alpha versions of the existing white, ink and page-grey values, with blur values taken from the two frosted treatments already specified in DS 2.0 (the blurred header and the frosted video caption). This extends the system's existing glass language; it is a deliberate departure from its "almost flat" default and should be signed off by the design lead.
 
-**Cannondale reference:** the referenced site was not supplied in the workspace or the brief beyond a written description. The composition follows that description (immersive product presentation, editorial typography, minimal navigation) without copying any Cannondale branding, colours or content.
+**Cannondale reference:** the reference image is visible in the conversation. Its composition informed the hero: a dark studio frame, the product large and central, oversized ghosted typography behind it, a compact left text block, minimal left pagination and right arrows. No Cannondale branding, colours or content were copied.
+
+## Hero carousel
+
+The homepage hero is a two-slide carousel (`assets/js/hero.js`, styles in the hero block of `style.css`):
+
+- **Slide 01** — VoltaGo MAX power bank campaign, using the real `voltago_max_image.webp` asset, with an interactive CSS 3D Christmas gift box beside it.
+- **Slide 02** — Volta MAX Lite Christmas campaign with BUY 2, GET 3 as the primary focus, using the real `maxlite-page-cable.webp` asset.
+
+The gift box opens on click/tap to reveal the Max Lite offer and a working CTA, and closes via its close button, the Escape key or slide change. No gift-box photograph exists in the supplied references, so the box is constructed in CSS using the brand ink and orange; the product inside is the real Max Lite asset.
+
+Autoplay runs every six seconds and pauses on hover, focus or touch, resuming after interaction ends. Pagination dots, previous/next arrows, touch swipe, keyboard arrows and `prefers-reduced-motion` are supported. Inactive slides are `inert` and `aria-hidden`. No other homepage section was changed.
 
 ## Data integrity — read this
 
