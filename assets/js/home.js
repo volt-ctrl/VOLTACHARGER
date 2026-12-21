@@ -7,15 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
     el.innerHTML = starSVG.repeat(parseInt(el.getAttribute('data-stars'),10) || 5);
   });
 
-  /* category discovery */
-  const cats = document.getElementById('categories');
-  if(cats){
-    cats.innerHTML = CATEGORIES.map(c => `<a class="cat" href="collection.html?cat=${c.id}">
-      <img src="${c.image}" alt="${c.name}" width="800" height="600" loading="lazy">
-      <span class="cat-label glass">${c.name}</span>
-    </a>`).join('');
-  }
-
   /* bestsellers and bundles */
   const best = document.getElementById('bestsellers');
   if(best) best.innerHTML = ['max-lite','max-cable','voltago'].map(id => productCardHTML(productBy(id))).join('');

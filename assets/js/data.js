@@ -32,11 +32,6 @@ const IMG = {
   gan:         CDN + '140w_Product_Image_1.webp?v=1768873636&width=1019',
   tipsOnly:    CDN + 'silver_tips.webp?v=1769615388&width=1080',
 
-  catCables:   CDN + 'cables_3df28d5c-bf57-45f8-ad28-4bf5604d7468.webp?v=1771253167&width=800',
-  catTpe:      CDN + 'tpe.webp?v=1771255609&width=800',
-  catNylon:    CDN + 'nylon.webp?v=1771255607&width=800',
-  catTips:     CDN + 'tips.webp?v=1771253167&width=800',
-
   before:      CDN + 'Before_desktop.jpg?v=1678185088&width=1980',
   after:       CDN + 'After_desktop_5611aeea-2801-45e8-b19c-5282c6997785.jpg?v=1678185551&width=1980',
   how1:        SHOP + 'how-tos_4.webp?v=1761555980',
@@ -67,14 +62,6 @@ const IMG = {
     CDN + 'Volta_Max_Cable_Review_Card_3.webp?v=1775627202&width=800'
   ]
 };
-
-/* --- categories -------------------------------------------------------- */
-const CATEGORIES = [
-  { id:'magnetic-cables', name:'Magnetic Cables', image:IMG.catCables, url:STORE+'/collections/magnetic-cables' },
-  { id:'chargers',        name:'Chargers',        image:IMG.gan,       url:STORE+'/collections/chargers' },
-  { id:'power-banks',     name:'Power Banks',     image:IMG.voltago,   url:STORE+'/collections/power-banks' },
-  { id:'accessories',     name:'Accessories',     image:IMG.carryCase, url:STORE+'/collections/accessories' }
-];
 
 /* --- products -----------------------------------------------------------
    price: { amount, currency, source, from?, was? }

@@ -57,22 +57,89 @@ function faqHTML(items){
   </details>`).join('');
 }
 
+/* --- navigation groups: only real products and collections -------------- */
+const NAV_GROUPS = [
+  {
+    label:'Power Banks',
+    columns:[{
+      title:'Power banks',
+      links:[
+        ['VoltaGo MAX — 27,000 mAh', STORE+'/products/voltago-max-powerbank'],
+        ['All power banks', STORE+'/collections/power-banks']
+      ]
+    }]
+  },
+  {
+    label:'Chargers',
+    columns:[{
+      title:'Chargers',
+      links:[
+        ['140W Giga GaN Charger', STORE+'/products/140w-giga-gan-charger'],
+        ['All chargers', STORE+'/collections/chargers']
+      ]
+    }]
+  },
+  {
+    label:'Cables & Accessories',
+    columns:[
+      {
+        title:'Cables',
+        links:[
+          ['Magnetic cables', STORE+'/collections/magnetic-cables'],
+          ['Volta MAX Cable', STORE+'/products/volta-max-240w-cable'],
+          ['Volta MAX Lite', 'product.html?id=max-lite'],
+          ['Volta Zero 240W', STORE+'/products/volta-max-zero-cable-only'],
+          ['Extension cable', STORE+'/products/2m-extension-cable'],
+          ['Tips only', STORE+'/products/volta-max-tips-only']
+        ]
+      },
+      {
+        title:'Accessories',
+        links:[
+          ['Volta Carry Case', STORE+'/products/volta-carry-case'],
+          ['Mag Adapter', STORE+'/products/volta-mag-adapters'],
+          ['Volta MagRing', STORE+'/products/volta-mag-ring'],
+          ['Tip Container', STORE+'/products/tip-container'],
+          ['All accessories', STORE+'/collections/accessories']
+        ]
+      }
+    ]
+  },
+  {
+    label:'Christmas Offers',
+    columns:[{
+      title:'Christmas at Volta',
+      links:[
+        ['Buy 2, Get 3', STORE+'/products/volta-max-240w-cable'],
+        ['Volta MAX Lite', 'product.html?id=max-lite'],
+        ['All holiday offers', STORE+'/collections/holiday-offer']
+      ]
+    }]
+  }
+];
+
 /* --- header ------------------------------------------------------------- */
 function headerHTML(){
-  const links = [
-    ['Shop','collection.html'],
-    ['Magnetic Cables','collection.html?cat=magnetic-cables'],
-    ['Chargers','collection.html?cat=chargers'],
-    ['Power Banks','collection.html?cat=power-banks'],
-    ['Accessories','collection.html?cat=accessories']
-  ].map(([t,h]) => '<a href="'+h+'">'+t+'</a>').join('');
+  const navItems = NAV_GROUPS.map((g,i) => `
+    <div class="nav-item">
+      <button class="nav-trigger" aria-expanded="false" aria-controls="mega-${i}">${g.label} ${icon('down')}</button>
+      <div class="mega" id="mega-${i}" role="region" aria-label="${g.label}">
+        <div class="mega-inner">
+          ${g.columns.map(c => '<div class="mega-col"><h3>'+c.title+'</h3>'+c.links.map(([t,h]) => '<a href="'+h+'">'+t+'</a>').join('')+'</div>').join('')}
+          <div class="mega-col"><h3>Discover</h3>
+            <a href="${STORE}/collections/all">Shop all products</a>
+            <a href="${STORE}/pages/about-volta-2026">Our story</a>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
   return `
   <div class="announce">Free shipping on all Volta MAX orders · <a href="${STORE}/products/volta-max-240w-cable">Buy 2, Get 3 on the MAX Cable</a></div>
   <header class="hdr">
     <div class="hdr-in">
       <button class="iconbtn menu-toggle" aria-label="Open menu" aria-expanded="false">${icon('menu')}</button>
       <a class="logo" href="index.html" aria-label="Volta home"><img src="assets/img/volta-logo-black.svg" width="93" height="30" alt="Volta"></a>
-      <nav class="nav" aria-label="Main navigation">${links}<a href="${STORE}/pages/about-volta-2026">About Us</a></nav>
+      <nav class="nav" aria-label="Main navigation">${navItems}<a class="nav-link" href="${STORE}/pages/about-volta-2026">About Us</a></nav>
       <div class="hdr-actions">
         <button class="iconbtn search-toggle" aria-label="Open search" aria-expanded="false">${icon('search')}</button>
         <a class="iconbtn" href="${STORE}/account" aria-label="Account">${icon('user')}</a>
@@ -150,8 +217,13 @@ function drawersHTML(){
     <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="drawer-head"><h2>Menu</h2><button class="iconbtn" data-close aria-label="Close menu">${icon('close')}</button></div>
       <nav aria-label="Mobile navigation">
-        ${[['Shop','collection.html'],['Magnetic Cables','collection.html?cat=magnetic-cables'],['Chargers','collection.html?cat=chargers'],['Power Banks','collection.html?cat=power-banks'],['Accessories','collection.html?cat=accessories'],['About Us',STORE+'/pages/about-volta-2026'],['Support',STORE+'/pages/contact-us']]
-          .map(([t,h])=>'<a class="btn o" style="width:100%;justify-content:space-between;margin-bottom:8px" href="'+h+'">'+t+' <i>'+icon('arrow')+'</i></a>').join('')}
+        <a class="m-top" href="collection.html">Shop all products ${icon('arrow')}</a>
+        ${NAV_GROUPS.map(g => `<details class="m-group">
+          <summary>${g.label} ${icon('down')}</summary>
+          <div>${g.columns.flatMap(c => c.links).map(([t,h]) => '<a href="'+h+'">'+t+'</a>').join('')}</div>
+        </details>`).join('')}
+        <a class="m-top" href="${STORE}/pages/about-volta-2026">About Us ${icon('arrow')}</a>
+        <a class="m-top" href="${STORE}/pages/contact-us">Support ${icon('arrow')}</a>
       </nav>
     </aside>
   </div>
@@ -254,6 +326,34 @@ document.addEventListener('DOMContentLoaded', () => {
   bindToggle('.cart-toggle','cart-drawer');
   bindToggle('.menu-toggle','menu-drawer');
 
+  /* desktop mega menu: hover for mouse, click/focus for keyboard and touch */
+  const navItems = Array.from(document.querySelectorAll('.nav-item'));
+  function closeMegas(except){
+    navItems.forEach(item => {
+      if(item === except) return;
+      item.classList.remove('open');
+      const t = item.querySelector('.nav-trigger');
+      if(t) t.setAttribute('aria-expanded','false');
+    });
+  }
+  function openMega(item){
+    closeMegas(item);
+    item.classList.add('open');
+    item.querySelector('.nav-trigger').setAttribute('aria-expanded','true');
+  }
+  navItems.forEach(item => {
+    const trigger = item.querySelector('.nav-trigger');
+    trigger.addEventListener('click', e => {
+      e.stopPropagation();
+      item.classList.contains('open') ? closeMegas() : openMega(item);
+    });
+    item.addEventListener('mouseenter', () => { if(window.matchMedia('(min-width:1180px)').matches) openMega(item); });
+    item.addEventListener('mouseleave', () => { if(window.matchMedia('(min-width:1180px)').matches) closeMegas(); });
+    item.addEventListener('focusin', () => openMega(item));
+    item.addEventListener('focusout', e => { if(!item.contains(e.relatedTarget)) closeMegas(); });
+  });
+  document.addEventListener('click', e => { if(!e.target.closest('.nav-item')) closeMegas(); });
+
   document.querySelectorAll('.drawer').forEach(d => {
     d.addEventListener('click', e => {
       if(e.target.hasAttribute('data-close')) closeDrawer(d);
@@ -263,6 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(e.key === 'Escape'){
       const open = document.querySelector('.drawer.open');
       if(open) closeDrawer(open);
+      closeMegas();
     }
   });
 

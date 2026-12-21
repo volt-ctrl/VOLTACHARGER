@@ -44,7 +44,19 @@ The homepage hero is a two-slide carousel (`assets/js/hero.js`, styles in the he
 
 The gift box opens on click/tap to reveal the Max Lite offer and a working CTA, and closes via its close button, the Escape key or slide change. No gift-box photograph exists in the supplied references, so the box is constructed in CSS using the brand ink and orange; the product inside is the real Max Lite asset.
 
-Autoplay runs every six seconds and pauses on hover, focus or touch, resuming after interaction ends. Pagination dots, previous/next arrows, touch swipe, keyboard arrows and `prefers-reduced-motion` are supported. Inactive slides are `inert` and `aria-hidden`. No other homepage section was changed.
+Autoplay runs every six seconds and pauses on hover, focus or touch, resuming after interaction ends. Pagination dots, previous/next arrows, touch swipe, keyboard arrows and `prefers-reduced-motion` are supported. Inactive slides are `inert` and `aria-hidden`.
+
+### Christmas gift box
+
+The existing gift box was modified, not replaced. It now follows the supplied reference's satin-wrapped red box and full bow, using Volta's own orange/red palette (`#EB5017` / `#D2430F`) rather than a new hue, with a cast shadow, side shading and a lid that lifts on click. A gentle `giftShake` keyframe rests for most of its eight-second cycle, gives a short subtle wobble, then rests again; hover adds a small scale response. Reduced motion disables both.
+
+Opening reveals **VOLTA CHRISTMAS SPECIAL**, **BUY 2, GET 3**, real Volta MAX Lite imagery, the approved Christmas copy and a working **Shop Christmas deal** link to the real offer product. No new discount, price or condition was added.
+
+### Homepage cleanup and navigation
+
+The former "Find your charge." category section was removed from `index.html`, along with its render in `home.js`, the `CATEGORIES` data and its CSS — not hidden. Verified nothing else depended on it.
+
+Main navigation now uses a desktop mega menu built from real collections and products: Power Banks, Chargers, Cables & Accessories, and Christmas Offers. Mobile uses expandable groups in the existing menu drawer. No products or categories were invented; every link resolves to a real Shopify collection/product or the local Volta MAX Lite product page.
 
 ## Data integrity — read this
 
