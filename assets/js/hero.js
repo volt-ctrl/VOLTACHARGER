@@ -1,5 +1,5 @@
 /* ============================================================
-   VOLTA — hero carousel and interactive Christmas gift box
+   VOLTA — hero carousel with minimal Christmas deal reveal
    Only touches the hero; all other homepage behaviour is unchanged.
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
@@ -23,29 +23,28 @@ document.addEventListener('DOMContentLoaded', () => {
   let startX = null;
   let resumeTimer = null;
 
-  /* ---------- gift box ---------- */
+  /* ---------- minimal gift box ---------- */
   function openGift(){
     if(!gift) return;
-    giftReveal.hidden = false;
     void giftReveal.offsetWidth; /* force reflow so the transition starts from the closed state */
     gift.classList.add('open');
     giftToggle.setAttribute('aria-expanded','true');
     if(giftClose) giftClose.focus();
+    pauseSoon();
   }
   function closeGift(){
     if(!gift || giftToggle.getAttribute('aria-expanded') !== 'true') return;
     gift.classList.remove('open');
     giftToggle.setAttribute('aria-expanded','false');
-    window.setTimeout(() => { if(!gift.classList.contains('open')) giftReveal.hidden = true; }, 320);
+    window.setTimeout(() => { if(!gift.classList.contains('open')) giftReveal.hidden = true; }, 200);
     giftToggle.focus();
   }
   if(giftToggle){
     giftToggle.addEventListener('click', () => {
       giftToggle.getAttribute('aria-expanded') === 'true' ? closeGift() : openGift();
-      pauseSoon();
     });
   }
-  if(giftClose) giftClose.addEventListener('click', () => { closeGift(); pauseSoon(); });
+  if(giftClose) giftClose.addEventListener('click', () => { closeGift(); });
   document.addEventListener('keydown', e => {
     if(e.key === 'Escape' && gift && giftToggle.getAttribute('aria-expanded') === 'true') closeGift();
   });

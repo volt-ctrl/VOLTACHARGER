@@ -32,28 +32,21 @@
               <div class="hero-product" aria-hidden="true">
                 <img src="https://www.voltacharger.com/cdn/shop/files/voltago_max_image.webp?v=1774350880&width=1080" alt="" width="1080" height="1080" fetchpriority="high">
               </div>
-              <div class="gift" id="gift">
-                <button class="gift-box" id="gift-toggle" aria-expanded="false" aria-controls="gift-reveal" aria-label="Open the Christmas gift to see the Volta Christmas Special">
-                  <span class="gift-cast-shadow" aria-hidden="true"></span>
-                  <span class="gift-base" aria-hidden="true">
-                    <span class="gift-ribbon-v"></span><span class="gift-ribbon-h"></span>
-                  </span>
-                  <span class="gift-lid" aria-hidden="true">
-                    <span class="gift-lid-top"><span class="gift-ribbon-v"></span><span class="gift-ribbon-h"></span></span>
-                    <span class="gift-bow"><i class="bow-loop left"></i><i class="bow-loop right"></i><i class="bow-knot"></i></span>
-                  </span>
-                  <span class="gift-hint" aria-hidden="true">Open your gift</span>
-                </button>
-                <div class="gift-reveal" id="gift-reveal" role="dialog" aria-label="Volta Christmas Special" hidden>
-                  <button class="gift-close" id="gift-close" aria-label="Close the gift">Close <span aria-hidden="true">×</span></button>
-                  <span class="gift-reveal-kicker">VOLTA CHRISTMAS SPECIAL</span>
-                  <img src="https://www.voltacharger.com/cdn/shop/files/maxlite-page-cable.webp?width=1400" alt="Volta MAX Lite magnetic cable" width="1400" height="1400">
-                  <span class="gift-reveal-product">Volta MAX Lite</span>
-                  <strong>BUY 2, GET 3</strong>
-                  <p>Give someone a gift they'll use long after the holidays. Keep a few for yourself, too.</p>
-                  <a class="btn sm" href="https://www.voltacharger.com/products/volta-max-240w-cable">Shop Christmas deal <i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#ar"/></svg></i></a>
-                </div>
-              </div>
+              <!-- Christmas deal reveal: minimal side badge + click to expand -->
+          <div class="gift" id="gift" aria-label="Christmas deal">
+            <button class="gift-box" id="gift-toggle" aria-expanded="false" aria-controls="gift-reveal" aria-label="Open the Christmas deal">
+              <span class="gift-icon" aria-hidden="true">🎁</span>
+            </button>
+            <div class="gift-reveal" id="gift-reveal" role="dialog" aria-label="Volta Christmas Special" hidden>
+              <button class="gift-close" id="gift-close" aria-label="Close the gift">Close <span aria-hidden="true">×</span></button>
+              <span class="gift-reveal-kicker">VOLTA CHRISTMAS SPECIAL</span>
+              <img src="https://www.voltacharger.com/cdn/shop/files/maxlite-page-cable.webp?width=1400" alt="Volta MAX Lite magnetic cable" width="140" height="140">
+              <span class="gift-reveal-product">Volta MAX Lite</span>
+              <strong>BUY 2, GET 3</strong>
+              <p>Give someone a gift they'll use long after the holidays. Keep a few for yourself, too.</p>
+              <a class="btn sm" href="https://www.voltacharger.com/products/volta-max-240w-cable">Shop Christmas deal <i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#ar"/></svg></i></a>
+            </div>
+          </div>
             </div>
           </article>
 
