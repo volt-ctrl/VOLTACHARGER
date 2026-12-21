@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- minimal gift box ---------- */
   function openGift(){
     if(!gift) return;
+    giftReveal.hidden = false;
     void giftReveal.offsetWidth; /* force reflow so the transition starts from the closed state */
     gift.classList.add('open');
     giftToggle.setAttribute('aria-expanded','true');
