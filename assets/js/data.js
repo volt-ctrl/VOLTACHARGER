@@ -1,0 +1,254 @@
+/* ============================================================
+   VOLTA — verified data layer
+   Every value here is taken from one of two referenced sources:
+     [DS]  Volta Design System 2.0 — DESIGN.md / design system site
+     [LIVE] voltacharger.com (homepage, collection, PDP, cart)
+   Nothing is invented. Prices are shown in the currency of their
+   verified source. README.md explains this decision.
+   ============================================================ */
+
+const STORE = 'https://www.voltacharger.com';
+const CDN = STORE + '/cdn/shop/files/';
+const SHOP = 'https://cdn.shopify.com/s/files/1/1812/3983/files/';
+
+/* --- verified imagery -------------------------------------------------- */
+const IMG = {
+  liteCable:   CDN + 'maxlite-page-cable.webp?width=1400',
+  liteDual:    CDN + 'maxlite-page-dual.webp?width=1080',
+  liteElbow:   CDN + 'maxlite-page-elbow.webp?width=1080',
+  liteUsbc:    CDN + 'maxlite-page-tipon-usbc.webp?width=1080',
+  liteLight:   CDN + 'maxlite-page-tipon-light.webp?width=1080',
+  liteMicro:   CDN + 'maxlite-page-tipon-micro.webp?width=1080',
+
+  max:         CDN + 'Volta_MAX_Cable_-_With_3_tips.webp?v=1775595378&width=1080',
+  maxOnly:     CDN + 'braided_blck_xtra.webp?v=1771420482&width=1080',
+  zero:        CDN + 'Volta_Zero-240W.webp?v=1774883390&width=1070',
+  magAdapter:  CDN + 'Straight-mag_Alone.webp?v=1797454599&width=725',
+  extension:   CDN + 'MaxExCGI.webp?v=1732722702&width=1200',
+  carryCase:   CDN + 'case.jpg?v=1747042981&width=1320',
+  magRing:     CDN + 'MagRingProductImage_1.png?v=1725614716&width=1200',
+  tipCase:     CDN + 'TipContainerProductImage.webp?v=1756973219&width=1080',
+  voltago:     CDN + 'voltago_max_image.webp?v=1774350880&width=1080',
+  gan:         CDN + '140w_Product_Image_1.webp?v=1768873636&width=1019',
+  tipsOnly:    CDN + 'silver_tips.webp?v=1769615388&width=1080',
+
+  catCables:   CDN + 'cables_3df28d5c-bf57-45f8-ad28-4bf5604d7468.webp?v=1771253167&width=800',
+  catTpe:      CDN + 'tpe.webp?v=1771255609&width=800',
+  catNylon:    CDN + 'nylon.webp?v=1771255607&width=800',
+  catTips:     CDN + 'tips.webp?v=1771253167&width=800',
+
+  before:      CDN + 'Before_desktop.jpg?v=1678185088&width=1980',
+  after:       CDN + 'After_desktop_5611aeea-2801-45e8-b19c-5282c6997785.jpg?v=1678185551&width=1980',
+  how1:        SHOP + 'how-tos_4.webp?v=1761555980',
+  how2:        SHOP + 'how-tos_2.webp?v=1761555980',
+  how3:        SHOP + 'how-tos_1.webp?v=1761555980',
+  how4:        SHOP + 'how-tos_3.webp?v=1761555980',
+  heroCard:    CDN + 'listing_video4.webp?v=1782124524&width=592',
+  reviewShot:  CDN + 'reviewa.webp?v=1770144676&width=1032',
+  brand:       CDN + 'make_charging_faster.webp?v=1766575082&width=900',
+
+  lifeParent:  CDN + 'parent_with_toddler.webp?v=1767108771&width=1000',
+  lifePet:     CDN + 'Pet-owners_image.webp?v=1762938322&width=1000',
+  lifeGamer:   CDN + 'volta-gamers_image.webp?v=1762938051&width=1000',
+  lifeVision:  CDN + 'visually-impaired_image.webp?v=1771861780&width=1000',
+  lifeElder:   CDN + 'the-elderly_image.webp?v=1762214910&width=1000',
+
+  gallery: [
+    CDN + 'Volta_MAX_Cable_-_With_3_tips.webp?v=1775595378&width=1080',
+    CDN + 'listing_video4.webp?v=1782124524&width=592',
+    CDN + 'magnetic_connection_image.webp?v=1780337029&width=1920',
+    CDN + '240_watts_charging.webp?v=1775595378&width=1750',
+    CDN + 'replace_5_with_one_cable.webp?v=1780337139&width=1920',
+    CDN + 'volta_max_variations.webp?v=1775595378&width=1080'
+  ],
+  wild: [
+    CDN + 'Volta_Max_Cable_Review_Card_1.webp?v=1775627201&width=800',
+    CDN + 'Volta_Max_Cable_Review_Card_2.webp?v=1775627202&width=800',
+    CDN + 'Volta_Max_Cable_Review_Card_3.webp?v=1775627202&width=800'
+  ]
+};
+
+/* --- categories -------------------------------------------------------- */
+const CATEGORIES = [
+  { id:'magnetic-cables', name:'Magnetic Cables', image:IMG.catCables, url:STORE+'/collections/magnetic-cables' },
+  { id:'chargers',        name:'Chargers',        image:IMG.gan,       url:STORE+'/collections/chargers' },
+  { id:'power-banks',     name:'Power Banks',     image:IMG.voltago,   url:STORE+'/collections/power-banks' },
+  { id:'accessories',     name:'Accessories',     image:IMG.carryCase, url:STORE+'/collections/accessories' }
+];
+
+/* --- products -----------------------------------------------------------
+   price: { amount, currency, source, from?, was? }
+   --------------------------------------------------------------------- */
+const PRODUCTS = [
+  {
+    id:'max-lite', title:'Volta MAX Lite', handle:'volta-max-240w-cable',
+    category:'magnetic-cables', image:IMG.liteCable, gallery:[IMG.liteCable,IMG.liteDual,IMG.liteElbow,IMG.liteUsbc,IMG.liteLight,IMG.liteMicro],
+    price:{ amount:33.99, currency:'GBP', source:'DS 2.0 approved price' },
+    tag:'New', availability:'In stock', compat:['USB-C','Lightning','Micro USB'],
+    summary:'One cable, two devices, both charging.',
+    description:'Leave the right tip in each device and one cable charges the lot. Choose a dual head for two devices at once, or a single head for one device at full speed.',
+    specs:[
+      ['Dual head','100W combined, two devices, 80 g'],
+      ['Single head','240W one device, 480 Mbps data, 46 g (straight)'],
+      ['Tips','USB-C, Lightning, Micro USB — all three in every set']
+    ],
+    options:{
+      version:['Dual head','Single straight','Single 90° elbow'],
+      pack:[
+        { label:'3 sets', note:'Buy 2, get 3. Desk, bedside, bag.', price:67.98, was:101.97 },
+        { label:'1 set',  note:'Cable, tips, USB-A adapter and tip tool.', price:33.99 }
+      ]
+    }
+  },
+  {
+    id:'max-cable', title:'Volta MAX Cable', handle:'volta-max-240w-cable',
+    category:'magnetic-cables', image:IMG.max, gallery:IMG.gallery,
+    price:{ amount:72700, currency:'NGN', source:'Live store', from:true },
+    rating:4.6, reviews:102, tag:'Best seller', availability:'In stock', compat:['USB-C','Lightning','Micro USB'],
+    summary:'Stop wearing out your charging port.',
+    description:'Volta MAX brings the same effortless magnetic connection you get on a MacBook to every other device you own. Up to 240W fast charging, 20Gbps data and 4K display on the live store specification.',
+    specs:[['Power','Up to 240W with Power Delivery'],['Data','Up to 20Gbps'],['Display','4K'],['Tips','USB-C, Lightning, Micro USB']],
+    options:{
+      tip:['USB-C','Lightning','Micro USB'],
+      length:['0.5 m','1.5 m'],
+      material:['Nylon braided','TPE']
+    }
+  },
+  {
+    id:'max-cable-only', title:'Volta Max Cable Only', handle:'volta-max-cable-only',
+    category:'magnetic-cables', image:IMG.maxOnly,
+    price:{ amount:31800, currency:'NGN', source:'Live store', from:true, was:45400 },
+    rating:4.6, reviews:47, availability:'In stock', compat:['USB-C','Lightning','Micro USB'],
+    summary:'The cable on its own, ready for the tips you already own.',
+    options:{ length:['0.5 m','1.5 m'], material:['Nylon braided','TPE'] }
+  },
+  {
+    id:'zero', title:'Volta Zero 240W', handle:'volta-max-zero-cable-only',
+    category:'magnetic-cables', image:IMG.zero,
+    price:{ amount:17100, currency:'NGN', source:'Live store', was:24400 },
+    rating:4.7, reviews:7, availability:'In stock', compat:['USB-C'],
+    summary:'A straight 240W USB-C cable for the devices that never leave your desk.',
+    options:{ length:['0.5 m','1.5 m'] }
+  },
+  {
+    id:'mag-adapter', title:'Mag Adapter', handle:'volta-mag-adapters',
+    category:'magnetic-cables', image:IMG.magAdapter,
+    price:{ amount:21900, currency:'NGN', source:'Live store' },
+    rating:4.8, reviews:13, availability:'In stock',
+    summary:'Add a magnetic connection to a cable you already use.'
+  },
+  {
+    id:'extension', title:'Volta USB-C & A Extension Cable', handle:'2m-extension-cable',
+    category:'magnetic-cables', image:IMG.extension,
+    price:{ amount:18300, currency:'NGN', source:'Live store', was:26100 },
+    rating:4.8, reviews:10, availability:'In stock',
+    summary:'Two extra metres of reach when the socket is further away.'
+  },
+  {
+    id:'magring', title:'Volta MagRing', handle:'volta-mag-ring',
+    category:'magnetic-cables', image:IMG.magRing,
+    price:{ amount:11000, currency:'NGN', source:'Live store', was:15800 },
+    rating:4.3, availability:'In stock',
+    summary:'Keep the tip close to the cable when it is not in use.'
+  },
+  {
+    id:'tip-case', title:'Tip Container', handle:'tip-container',
+    category:'magnetic-cables', image:IMG.tipCase,
+    price:{ amount:14000, currency:'NGN', source:'Live store', was:20000 },
+    rating:4.7, availability:'In stock',
+    summary:'A durable, lightweight place for the tips you swap.'
+  },
+  {
+    id:'tips-only', title:'Volta Max Tips Only', handle:'volta-max-tips-only',
+    category:'magnetic-cables', image:IMG.tipsOnly,
+    price:{ amount:33500, currency:'NGN', source:'Live store', from:true },
+    rating:4.7, reviews:94, availability:'In stock',
+    summary:'Replacement tips for the devices you use most.'
+  },
+  {
+    id:'gan-140', title:'140W Giga GaN Charger', handle:'140w-giga-gan-charger',
+    category:'chargers', image:IMG.gan,
+    price:{ amount:164300, currency:'NGN', source:'Live store' },
+    rating:4.7, availability:'In stock',
+    summary:'A compact wall charger for laptops, tablets and phones.'
+  },
+  {
+    id:'voltago', title:'VoltaGo MAX — 27,000 mAh', handle:'voltago-max-powerbank',
+    category:'power-banks', image:IMG.voltago,
+    price:{ amount:302700, currency:'NGN', source:'Live store' },
+    rating:4.7, availability:'In stock',
+    summary:'A high-capacity power bank with a clear LCD power display.'
+  },
+  {
+    id:'carry-case', title:'Volta Carry Case', handle:'volta-carry-case',
+    category:'accessories', image:IMG.carryCase,
+    price:{ amount:12700, currency:'NGN', source:'Live store', was:18000 },
+    rating:4.8, availability:'In stock',
+    summary:'Keep the cable, tips and adapters together in one place.'
+  }
+];
+
+/* --- verified review text (live store, Loox) --------------------------- */
+const REVIEWS = [
+  { name:'Benjamin L.', rating:5, date:'March 4, 2026', text:'A very versatile charging cable. Like the Swiss army knife of gadget charging.' },
+  { name:'Keith A.',    rating:5, date:'April 24, 2026', text:'High quality magnetic cable system — saves a lot of messing around!' },
+  { name:'Marco D.',    rating:5, date:'October 2, 2026', text:'The Volta Max cables are great! I use it for my laptop and smartphone. The connection to my car (Android Carplay) works flawless also.' },
+  { name:'Jim D.',      rating:5, date:'December 17, 2026', text:'Love it.' }
+];
+
+/* --- FAQs: answers only where a verified source exists ------------------ */
+const FAQS = [
+  {
+    q:'Does the magnet pop off while I use my phone?',
+    a:'No. The tip sits flush in the port and the magnet holds through normal use. A firm pull lets it go, which is what protects the port.',
+    source:'DS 2.0'
+  },
+  {
+    q:'Does Volta MAX support fast charging?',
+    a:'The Volta MAX Cable delivers up to 240W with Power Delivery, adjusting output automatically for the fastest safe charge.',
+    source:'Live PDP'
+  },
+  {
+    q:'Can I use it for CarPlay or Android Auto?',
+    a:'Verified customers report using Volta MAX for Android Auto and CarPlay in their cars.',
+    source:'Live review'
+  },
+  {
+    q:'How will my order be shipped?',
+    a:'Volta ships to 150 countries. Shipping is calculated at checkout, and Volta MAX orders include free shipping.',
+    source:'DS 2.0 + live cart'
+  },
+  {
+    q:'Will the tips fit with my case?',
+    a:'The full answer is on Volta’s support pages.',
+    link:STORE + '/pages/faqs', source:'Live store'
+  }
+];
+
+/* --- helpers ------------------------------------------------------------ */
+function money(price){
+  if(!price) return '';
+  const n = price.amount;
+  if(price.currency === 'GBP') return '£' + n.toFixed(2);
+  if(price.currency === 'NGN') return '₦' + n.toLocaleString('en-NG');
+  return n + ' ' + price.currency;
+}
+function priceHTML(price){
+  if(!price) return '';
+  const was = price.was ? '<span class="was">' + money({amount:price.was,currency:price.currency}) + '</span>' : '';
+  return (price.from ? 'From ' : '') + money(price) + was;
+}
+function stars(n){
+  let out = '<span class="stars" aria-hidden="true">';
+  for(let i=0;i<5;i++){
+    out += '<svg viewBox="0 0 24 24"><path d="M12 2.3l2.7 6.1 6.6.6-5 4.4 1.5 6.5L12 16.6 6.2 19.9l1.5-6.5-5-4.4 6.6-.6z"/></svg>';
+  }
+  return out + '</span>';
+}
+function ratingHTML(p){
+  if(!p.rating) return '';
+  return '<span class="rating">' + stars(p.rating) + '<span>' + p.rating.toFixed(1) +
+    (p.reviews ? ' (' + p.reviews + ')' : '') + '</span></span>';
+}
+function productBy(id){ return PRODUCTS.find(p => p.id === id); }
+function productURL(p){ return STORE + '/products/' + p.handle; }

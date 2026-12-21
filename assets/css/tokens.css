@@ -1,0 +1,63 @@
+/* Volta Design System 2.0 — verified tokens
+   Source: https://volta-design-system.vercel.app/DESIGN.md (single source of truth)
+   These values are copied, not invented. Do not add new values without design-lead review. */
+:root{
+  /* colour: brand */
+  --ink:#0d0d0f;
+  --black:#000;
+  --white:#fff;
+  --bg:#ececee;          /* page grey */
+  --or:#eb5017;          /* Volta orange, rationed */
+  --or-deep:#d2430f;     /* orange buttons with white text */
+
+  /* colour: greys */
+  --txt-2:#45474d;
+  --mut:#5d5f66;
+  --txt-hover:#55575d;
+  --txt-off:#8b8d94;
+  --dot:#a3a5ab;
+  --stroke-2:#c3c4c9;
+  --stroke:#d0d1d6;
+  --line:#dcdde0;
+  --txt-inv-2:#b4b6bc;
+  --txt-inv:#e8e9eb;
+  --glass:rgba(22,22,25,.5);
+
+  /* type */
+  --font:Montserrat,system-ui,sans-serif;
+  --fw-body:500; --fw-head:600; --fw-bold:700;
+  --fs-display:clamp(30px,min(9.7vw,28px + 3.9vw),84px);
+  --fs-h2:clamp(32px,4.2vw,56px);
+  --fs-h3:clamp(20px,2.1vw,30px);
+  --fs-pick:clamp(28px,3.3vw,44px);
+  --fs-q:clamp(18px,1.6vw,21px);
+  --fs-num:clamp(28px,3.3vw,46px);
+  --fs-lead:clamp(16px,1.3vw,18px);
+  --fs-body:16px; --fs-btn:15px; --fs-small:14px; --fs-meta:13.5px;
+  --ls-display:-.052em; --ls-h2:-.042em; --ls-h3:-.035em;
+
+  /* radius */
+  --r-pill:99px; --r-round:50%;
+  --r-sheet:32px; --r-card:26px; --r:22px; --r-float:20px;
+  --r-choice:18px; --r-thumb:16px; --r-glass:14px; --r-sm:12px; --r-bar:9px;
+
+  /* elevation */
+  --stroke-rest:inset 0 0 0 1.5px var(--stroke);
+  --stroke-chosen:inset 0 0 0 2.5px var(--ink);
+  --sh-float:0 10px 30px rgba(20,20,25,.08);
+  --sh-sticky:0 8px 30px rgba(0,0,0,.2);
+  --sh-control:0 3px 14px rgba(0,0,0,.16);
+
+  /* layout */
+  --w:1280px; --g:clamp(16px,3.6vw,56px); --h:64px;
+
+  /* motion */
+  --ease:cubic-bezier(.2,.7,.2,1); --t-fast:.2s; --t-base:.3s; --t-slow:.6s;
+}
+
+/* Screen mode: sections fill exactly one screen under the header */
+@media (min-width:760px) and (min-height:600px) and (min-aspect-ratio:1/1){
+  :root{ --S:clamp(536px,calc(100svh - var(--h)),1000px) }
+}
+
+:focus-visible{ outline:3px solid var(--or); outline-offset:3px }

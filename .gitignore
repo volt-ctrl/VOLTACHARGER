@@ -1,0 +1,16 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Dependencies and logs (the prototype has none, but keep the repo clean)
+node_modules/
+npm-debug.log*
+*.log
+
+# Local secrets and environment files
+.env
+.env.*

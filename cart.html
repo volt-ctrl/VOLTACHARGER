@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your bag — VOLTA</title>
+<meta name="description" content="Review your Volta bag, adjust quantities and continue to secure checkout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css"><link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main" class="c" style="padding-bottom:clamp(48px,6vw,92px)">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Your bag</span></nav>
+  <h1 style="margin-bottom:32px">Your bag.</h1>
+
+  <div class="cart-layout" id="cart-layout">
+    <section aria-label="Bag items">
+      <div id="cart-lines"></div>
+      <p class="meta" style="margin-top:20px">Prices are shown in the currency of their verified source. The final total is calculated by Shopify at checkout.</p>
+    </section>
+
+    <aside class="summary" aria-label="Order summary">
+      <h2 style="font-size:24px;margin-bottom:20px">Order summary</h2>
+      <dl id="summary-lines"></dl>
+      <div class="total"><span>Subtotal</span><span id="summary-total"></span></div>
+      <p class="note">Tax included. Shipping calculated at checkout.</p>
+      <a class="btn add" href="https://www.voltacharger.com/cart">Continue to secure checkout <i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="18" height="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 12L5 12"/><path d="M13 18C13 18 19 13.58 19 12C19 10.42 13 6 13 6"/></svg></i></a>
+      <p class="note">You will be taken to voltacharger.com to complete payment. This prototype never collects payment details.</p>
+    </aside>
+  </div>
+
+  <section class="sheet-wrap" style="margin-top:56px" aria-labelledby="cross-title">
+    <div class="sheet">
+      <div class="c">
+        <div class="section-head" style="margin-bottom:32px"><h2 id="cross-title">Complete your setup.</h2></div>
+        <div class="grid-3" id="cross-sell"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 24 24" fill="none"><path d="M18.5 12L5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 18C13 18 19 13.58 19 12C19 10.42 13 6 13 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+</body>
+</html>

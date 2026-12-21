@@ -1,0 +1,4 @@
+# Keep web source files LF-normalised across platforms
+* text=auto eol=lf
+
+*.svg text eol=lf
