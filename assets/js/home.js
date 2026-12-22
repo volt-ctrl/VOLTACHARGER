@@ -12,10 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if(holiday) holiday.innerHTML = ['zero','max-cable-only','extension','carry-case']
     .map(id => holidayCardHTML(productBy(id))).join('');
 
-  /* bestsellers and bundles */
-  const best = document.getElementById('bestsellers');
-  if(best) best.innerHTML = ['max-lite','max-cable','voltago'].map(id => productCardHTML(productBy(id))).join('');
-
+  /* complementary products */
   const bundles = document.getElementById('bundles');
   if(bundles) bundles.innerHTML = ['voltago','gan-140','carry-case'].map(id => productCardHTML(productBy(id))).join('');
 

@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* customer photos and reviews */
   document.getElementById('wild').innerHTML = IMG.wild.map((src,i) =>
-    '<figure class="pcard"><img src="'+src+'" alt="Customer photo of the Volta MAX cable, image '+(i+1)+'" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-float);width:100%"></figure>').join('');
+    '<figure><img src="'+src+'" alt="Customer photo of the Volta MAX cable, image '+(i+1)+'" loading="lazy"></figure>').join('');
   document.getElementById('reviews').innerHTML = REVIEWS.map(r =>
     '<article class="review"><span class="rating">'+stars(r.rating)+'<span>'+r.rating.toFixed(1)+'</span></span>' +
     '<p>'+r.text+'</p><p class="meta">'+r.name+' · Verified · '+r.date+' · Volta MAX Cable</p></article>').join('');

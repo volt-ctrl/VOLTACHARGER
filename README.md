@@ -14,7 +14,7 @@ Open `http://localhost:8080`. No build step, no dependencies.
 
 | Page | File | Covers |
 |---|---|---|
-| Homepage | `index.html` | Announcement, floating glass navigation, hero carousel, Special Holiday Offer, spacious product grid, before/after story, three-step how-it-works, real-life scenes, quote + numbers, complementary products, brand story, FAQs, newsletter/footer |
+| Homepage | `index.html` | Announcement, floating glass navigation, hero carousel, Special Holiday Offer, before/after story, three-step how-it-works, real-life scenes, quote + numbers, complementary products, brand story, FAQs, newsletter/footer |
 | Collection | `collection.html` | Headings, category pills, filters, sort, product cards, ratings, availability, quick add |
 | Product | `product.html?id=max-lite` | Gallery, variants, pack choices, quantity, add to bag, specs, compatibility, shipping, FAQs, real reviews, related products |
 | Cart | `cart.html` | Line items, quantities, variant text, subtotal, cross-sell, secure handoff |
@@ -27,9 +27,15 @@ Cart state persists in `localStorage`. **No payment is collected.** Every checko
 
 ## Visual direction and glassmorphism
 
-The redesign uses a calmer editorial composition: a floating pill header with minimal navigation, a two-column immersive hero, large category tiles, three-product rows with quiet cards, generous section spacing and fewer repeated white sheets.
+The redesign uses a calmer editorial composition: a floating pill header with minimal navigation, a two-column immersive hero, restrained product grids, alternating full-bleed editorial bands and generous section spacing.
 
-Glass is applied deliberately, not everywhere: header, search bar, category labels, floating add control, editorial captions, before/after handle and labels, glass sheets/sheets-on-grey, buy box, cart summary, cart and menu drawers, sticky buy bar and toast. Opaque fallbacks are supplied through `@supports not (backdrop-filter: blur(...))`, and reduced-motion rules disable transitions.
+## Layout grid and information architecture
+
+Every page shares one container: `.c` (`width: min(100% - var(--g) * 2, var(--w))`) is applied once per section, never nested. `.sheet-wrap` is full-bleed with a subtle tinted band and `.c` inside, so headings, descriptions, imagery, product grids and the footer all align to the same left and right edges — verified at 375px (`16–344`), 820px (`30–775`) and 1280px (`46–1219`) on all five pages, with no horizontal overflow.
+
+Redundant content was removed rather than repeated: the "Chosen most often." bestsellers grid (which duplicated hero and product data) and the duplicate social-proof line under the holiday products were removed, leaving the announcement bar and hero proof as the single sources. On the product page, customer reviews and real-life photography are grouped into one "Trusted in the real world." split band so decision-making proof sits together and the page avoids two identical consecutive section layouts.
+
+Glass is applied deliberately, not everywhere: header, search bar, floating add control, editorial captions, before/after handle and labels, editorial bands, buy box, cart summary, cart and menu drawers, sticky buy bar and toast. Opaque fallbacks are supplied through `@supports not (backdrop-filter: blur(...))`, and reduced-motion rules disable transitions.
 
 No new hue was introduced. The glass variables are alpha versions of the existing white, ink and page-grey values, with blur values taken from the two frosted treatments already specified in DS 2.0 (the blurred header and the frosted video caption). This extends the system's existing glass language; it is a deliberate departure from its "almost flat" default and should be signed off by the design lead.
 
