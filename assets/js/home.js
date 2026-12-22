@@ -57,17 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* testimonials: only verified reviews from data.js */
-  const testimonials = document.getElementById('testimonials');
-  if(testimonials){
-    testimonials.innerHTML = REVIEWS.map(r => `
-      <figure class="testimonial">
-        <span class="stars" role="img" aria-label="${r.rating} out of 5 stars">${starSVG.repeat(r.rating)}</span>
-        <blockquote>${r.text}</blockquote>
-        <figcaption><b>${r.name}</b><span>Verified · ${r.date}</span></figcaption>
-      </figure>`).join('');
-  }
-
   /* before / after comparison slider: mouse drag, touch swipe and keyboard */
   const ba = document.getElementById('before-after');
   if(ba){
