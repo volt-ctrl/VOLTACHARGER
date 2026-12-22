@@ -17,3 +17,5 @@ npm-debug.log*
 
 # Local clone of this repository created inside the workspace
 VOLTACHARGER/
+
+.vercel

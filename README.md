@@ -10,7 +10,9 @@ node serve.js
 
 Open `http://localhost:8080`. No build step, no dependencies.
 
-**Active preview link:** `http://localhost:8081` (the server is running with `PORT=8081` because `8080` is occupied locally). Open that URL any time while the local server is running; restart with `PORT=8081 node serve.js` if needed.
+**Team link (Vercel, production):** https://volta-charger.vercel.app — public, no Vercel login required, connected to `main` so every push auto-deploys.
+
+**Local preview:** `http://localhost:8081` (the server is running with `PORT=8081` because `8080` is occupied locally). Restart with `PORT=8081 node serve.js` if needed.
 
 ## What is included
 
