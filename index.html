@@ -44,26 +44,23 @@
     </div>
   </section>
 
-  <!-- Problem, told with imagery -->
+  <!-- Problem: interactive before / after cable comparison -->
   <section class="sec" aria-labelledby="mess-title">
-    <div class="c editorial">
-      <div class="editorial-card">
-        <img src="https://www.voltacharger.com/cdn/shop/files/After_desktop_5611aeea-2801-45e8-b19c-5282c6997785.jpg?v=1678185551&width=1980" alt="A calm desk with a single Volta magnetic cable" width="1980" height="1114" loading="lazy">
-        <div class="glass dark"><strong>Zero mess.</strong><span>One cable. A clearer desk.</span></div>
-      </div>
-      <div class="editorial-copy">
+    <div class="c compare-layout">
+      <div class="compare-copy">
         <span class="meta">The problem</span>
         <h2 id="mess-title">Cables should not clutter your day.</h2>
         <p class="lead">Regular cables tangle, wear out ports and get in the way. Volta magnetic charging clears the mess and protects your tech.</p>
-        <div class="ba" id="before-after" style="margin-top:8px">
-          <img src="https://www.voltacharger.com/cdn/shop/files/Before_desktop.jpg?v=1678185088&width=1980" alt="A desk cluttered with tangled charging cables" width="1980" height="1114">
-          <img class="after" src="https://www.voltacharger.com/cdn/shop/files/After_desktop_5611aeea-2801-45e8-b19c-5282c6997785.jpg?v=1678185551&width=1980" alt="The same desk with a single Volta magnetic cable" width="1980" height="1114">
-          <span class="ba-label">Before</span><span class="ba-label r">After</span>
-          <span class="ba-line" aria-hidden="true"></span>
-          <span class="ba-handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg></span>
-          <label class="visually-hidden" for="ba-range">Compare a cluttered desk with a Volta desk</label>
-          <input id="ba-range" type="range" min="0" max="100" value="50">
-        </div>
+        <p class="compare-hint"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg> Drag or swipe to compare</p>
+      </div>
+      <div class="ba" id="before-after">
+        <img src="https://www.voltacharger.com/cdn/shop/files/Before_desktop.jpg?v=1678185088&width=1980" alt="A desk cluttered with tangled charging cables" width="1980" height="1114" draggable="false">
+        <img class="after" src="https://www.voltacharger.com/cdn/shop/files/After_desktop_5611aeea-2801-45e8-b19c-5282c6997785.jpg?v=1678185551&width=1980" alt="The same desk with a single Volta magnetic cable" width="1980" height="1114" draggable="false">
+        <span class="ba-label">Before</span><span class="ba-label r">After</span>
+        <span class="ba-line" aria-hidden="true"></span>
+        <span class="ba-handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg></span>
+        <label class="visually-hidden" for="ba-range">Compare a cluttered desk with a Volta desk</label>
+        <input id="ba-range" type="range" min="0" max="100" value="50">
       </div>
     </div>
   </section>
@@ -98,9 +95,15 @@
     </div>
   </section>
 
-  <!-- Proof -->
-  <section class="quote" aria-label="Customer review">
-    <div class="c"><blockquote>A very versatile charging cable. Like the Swiss army knife of gadget charging.</blockquote><cite>Benjamin L. · Verified customer</cite></div>
+  <!-- Testimonials: verified reviews from the live store -->
+  <section class="quote" aria-labelledby="testimonials-title">
+    <div class="c">
+      <div class="section-head" style="margin-bottom:36px">
+        <h2 id="testimonials-title">What customers say.</h2>
+        <p class="lead">Verified reviews from the live Volta store.</p>
+      </div>
+      <div class="testimonials" id="testimonials"></div>
+    </div>
   </section>
   <section class="numbers" aria-label="Volta in numbers">
     <div class="c"><div class="numbers-grid">

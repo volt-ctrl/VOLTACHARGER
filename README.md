@@ -29,7 +29,9 @@ Cart state persists in `localStorage`. **No payment is collected.** Every checko
 
 The site is a dark premium technology experience built on approved DS 2.0 tokens only: `--ink`, `--black`, `--white`, `--or`, `--or-deep`, `--txt-inv`, `--txt-inv-2` and `--glass`. Inverse text and hairline tokens are remapped on `body` so inherited components stay legible on dark surfaces without rewriting their structure. A fixed ambient radial atmosphere (brand orange and white light at low alpha) plus subtle liquid gradients on the hero, holiday band and footer give depth without new hues, type sizes, radii or shadow tokens.
 
-Glass is applied selectively — floating header, mega menu, search bar, hero controls, product and editorial glass surfaces, floating add control, before/after handle, buy box, cart summary, drawers, sticky buy bar and toast. Opaque `color-mix` fallbacks are provided via `@supports not (backdrop-filter: blur(...))`, and reduced motion disables all ambient and entrance motion.
+Glass is applied selectively — hero controls, product and editorial glass surfaces, floating add control, comparison labels, buy box, cart summary, drawers, sticky buy bar and toast. **The primary category navigation and its mega menu are solid and opaque (`--black`), with no backdrop blur**, so navigation text never overlaps hero content. Opaque `color-mix` fallbacks are provided via `@supports not (backdrop-filter: blur(...))`, and reduced motion disables all ambient and entrance motion.
+
+Bright orange is rationed to small highlights and interactive states (discount badges, the Christmas sparkle, hover/focus states, the mobile sticky CTA); primary buttons, prices and large editorial bands use neutral white and dark surfaces.
 
 ## Layout grid and information architecture
 
@@ -37,11 +39,13 @@ Every page shares one container: `.c` (`width: min(100% - var(--g) * 2, var(--w)
 
 Redundant content was removed rather than repeated: the "Chosen most often." bestsellers grid (which duplicated hero and product data) and the duplicate social-proof line under the holiday products were removed. On the product page, customer reviews and real-life photography are grouped into one "Trusted in the real world." split band so decision-making proof sits together and the page avoids two identical consecutive section layouts.
 
+"Cables should not clutter your day." is built around the prominent interactive before/after comparison of the real `Before_desktop.jpg` and `After_desktop` assets, with pointer drag, touch swipe and keyboard control plus Before/After labels. The testimonials band displays all four verified Loox reviews from `data.js` in a clean responsive grid — no invented customer identities.
+
 ## Hero carousel: Christmas deals
 
 The homepage hero (`assets/js/hero.js`, `CHRISTMAS_DEALS` in `assets/js/data.js`) is a five-slide promotional carousel showing **one verified offer per slide**: Volta MAX Lite (Buy 2, get 3 · 33% Off), Volta Zero 240W, Volta MAX Cable, Volta USB-C & A Extension Cable and Volta Carry Case (each 30% Off). Every slide carries a Christmas deals label, discount badge, product name, premium product image, original and discounted prices, factual product storytelling and a prominent shopping CTA. All prices, discounts, images, variant notes and links are derived from `data.js` — none are hardcoded or invented.
 
-The former two-slide campaign carousel and the separate gift-badge popup were retired: their purpose (revealing the Christmas deal) is now served directly by the hero carousel itself, removing a redundant interaction layer. The liquid-glass hero carries two slow ambient orbs, a soft product spotlight and a restrained satin ribbon.
+The former two-slide campaign carousel and the separate gift-badge popup were retired: their purpose (revealing the Christmas deal) is now served directly by the hero carousel itself, removing a redundant interaction layer. The hero carries two slow ambient orbs and a soft product spotlight; no gradient ribbon or horizontal gradient line is present.
 
 Autoplay runs every 6.5 seconds and pauses on hover, focus or touch, resuming after interaction ends. Numbered pagination indicators, previous/next arrows, touch swipe, keyboard arrows and `prefers-reduced-motion` are supported. The hero frame has a fixed height so slide changes cause no layout shift. Inactive slides are `inert` and `aria-hidden`.
 
@@ -51,7 +55,7 @@ Autoplay runs every 6.5 seconds and pauses on hover, focus or touch, resuming af
 
 The announcement bar carries both preserved messages: "Buy 2, Get 3 on the Volta MAX Cable." and "Over 350,000 customers worldwide. Trustpilot 4.6 stars".
 
-The holiday section keeps the verified heading, supporting copy and a **View All** link to the real `/collections/holiday-offer`. Its four cards are rendered from `data.js` (Volta Zero 240W, Volta MAX Cable campaign label for the real `max-cable-only` product, Volta USB-C & A Extension Cable and Volta Carry Case), so current prices, compare-at prices, images, variants and purchase links are never hardcoded. Both prices are always shown: current in Volta orange, original muted with strikethrough, plus a dynamically calculated "30% Off" badge. Cards use restrained dark-glass surfaces, fine borders and a stroked **BUY NOW** CTA. The CTA is an outlined pill with a thin `--stroke-2` border, generous horizontal padding and a bare arrow icon (no circular background). On hover/focus the text stays still, the arrow advances 6px on `--t-base`/`--ease`, and the stroke and text shift to `--or`; `:active` gives a shorter 3px advance for touch. It uses only DS 2.0 radius, colour and motion tokens.
+The holiday section keeps the verified heading, supporting copy and a **View All** link to the real `/collections/holiday-offer`. Its four cards are rendered from `data.js` (Volta Zero 240W, Volta MAX Cable campaign label for the real `max-cable-only` product, Volta USB-C & A Extension Cable and Volta Carry Case), so current prices, compare-at prices, images, variants and purchase links are never hardcoded. Both prices are always shown: current in white, original muted with strikethrough, plus a dynamically calculated "30% Off" badge with a restrained orange tint. Cards use restrained dark-glass surfaces, fine borders and a stroked **BUY NOW** CTA. The CTA is an outlined pill with a thin `--stroke-2` border, generous horizontal padding and a bare arrow icon (no circular background). On hover/focus the text stays still, the arrow advances 6px on `--t-base`/`--ease`, and the stroke and text shift to `--or`; `:active` gives a shorter 3px advance for touch. It uses only DS 2.0 radius, colour and motion tokens.
 
 ### Homepage cleanup and navigation
 

@@ -20,7 +20,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const faqs = document.getElementById('faqs');
   if(faqs) faqs.innerHTML = faqHTML(FAQS);
 
-  /* before / after comparison slider */
+  /* testimonials: only verified reviews from data.js */
+  const testimonials = document.getElementById('testimonials');
+  if(testimonials){
+    testimonials.innerHTML = REVIEWS.map(r => `
+      <figure class="testimonial">
+        <span class="stars" role="img" aria-label="${r.rating} out of 5 stars">${starSVG.repeat(r.rating)}</span>
+        <blockquote>${r.text}</blockquote>
+        <figcaption><b>${r.name}</b><span>Verified · ${r.date}</span></figcaption>
+      </figure>`).join('');
+  }
+
+  /* before / after comparison slider: mouse drag, touch swipe and keyboard */
   const ba = document.getElementById('before-after');
   if(ba){
     const range = document.getElementById('ba-range');
@@ -33,6 +44,21 @@ document.addEventListener('DOMContentLoaded', () => {
       line.style.left = v + '%';
       handle.style.left = v + '%';
     };
+    const setFromX = x => {
+      const rect = ba.getBoundingClientRect();
+      const v = Math.max(0, Math.min(100, Math.round(((x - rect.left) / rect.width) * 100)));
+      range.value = v;
+      update();
+    };
+    let dragging = false;
+    ba.addEventListener('pointerdown', e => {
+      dragging = true;
+      ba.setPointerCapture(e.pointerId);
+      setFromX(e.clientX);
+    });
+    ba.addEventListener('pointermove', e => { if(dragging) setFromX(e.clientX); });
+    ba.addEventListener('pointerup', () => { dragging = false; });
+    ba.addEventListener('pointercancel', () => { dragging = false; });
     range.addEventListener('input', update);
     update();
   }

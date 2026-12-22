@@ -54,7 +54,6 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="hero-product">
           <span class="deal-halo" aria-hidden="true"></span>
-          <span class="xmas-ribbon" aria-hidden="true"></span>
           <img src="${d.product.image}" alt="${d.product.cardName || d.product.title}"
             width="1080" height="1080" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
         </div>
