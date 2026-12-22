@@ -25,13 +25,15 @@ Cart state persists in `localStorage`. **No payment is collected.** Every checko
 
 `assets/css/tokens.css` is a copy of the verified Volta Design System 2.0 token block (colour, type, radius, elevation, layout, motion). Logo files are the real supplied SVGs, placed as files rather than retyped text. Icons are inline Hugeicons-style Stroke Rounded paths, used only where a control needs one. Trustpilot green appears only in the proof line.
 
-## Visual direction: dark liquid glass
+## Visual direction: brand fusion — minimalist architecture + liquid glass
 
-The site is a dark premium technology experience built on approved DS 2.0 tokens only: `--ink`, `--black`, `--white`, `--or`, `--or-deep`, `--txt-inv`, `--txt-inv-2` and `--glass`. Inverse text and hairline tokens are remapped on `body` so inherited components stay legible on dark surfaces without rewriting their structure. A fixed ambient radial atmosphere (brand orange and white light at low alpha) plus subtle liquid gradients on the hero, holiday band and footer give depth without new hues, type sizes, radii or shadow tokens.
+The foundation is Volta's palette: `#FFFFFF`, `#171717` (`--brand-black`) and `#EB5017` (`--or`), together with the verified DS 2.0 type, radius and motion tokens. A fixed ambient radial atmosphere plus subtle liquid gradients on the hero, dark sections and footer provide depth without new hues, type sizes, radii or shadow tokens.
 
-Glass is applied selectively — hero controls, product and editorial glass surfaces, floating add control, comparison labels, buy box, cart summary, drawers, sticky buy bar and toast. **The primary category navigation and its mega menu are solid and opaque (`--black`), with no backdrop blur**, so navigation text never overlaps hero content. Opaque `color-mix` fallbacks are provided via `@supports not (backdrop-filter: blur(...))`, and reduced motion disables all ambient and entrance motion.
+**Alternating light and dark rhythm:** `.light` sections restore the DS 2.0 light-surface tokens locally (white background, ink typography, dark primary buttons, orange compare-at price highlights), while dark sections use inverse tokens with soft neutral lighting. The homepage alternates dark hero → light Special Holiday Offer → dark cable comparison → light how-it-works → dark real life → light frosted testimonials → dark numbers → light complementary products → dark brand story → light FAQs → dark footer. The product and cart pages alternate in the same way.
 
-Bright orange is rationed to small highlights and interactive states (discount badges, the Christmas sparkle, hover/focus states, the mobile sticky CTA); primary buttons, prices and large editorial bands use neutral white and dark surfaces.
+Glass is applied selectively — hero pagination and arrows, frosted testimonial cards on the light testimonials band, dark glass captions over step imagery, product media and cards, floating add control, comparison labels and handle, buy box, cart summary, drawers, sticky buy bar and toast. **The primary category navigation and its mega menu are solid and opaque (`--brand-black`), with no backdrop blur**, so navigation text never overlaps hero content. Opaque fallbacks are provided via `@supports not (backdrop-filter: blur(...))`, and reduced motion disables all ambient and entrance motion while preserving every working interaction (hero carousel, before/after drag, menu, drawers, cart).
+
+Bright orange is rationed to small highlights and interactive states (discount badges, the Christmas sparkle, hover/focus states, the mobile sticky CTA, selected price/badge accents on white sections); primary buttons and large editorial bands use neutral white and black.
 
 ## Layout grid and information architecture
 
