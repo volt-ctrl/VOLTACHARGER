@@ -74,6 +74,8 @@ const PRODUCTS = [
     tag:'New', availability:'In stock', compat:['USB-C','Lightning','Micro USB'],
     summary:'One cable, two devices, both charging.',
     description:'Leave the right tip in each device and one cable charges the lot. Choose a dual head for two devices at once, or a single head for one device at full speed.',
+    benefits:['One cable charges two devices at once','240W single-head fast charging','USB-C, Lightning and Micro USB tips in every set','Dual head delivers 100W combined'],
+    inBox:['Magnetic cable','USB-C, Lightning and Micro USB tips','USB-A adapter','Tip tool'],
     specs:[
       ['Dual head','100W combined, two devices, 80 g'],
       ['Single head','240W one device, 480 Mbps data, 46 g (straight)'],
@@ -164,7 +166,18 @@ const PRODUCTS = [
     category:'power-banks', image:IMG.voltago,
     price:{ amount:302700, currency:'NGN', source:'Live store' },
     rating:4.7, availability:'In stock',
-    summary:'A high-capacity power bank with a clear LCD power display.'
+    summary:'27,000 mAh airline-safe power with a clear LCD display and MagSafe compatibility.',
+    description:'A high-capacity power bank with a clear LCD power display, 140W USB-C laptop speed and the ability to charge five devices at once. TSA-approved for air travel, with MagSafe compatibility and a 1.5-hour quick recharge.',
+    benefits:['TSA-approved and airline-safe','140W USB-C laptop speed','Charge 5 devices at once','LCD power display','1.5 hours quick recharge','Emergency power station','MagSafe compatibility'],
+    specs:[
+      ['Capacity','27,000 mAh'],
+      ['Laptop charging','140W USB-C'],
+      ['Multi-device','Charge 5 devices at once'],
+      ['Quick recharge','1.5 hours'],
+      ['Display','LCD power display'],
+      ['Air travel','TSA-approved / airline-safe'],
+      ['Compatibility','MagSafe compatible']
+    ]
   },
   {
     id:'carry-case', title:'Volta Carry Case', handle:'volta-carry-case',

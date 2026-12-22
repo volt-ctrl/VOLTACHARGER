@@ -12,7 +12,7 @@ Open `http://localhost:8080`. No build step, no dependencies.
 
 **Team link (Vercel, production):** https://volta-charger.vercel.app — public, no Vercel login required, connected to `main` so every push auto-deploys.
 
-**Local preview:** `http://localhost:8081` (the server is running with `PORT=8081` because `8080` is occupied locally). Restart with `PORT=8081 node serve.js` if needed.
+**Local preview:** `http://localhost:8082` (the server is running with `PORT=8082` because `8080` and `8081` are occupied locally). Restart with `PORT=8082 node serve.js` if needed.
 
 ## What is included
 
@@ -20,7 +20,7 @@ Open `http://localhost:8080`. No build step, no dependencies.
 |---|---|---|
 | Homepage | `index.html` | Announcement, floating glass navigation, hero carousel, Special Holiday Offer, before/after story, three-step how-it-works, real-life scenes, quote + numbers, complementary products, brand story, FAQs, newsletter/footer |
 | Collection | `collection.html` | Headings, category pills, filters, sort, product cards, ratings, availability, quick add |
-| Product | `product.html?id=max-lite` | Gallery, variants, pack choices, quantity, add to bag, specs, compatibility, shipping, FAQs, real reviews, related products |
+| Product | `product.html?id=max-lite` | CRO-focused light PDP: large gallery with thumbnails, benefit-led purchase panel, variants, quantity, Add to bag + Buy now, reassurance, overview, features, specifications, box contents, demonstration, verified reviews, FAQs, related products, sticky mobile buy bar |
 | Cart | `cart.html` | Line items, quantities, variant text, subtotal, cross-sell, secure handoff |
 
 Cart state persists in `localStorage`. **No payment is collected.** Every checkout action links to the real Shopify store (`voltacharger.com/cart`).
@@ -38,6 +38,12 @@ The foundation is Volta's palette: `#FFFFFF`, `#171717` (`--brand-black`) and `#
 Glass is applied selectively — hero pagination and arrows, frosted testimonial cards on the light testimonials band, dark glass captions over step imagery, product media and cards, floating add control, comparison labels and handle, buy box, cart summary, drawers, sticky buy bar and toast. **The primary category navigation and its mega menu are solid and opaque (`--brand-black`), with no backdrop blur**, so navigation text never overlaps hero content. Opaque fallbacks are provided via `@supports not (backdrop-filter: blur(...))`, and reduced motion disables all ambient and entrance motion while preserving every working interaction (hero carousel, before/after drag, menu, drawers, cart).
 
 Bright orange is rationed to small highlights and interactive states (discount badges, the Christmas sparkle, hover/focus states, the mobile sticky CTA, selected price/badge accents on white sections); primary buttons and large editorial bands use neutral white and black.
+
+## Product detail page (CRO redesign)
+
+`product.html` + `assets/css/pdp.css` + `assets/js/product.js` follow the Volvo EX30 reference's layout principles translated into Volta electronics: soft neutral white/`#ececee` surfaces, generous whitespace, a dominant square product gallery on the left and a contained white purchase panel on the right (rating, name, benefit-led summary, live price/discount, availability, key benefits, variants, quantity, prominent Add to bag + secondary Buy now, delivery/returns/secure-checkout reassurance). Eight scannable content sections follow in purchase-decision order: overview, key features, specifications, what's in the box, demonstration, verified reviews, FAQs and related products. The mobile sticky purchase bar is preserved. Scoped to `.pdp-page`/`.light` so the homepage and other pages are untouched.
+
+Verified content only: `voltago` specs and benefits come from the supplied VoltaGo MAX reference; `max-lite` box contents come from its verified pack note. Where box contents or a demonstration video are not verified, a clearly marked placeholder is shown rather than invented data.
 
 ## Layout grid and information architecture
 
