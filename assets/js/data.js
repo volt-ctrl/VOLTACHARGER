@@ -175,6 +175,43 @@ const PRODUCTS = [
   }
 ];
 
+/* --- Christmas deals: verified promotional products only ---------------
+   Every price, compare-at price, discount, image, name and link is derived
+   from PRODUCTS above. Copy is drawn from verified summaries and specs.
+   --------------------------------------------------------------------- */
+const CHRISTMAS_DEALS = [
+  {
+    id:'max-lite',
+    headline:'Three sets. One thoughtful gift.',
+    label:'Buy 2, get 3 · 3 sets',
+    story:'Leave the right tip in each device and one cable charges the lot. Every set includes USB-C, Lightning and Micro USB tips, with a dual head charging two devices at once. Desk, bedside, bag — a gift they will use long after the holidays.'
+  },
+  {
+    id:'zero',
+    headline:'Pure 240W. Nothing extra.',
+    label:'Straight USB-C · 240W',
+    story:'A straight 240W USB-C cable made for the devices that never leave your desk. Less clutter, full-speed charging for a laptop or phone, and two lengths to choose from. A considered gift for anyone who works from one place.'
+  },
+  {
+    id:'max-cable-only',
+    headline:'Ready for the tips you already own.',
+    label:'Cable only · magnetic',
+    story:'The magnetic Volta cable on its own, compatible with USB-C, Lightning and Micro USB tips. Choose your length and finish, snap onto the tips already in your devices, and protect those ports from daily wear.'
+  },
+  {
+    id:'extension',
+    headline:'Two more metres of freedom.',
+    label:'2 m extension',
+    story:'Adds two extra metres of reach when the socket sits further away. Keeps your existing Volta cable exactly where you need it — a practical gift for desks, bedside tables and living rooms.'
+  },
+  {
+    id:'carry-case',
+    headline:'Everything in its place.',
+    label:'Compact travel case',
+    story:'Keeps the cable, tips and adapters together in one compact case. No loose tips at the bottom of a bag — an easy, useful gift for travellers and commuters who like their setup tidy.'
+  }
+];
+
 /* --- verified review text (live store, Loox) --------------------------- */
 const REVIEWS = [
   { name:'Benjamin L.', rating:5, date:'March 4, 2026', text:'A very versatile charging cable. Like the Swiss army knife of gadget charging.' },

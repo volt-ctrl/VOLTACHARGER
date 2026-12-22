@@ -1,21 +1,75 @@
 /* ============================================================
-   VOLTA — hero carousel with minimal Christmas deal reveal
-   Only touches the hero; all other homepage behaviour is unchanged.
+   VOLTA — Christmas deals hero carousel
+   Slides, prices, discounts and links are rendered from data.js.
+   No hardcoded promotional figures.
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
 
   const root = document.getElementById('hero-carousel');
-  if(!root) return;
-
   const track = document.getElementById('hero-track');
-  const slides = Array.from(root.querySelectorAll('.hero-slide'));
-  const dots = Array.from(root.querySelectorAll('.hero-dot'));
-  const arrows = Array.from(root.querySelectorAll('.hero-arrow'));
-  const gift = document.getElementById('gift');
-  const giftToggle = document.getElementById('gift-toggle');
-  const giftClose = document.getElementById('gift-close');
-  const giftReveal = document.getElementById('gift-reveal');
+  const pager = document.getElementById('hero-pagination');
+  if(!root || !track || typeof CHRISTMAS_DEALS === 'undefined') return;
+
+  const deals = CHRISTMAS_DEALS.map(d => {
+    const p = productBy(d.id);
+    if(!p) return null;
+    const pack = p.options && p.options.pack ? p.options.pack[0] : null;
+    const amount = pack ? pack.price : p.price.amount;
+    const wasAmount = pack ? pack.was : p.price.was;
+    const now = (p.price.from ? 'From ' : '') + money({ amount, currency:p.price.currency });
+    const was = wasAmount ? money({ amount:wasAmount, currency:p.price.currency }) : null;
+    const discount = wasAmount
+      ? (p.price.currency === 'GBP' ? Math.round : Math.ceil)((1 - amount / wasAmount) * 100)
+      : null;
+    const variants = p.options
+      ? Object.keys(p.options).map(k => p.options[k].join(' / ')).join(' · ')
+      : '';
+    return { ...d, product:p, now, was, discount, variants, href:productURL(p) };
+  }).filter(Boolean);
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const arrows = Array.from(root.querySelectorAll('.hero-arrow'));
+
+  /* ---------- render slides and pagination ---------- */
+  track.innerHTML = deals.map((d,i) => `
+    <article class="hero-slide${i === 0 ? ' is-active' : ''}" id="deal-slide-${i}"
+      aria-label="Christmas deal ${i + 1} of ${deals.length}: ${d.product.cardName || d.product.title}"
+      ${i === 0 ? '' : 'aria-hidden="true" inert'}>
+      <span class="hero-ghost" aria-hidden="true">${(d.product.cardName || d.product.title).toUpperCase()}</span>
+      <div class="hero-slide-inner">
+        <div class="hero-copy">
+          <span class="deal-label"><span class="deal-spark" aria-hidden="true">✦</span> Christmas deals</span>
+          <span class="deal-discount">${d.discount ? d.discount + '% Off' : ''}</span>
+          ${i === 0 ? '<h1 class="deal-headline">' + d.headline + '</h1>' : '<h2 class="deal-headline">' + d.headline + '</h2>'}
+          <p class="deal-product">${d.product.cardName || d.product.title}<span class="deal-sub"> · ${d.label}</span></p>
+          <p class="hero-lead">${d.story}</p>
+          <p class="deal-prices">
+            <span class="deal-now">${d.now}</span>
+            ${d.was ? '<span class="deal-was">' + d.was + '</span>' : ''}
+            ${d.variants ? '<span class="deal-variants">' + d.variants + '</span>' : ''}
+          </p>
+          <a class="btn w deal-cta" href="${d.href}">Shop the deal
+            <i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#ar"/></svg></i>
+          </a>
+        </div>
+        <div class="hero-product">
+          <span class="deal-halo" aria-hidden="true"></span>
+          <span class="xmas-ribbon" aria-hidden="true"></span>
+          <img src="${d.product.image}" alt="${d.product.cardName || d.product.title}"
+            width="1080" height="1080" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+        </div>
+      </div>
+    </article>`).join('');
+
+  pager.innerHTML = `
+    <div class="hero-dots">
+      ${deals.map((d,i) => `<button class="hero-dot${i === 0 ? ' is-active' : ''}" data-go="${i}"
+        aria-label="Go to deal ${i + 1}: ${d.product.cardName || d.product.title}"
+        ${i === 0 ? 'aria-current="true"' : ''}><span>${String(i + 1).padStart(2,'0')}</span></button>`).join('')}
+    </div>`;
+
+  const slides = Array.from(track.querySelectorAll('.hero-slide'));
+  const dots = Array.from(pager.querySelectorAll('.hero-dot'));
 
   let index = 0;
   let timer = null;
@@ -23,34 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let startX = null;
   let resumeTimer = null;
 
-  /* ---------- minimal gift box ---------- */
-  function openGift(){
-    if(!gift) return;
-    giftReveal.hidden = false;
-    void giftReveal.offsetWidth; /* force reflow so the transition starts from the closed state */
-    gift.classList.add('open');
-    giftToggle.setAttribute('aria-expanded','true');
-    if(giftClose) giftClose.focus();
-    pauseSoon();
-  }
-  function closeGift(){
-    if(!gift || giftToggle.getAttribute('aria-expanded') !== 'true') return;
-    gift.classList.remove('open');
-    giftToggle.setAttribute('aria-expanded','false');
-    window.setTimeout(() => { if(!gift.classList.contains('open')) giftReveal.hidden = true; }, 200);
-    giftToggle.focus();
-  }
-  if(giftToggle){
-    giftToggle.addEventListener('click', () => {
-      giftToggle.getAttribute('aria-expanded') === 'true' ? closeGift() : openGift();
-    });
-  }
-  if(giftClose) giftClose.addEventListener('click', () => { closeGift(); });
-  document.addEventListener('keydown', e => {
-    if(e.key === 'Escape' && gift && giftToggle.getAttribute('aria-expanded') === 'true') closeGift();
-  });
-
-  /* ---------- carousel ---------- */
   function go(next){
     index = (next + slides.length) % slides.length;
     track.style.transform = 'translateX(-' + (index * 100) + '%)';
@@ -67,14 +93,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if(i === index) dot.setAttribute('aria-current','true');
       else dot.removeAttribute('aria-current');
     });
-    if(index !== 0) closeGift();
   }
 
   function stop(){ if(timer){ clearInterval(timer); timer = null; } }
   function start(){
     stop();
     if(reduce || paused || document.hidden) return;
-    timer = window.setInterval(() => go(index + 1), 6000);
+    timer = window.setInterval(() => go(index + 1), 6500);
   }
   function pause(){ paused = true; stop(); }
   function resume(){ paused = false; start(); }

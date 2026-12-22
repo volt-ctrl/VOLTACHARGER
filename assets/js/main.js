@@ -172,7 +172,7 @@ function headerHTML(){
   <header class="hdr">
     <div class="hdr-in">
       <button class="iconbtn menu-toggle" aria-label="Open menu" aria-expanded="false">${icon('menu')}</button>
-      <a class="logo" href="index.html" aria-label="Volta home"><img src="assets/img/volta-logo-black.svg" width="93" height="30" alt="Volta"></a>
+      <a class="logo" href="index.html" aria-label="Volta home"><img src="assets/img/volta-logo-white.svg" width="93" height="30" alt="Volta"></a>
       <nav class="nav" aria-label="Main navigation">${navItems}<a class="nav-link" href="${STORE}/pages/about-volta-2026">About Us</a></nav>
       <div class="hdr-actions">
         <button class="iconbtn search-toggle" aria-label="Open search" aria-expanded="false">${icon('search')}</button>

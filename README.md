@@ -1,6 +1,6 @@
 # VOLTA e-commerce redesign — front-end prototype
 
-A responsive, working front-end prototype of the Volta shopping experience. Brand colours, typography, radii and motion come from the **Volta Design System 2.0**; the visual direction is premium editorial minimalism with strategic, subtle glassmorphism.
+A responsive, working front-end prototype of the Volta shopping experience. Brand colours, typography, radii and motion come from the **Volta Design System 2.0**; the visual direction is a dark liquid-glass premium technology experience with editorial clarity.
 
 ## Run it
 
@@ -25,32 +25,25 @@ Cart state persists in `localStorage`. **No payment is collected.** Every checko
 
 `assets/css/tokens.css` is a copy of the verified Volta Design System 2.0 token block (colour, type, radius, elevation, layout, motion). Logo files are the real supplied SVGs, placed as files rather than retyped text. Icons are inline Hugeicons-style Stroke Rounded paths, used only where a control needs one. Trustpilot green appears only in the proof line.
 
-## Visual direction and glassmorphism
+## Visual direction: dark liquid glass
 
-The redesign uses a calmer editorial composition: a floating pill header with minimal navigation, a two-column immersive hero, restrained product grids, alternating full-bleed editorial bands and generous section spacing.
+The site is a dark premium technology experience built on approved DS 2.0 tokens only: `--ink`, `--black`, `--white`, `--or`, `--or-deep`, `--txt-inv`, `--txt-inv-2` and `--glass`. Inverse text and hairline tokens are remapped on `body` so inherited components stay legible on dark surfaces without rewriting their structure. A fixed ambient radial atmosphere (brand orange and white light at low alpha) plus subtle liquid gradients on the hero, holiday band and footer give depth without new hues, type sizes, radii or shadow tokens.
+
+Glass is applied selectively — floating header, mega menu, search bar, hero controls, product and editorial glass surfaces, floating add control, before/after handle, buy box, cart summary, drawers, sticky buy bar and toast. Opaque `color-mix` fallbacks are provided via `@supports not (backdrop-filter: blur(...))`, and reduced motion disables all ambient and entrance motion.
 
 ## Layout grid and information architecture
 
 Every page shares one container: `.c` (`width: min(100% - var(--g) * 2, var(--w))`) is applied once per section, never nested. `.sheet-wrap` is full-bleed with a subtle tinted band and `.c` inside, so headings, descriptions, imagery, product grids and the footer all align to the same left and right edges — verified at 375px (`16–344`), 820px (`30–775`) and 1280px (`46–1219`) on all five pages, with no horizontal overflow.
 
-Redundant content was removed rather than repeated: the "Chosen most often." bestsellers grid (which duplicated hero and product data) and the duplicate social-proof line under the holiday products were removed, leaving the announcement bar and hero proof as the single sources. On the product page, customer reviews and real-life photography are grouped into one "Trusted in the real world." split band so decision-making proof sits together and the page avoids two identical consecutive section layouts.
+Redundant content was removed rather than repeated: the "Chosen most often." bestsellers grid (which duplicated hero and product data) and the duplicate social-proof line under the holiday products were removed. On the product page, customer reviews and real-life photography are grouped into one "Trusted in the real world." split band so decision-making proof sits together and the page avoids two identical consecutive section layouts.
 
-Glass is applied deliberately, not everywhere: header, search bar, floating add control, editorial captions, before/after handle and labels, editorial bands, buy box, cart summary, cart and menu drawers, sticky buy bar and toast. Opaque fallbacks are supplied through `@supports not (backdrop-filter: blur(...))`, and reduced-motion rules disable transitions.
+## Hero carousel: Christmas deals
 
-No new hue was introduced. The glass variables are alpha versions of the existing white, ink and page-grey values, with blur values taken from the two frosted treatments already specified in DS 2.0 (the blurred header and the frosted video caption). This extends the system's existing glass language; it is a deliberate departure from its "almost flat" default and should be signed off by the design lead.
+The homepage hero (`assets/js/hero.js`, `CHRISTMAS_DEALS` in `assets/js/data.js`) is a five-slide promotional carousel showing **one verified offer per slide**: Volta MAX Lite (Buy 2, get 3 · 33% Off), Volta Zero 240W, Volta MAX Cable, Volta USB-C & A Extension Cable and Volta Carry Case (each 30% Off). Every slide carries a Christmas deals label, discount badge, product name, premium product image, original and discounted prices, factual product storytelling and a prominent shopping CTA. All prices, discounts, images, variant notes and links are derived from `data.js` — none are hardcoded or invented.
 
-**Cannondale reference:** the reference image is visible in the conversation. Its composition informed the hero: a dark studio frame, the product large and central, oversized ghosted typography behind it, a compact left text block, minimal left pagination and right arrows. No Cannondale branding, colours or content were copied.
+The former two-slide campaign carousel and the separate gift-badge popup were retired: their purpose (revealing the Christmas deal) is now served directly by the hero carousel itself, removing a redundant interaction layer. The liquid-glass hero carries two slow ambient orbs, a soft product spotlight and a restrained satin ribbon.
 
-## Hero carousel
-
-The homepage hero is a two-slide carousel (`assets/js/hero.js`, styles in the hero block of `style.css`):
-
-- **Slide 01** — VoltaGo MAX power bank campaign, using the real `voltago_max_image.webp` asset, with the Christmas gift badge positioned lower on the right and shown on this slide only.
-- **Slide 02** — Volta MAX Lite Christmas campaign with BUY 2, GET 3 as the primary focus, using the real `maxlite-page-cable.webp` asset, presented on a warm spotlight stage with a restrained satin ribbon.
-
-The arrows sit in their own right-hand rail; the gift badge is positioned lower on the right of the power-bank slide, keeping its size and right-hand inset while clearing both the product and the navigation controls. It is present on slide 01 only (inactive on the Christmas slide), and on tablet/mobile it sits above the horizontal arrow bar so the two never compete. The badge opens on click/tap to reveal the Max Lite offer and a working CTA, and closes via its close button, the Escape key or slide change. Its `giftShake` keyframe rests for most of its eight-second cycle, gives a short gentle wobble to draw attention, then rests again; reduced motion disables it. No gift-box photograph exists in the supplied references, so the badge uses a simple gift glyph and DS 2.0 glass tokens; the product inside is the real Max Lite asset.
-
-Autoplay runs every six seconds and pauses on hover, focus or touch, resuming after interaction ends. Pagination dots, previous/next arrows, touch swipe, keyboard arrows and `prefers-reduced-motion` are supported. Inactive slides are `inert` and `aria-hidden`.
+Autoplay runs every 6.5 seconds and pauses on hover, focus or touch, resuming after interaction ends. Numbered pagination indicators, previous/next arrows, touch swipe, keyboard arrows and `prefers-reduced-motion` are supported. The hero frame has a fixed height so slide changes cause no layout shift. Inactive slides are `inert` and `aria-hidden`.
 
 ### Section order and Special Holiday Offer
 
@@ -58,15 +51,7 @@ Autoplay runs every six seconds and pauses on hover, focus or touch, resuming af
 
 The announcement bar carries both preserved messages: "Buy 2, Get 3 on the Volta MAX Cable." and "Over 350,000 customers worldwide. Trustpilot 4.6 stars".
 
-The holiday section keeps the verified heading, supporting copy and a **View All** link to the real `/collections/holiday-offer`. Its four cards are rendered from `data.js` (Volta Zero 240W, Volta MAX Cable campaign label for the real `max-cable-only` product, Volta USB-C & A Extension Cable and Volta Carry Case), so current prices, compare-at prices, images, variants and purchase links are never hardcoded. Both prices are always shown: current in Volta deep orange, original muted with strikethrough, plus a dynamically calculated "30% Off" badge. Cards use restrained glass surfaces, fine borders and a stroked **BUY NOW** CTA. The CTA is an outlined pill with a thin `--stroke-2` border, generous horizontal padding and a bare arrow icon (no circular background). On hover/focus the text stays still, the arrow advances 6px on `--t-base`/`--ease`, and the stroke and text shift to `--or-deep`; `:active` gives a shorter 3px advance for touch. It uses only DS 2.0 radius, colour and motion tokens.
-
-### Christmas gift badge and luxury deal reveal
-
-The 3D satin box was replaced with a minimal glass badge (`🎁`) on the power-bank slide. It uses existing DS 2.0 tokens (`--glass-bg-strong`, `--glass-line`, `--sh-float`, `--glass-blur-sm`) with an `@supports` opaque fallback; no new radii, shadow tokens or type sizes were introduced. A gentle `giftShake` keyframe (8-second cycle with rests, ±2.5° wobble) draws attention and is disabled under `prefers-reduced-motion`.
-
-Opening reveals a premium holiday card art-directed as a gift: deep green-to-ink frosted surface, a thin champagne hairline, a diagonal satin ribbon (muted red with a warm sheen), a warm radial spotlight behind the real MAX Lite cable imagery with layered shadows, a gold sparkle ornament and wide-tracked kicker, fine champagne rules, and **BUY 2, GET 3** set largest in champagne. Three restrained festive accent variables (`--xmas-green`, `--xmas-gold`, `--xmas-red`) are scoped to the Christmas components only; they are decorative and add no new commercial claim. The card uses the same stroked **BUY NOW** CTA in a light variant. No new discount, price or condition was added — the verified BUY 2, GET 3 offer is preserved.
-
-The card opens to the left of the rail on desktop and is right-anchored inside the hero frame on tablet/mobile, verified to stay within the frame at 375/820/1280px.
+The holiday section keeps the verified heading, supporting copy and a **View All** link to the real `/collections/holiday-offer`. Its four cards are rendered from `data.js` (Volta Zero 240W, Volta MAX Cable campaign label for the real `max-cable-only` product, Volta USB-C & A Extension Cable and Volta Carry Case), so current prices, compare-at prices, images, variants and purchase links are never hardcoded. Both prices are always shown: current in Volta orange, original muted with strikethrough, plus a dynamically calculated "30% Off" badge. Cards use restrained dark-glass surfaces, fine borders and a stroked **BUY NOW** CTA. The CTA is an outlined pill with a thin `--stroke-2` border, generous horizontal padding and a bare arrow icon (no circular background). On hover/focus the text stays still, the arrow advances 6px on `--t-base`/`--ease`, and the stroke and text shift to `--or`; `:active` gives a shorter 3px advance for touch. It uses only DS 2.0 radius, colour and motion tokens.
 
 ### Homepage cleanup and navigation
 
