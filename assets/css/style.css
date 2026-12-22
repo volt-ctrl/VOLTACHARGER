@@ -52,7 +52,7 @@ h1,h2,h3,h4,p,blockquote,figure{margin:0}
 :root{
   --brand-black:#171717;
   /* DS 2.0 light-surface values, retained for alternating white sections */
-  --ds-txt-2:#45474d; --ds-mut:#5d5f66; --ds-txt-off:#8b8d94; --ds-dot:#a3a5ab;
+  --ds-bg:#ececee; --ds-txt-2:#45474d; --ds-mut:#5d5f66; --ds-txt-off:#8b8d94; --ds-dot:#a3a5ab;
   --ds-stroke-2:#c3c4c9; --ds-stroke:#d0d1d6; --ds-line:#dcdde0;
   --ds-sh-float:0 10px 30px rgba(20,20,25,.08);
   --ds-sh-sticky:0 8px 30px rgba(0,0,0,.2);
@@ -110,7 +110,7 @@ h1,h2,h3,h4,p,blockquote,figure{margin:0}
 .light .step .glass span{color:var(--txt-inv)}
 .light .step .glass .num{color:#fff}
 .light .sheet-wrap .sheet{background:var(--white);border-block:1px solid var(--ds-line)}
-.light.quote{background:linear-gradient(180deg,var(--bg),var(--white) 45%,var(--bg));
+.light.quote{background:linear-gradient(180deg,var(--ds-bg),var(--white) 45%,var(--ds-bg));
   border-block:1px solid var(--ds-line)}
 .light .testimonial{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);
   border-radius:var(--r-card);padding:24px;box-shadow:var(--ds-sh-float);
@@ -344,7 +344,8 @@ h3{font-size:var(--fs-h3);line-height:1.15;letter-spacing:var(--ls-h3)}
 /* ---------- liquid section atmosphere ---------- */
 .holiday{padding-block:clamp(56px,7vw,96px);
   background:radial-gradient(60% 60% at 82% 0%,rgba(235,80,23,.035),transparent 70%),var(--brand-black)}
-.holiday.light{background:radial-gradient(60% 60% at 82% 0%,rgba(235,80,23,.04),transparent 70%),var(--white)}
+.holiday.light{background:radial-gradient(60% 60% at 82% 0%,rgba(235,80,23,.04),transparent 70%),
+  linear-gradient(180deg,var(--ds-bg),var(--white) 38%)}
 .sheet-wrap .sheet{background:linear-gradient(180deg,rgba(255,255,255,.032),rgba(255,255,255,.018))}
 .liquid-dark{background:radial-gradient(70% 60% at 50% 0%,rgba(255,255,255,.04),transparent 70%),var(--brand-black)}
 .numbers,.foot{border-top:1px solid var(--glass-line-dark)}
