@@ -41,9 +41,15 @@ Bright orange is rationed to small highlights and interactive states (discount b
 
 ## Product detail page (CRO redesign)
 
-`product.html` + `assets/css/pdp.css` + `assets/js/product.js` follow the Volvo EX30 reference's layout principles translated into Volta electronics: soft neutral white/`#ececee` surfaces, generous whitespace, a dominant square product gallery on the left and a contained white purchase panel on the right (rating, name, benefit-led summary, live price/discount, availability, key benefits, variants, quantity, prominent Add to bag + secondary Buy now, delivery/returns/secure-checkout reassurance). Eight scannable content sections follow in purchase-decision order: overview, key features, specifications, what's in the box, demonstration, verified reviews, FAQs and related products. The mobile sticky purchase bar is preserved. Scoped to `.pdp-page`/`.light` so the homepage and other pages are untouched.
+`product.html` + `assets/css/pdp.css` + `assets/js/product.js` follow the Volvo EX30 reference's layout principles translated into Volta electronics: soft neutral white/`#ececee` surfaces, generous whitespace, a dominant square product gallery on the left and a contained frosted-white purchase panel on the right (rating, name, benefit-led summary, live price/savings, availability, key benefits, package summary, quantity, Add to bag + Buy now, delivery/returns/secure-checkout reassurance).
 
-Verified content only: `voltago` specs and benefits come from the supplied VoltaGo MAX reference; `max-lite` box contents come from its verified pack note. Where box contents or a demonstration video are not verified, a clearly marked placeholder is shown rather than invented data.
+**CTA interaction design:** Add to bag uses a solid `#171717` black button with white text and a bare plus icon that lifts 3px on hover; Buy now is an outlined transparent button with a bare arrow that advances 6px on hover. Neither icon has a frame or circular background. Both actions are functional (local cart + real Shopify product handoff).
+
+**VoltaGo MAX package selection** (`VOLTAGO_PACKAGES` in `data.js`) presents three selectable cards with verified live-store prices, compare-at prices, savings, shipping and inclusions: The Solo (₦193,505 / was ₦297,700, Save ₦104,195, free shipping + free carry-on case), The Travel Pack (₦223,823 / was ₦378,000, Save ₦154,177, expedited free shipping + Volta MAX Cable), and The Power Bundle (₦287,849 / was ₦539,600, Save ₦251,751, Best Value, expedited free shipping + 140W Giga GaN Charger + Volta MAX Cable). Selecting a package updates the hero price, savings, box contents and cart configuration.
+
+A five-step "Getting Started With Your VoltaGo MAX" guide, a compact payment-methods strip (the eight providers listed in the live store footer), the homepage's dark frosted testimonial carousel (`testimonials.js`) and the homepage's dark glass FAQ accordion (`VOLTAGO_FAQS` for VoltaGo MAX, `FAQS` otherwise) complete the page. The mobile sticky purchase bar is preserved. Scoped to `.pdp-page`/`.light` so other pages are untouched.
+
+Verified content only: `voltago` specs, benefits, packages and FAQs come from the supplied VoltaGo MAX reference; `max-lite` box contents come from its verified pack note. Where box contents or a demonstration video are not verified, a clearly marked placeholder is shown rather than invented data.
 
 ## Layout grid and information architecture
 

@@ -240,6 +240,76 @@ const CHRISTMAS_DEALS = [
   }
 ];
 
+/* --- VoltaGo MAX packages (verified from the live product page) --------
+   Prices, compare-at prices, savings, shipping and inclusions are taken
+   directly from the supplied VoltaGo MAX product page reference.
+   --------------------------------------------------------------------- */
+const VOLTAGO_PACKAGES = [
+  {
+    id:'solo', name:'The Solo', price:193505, was:297700, save:104195,
+    shipping:'Free shipping', badge:'', freeCase:true,
+    items:[
+      { id:'voltago', name:'VoltaGo MAX — 27,000 mAh', image:IMG.voltago }
+    ]
+  },
+  {
+    id:'travel', name:'The Travel Pack', price:223823, was:378000, save:154177,
+    shipping:'Expedited free shipping', badge:'', freeCase:true,
+    items:[
+      { id:'voltago', name:'VoltaGo MAX — 27,000 mAh', image:IMG.voltago },
+      { id:'max-cable', name:'Volta MAX Cable', image:IMG.max }
+    ]
+  },
+  {
+    id:'power', name:'The Power Bundle', price:287849, was:539600, save:251751,
+    shipping:'Expedited free shipping', badge:'Best Value', freeCase:true,
+    items:[
+      { id:'voltago', name:'VoltaGo MAX — 27,000 mAh', image:IMG.voltago },
+      { id:'gan-140', name:'140W Giga GaN Charger', image:IMG.gan },
+      { id:'max-cable', name:'Volta MAX Cable', image:IMG.max }
+    ]
+  }
+];
+
+/* --- VoltaGo MAX pre-purchase FAQs (verified sources only) -------------- */
+const VOLTAGO_FAQS = [
+  {
+    q:'What devices can the VoltaGo MAX charge?',
+    a:'Charge up to 5 devices at once across 140W USB-C1, 45W USB-C2, 20W USB-C3 and 18W USB-A, plus Qi2 magnetic wireless charging. Single-port output reaches up to 140W; multi-port output reaches up to 223W.',
+    source:'Live PDP'
+  },
+  {
+    q:'How do I charge the VoltaGo MAX?',
+    a:'Connect the power bank to a USB-C charger. A quick recharge takes 1.5 hours.',
+    source:'Live PDP'
+  },
+  {
+    q:'How does wireless charging work?',
+    a:'Align a Qi2-compatible device with the magnetic circle on the front of the VoltaGo MAX to activate wireless charging.',
+    source:'Live PDP'
+  },
+  {
+    q:'What comes with each package?',
+    a:'Every package includes 1 free carry-on case. The Solo includes the VoltaGo MAX; the Travel Pack adds the Volta MAX Cable; the Power Bundle adds the 140W Giga GaN Charger and Volta MAX Cable.',
+    source:'Live PDP'
+  },
+  {
+    q:'How long does charging take?',
+    a:'The VoltaGo MAX recharges in 1.5 hours. It delivers up to 140W from a single USB-C port and up to 223W across multiple ports.',
+    source:'Live PDP'
+  },
+  {
+    q:'What are the available delivery options?',
+    a:'Volta ships to 150 countries. Free shipping applies to Volta MAX orders; the Travel Pack and Power Bundle include expedited free shipping.',
+    source:'DS 2.0 + live PDP'
+  },
+  {
+    q:'What is the return or warranty policy?',
+    a:'You have 30 days to return your order. Detailed warranty terms are confirmed on the live Volta product page.',
+    source:'Live PDP'
+  }
+];
+
 /* --- verified review text (live store, Loox) --------------------------- */
 const REVIEWS = [
   { name:'Benjamin L.', rating:5, date:'March 4, 2026', text:'A very versatile charging cable. Like the Swiss army knife of gadget charging.' },

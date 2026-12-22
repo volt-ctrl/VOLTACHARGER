@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Volta product — VOLTA</title>
-<meta name="description" content="Product details, specifications, compatibility, reviews and delivery information for Volta magnetic charging products.">
+<title>VoltaGo MAX — VOLTA</title>
+<meta name="description" content="VoltaGo MAX 27,000 mAh airline-safe power bank with 140W USB-C, Qi2 wireless charging and LCD display. Compare packages, specifications and verified reviews.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css"><link rel="stylesheet" href="assets/css/style.css">
@@ -15,9 +15,9 @@
 <main id="main">
 
   <div class="c">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="collection.html">Shop</a><span>/</span><span id="crumb-product">Product</span></nav>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="collection.html">Shop</a><span>/</span><span id="crumb-product">VoltaGo MAX — 27,000 mAh</span></nav>
 
-    <!-- Above the fold: gallery + purchase panel -->
+    <!-- Product hero: gallery + purchase panel -->
     <div class="pdp-hero">
       <div class="pdp-gallery-col">
         <div class="pdp-stage" id="gallery-main" aria-label="Product image"></div>
@@ -38,6 +38,11 @@
         <p class="pdp-stock" id="p-stock"></p>
         <ul class="pdp-benefits" id="p-benefits"></ul>
 
+        <div class="pdp-package-summary" id="p-package-summary" hidden>
+          <div><span class="meta">Selected package</span><b id="p-package-name"></b></div>
+          <a href="#choose-package" class="linkbtn">Change package</a>
+        </div>
+
         <div id="p-options"></div>
 
         <div class="pdp-qty-row">
@@ -50,8 +55,12 @@
         </div>
 
         <div class="pdp-actions">
-          <button class="btn pdp-add" id="p-add">Add to bag <i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="18" height="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></button>
-          <a class="btn pdp-buy-now" id="p-buy-now" href="https://www.voltacharger.com">Buy now <i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#ar"/></svg></i></a>
+          <button class="btn pdp-add" id="p-add">Add to bag
+            <svg class="pdp-plus" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <a class="btn pdp-buy-now" id="p-buy-now" href="https://www.voltacharger.com/products/voltago-max-powerbank">Buy now
+            <svg class="pdp-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </a>
         </div>
 
         <ul class="pdp-reassurance">
@@ -65,26 +74,38 @@
     </div>
   </div>
 
+  <!-- Package selection (VoltaGo MAX) -->
+  <section class="pdp-section pdp-tint" id="choose-package" aria-labelledby="package-title" hidden>
+    <div class="c">
+      <div class="pdp-head"><span class="pdp-eyebrow">How it comes</span>
+        <h2 id="package-title">Choose Your VoltaGo MAX Package</h2>
+        <p class="lead">Every package includes a free carry-on case. Select the setup that fits how you charge.</p>
+      </div>
+      <div class="pdp-packages" id="package-grid" role="radiogroup" aria-label="VoltaGo MAX packages"></div>
+    </div>
+  </section>
+
   <!-- 1. Product overview -->
   <section class="pdp-section" aria-labelledby="overview-title">
-    <div class="c pdp-narrow">
-      <span class="pdp-eyebrow">Overview</span>
-      <h2 id="overview-title">Built to make charging effortless.</h2>
-      <p class="lead" id="p-overview"></p>
+    <div class="c">
+      <div class="pdp-head"><span class="pdp-eyebrow">Overview</span><h2 id="overview-title">Power that goes further.</h2>
+        <p class="lead" id="p-overview"></p>
+      </div>
+      <div class="pdp-showcase" id="p-showcase"></div>
     </div>
   </section>
 
   <!-- 2. Key features and benefits -->
   <section class="pdp-section pdp-tint" aria-labelledby="features-title">
     <div class="c">
-      <div class="pdp-head"><span class="pdp-eyebrow">Why Volta</span><h2 id="features-title">Key features and benefits.</h2></div>
+      <div class="pdp-head"><span class="pdp-eyebrow">Why VoltaGo MAX</span><h2 id="features-title">Built for the devices that matter.</h2></div>
       <div class="pdp-feature-grid" id="p-features"></div>
     </div>
   </section>
 
   <!-- 3. Product specifications -->
   <section class="pdp-section" aria-labelledby="specs-title">
-    <div class="c pdp-narrow">
+    <div class="c">
       <div class="pdp-head"><span class="pdp-eyebrow">Details</span><h2 id="specs-title">Product specifications.</h2></div>
       <table class="pdp-table"><tbody id="p-specs"></tbody></table>
       <p class="meta" style="margin-top:16px">Specifications are taken from the referenced Volta sources. Availability is confirmed at checkout.</p>
@@ -93,37 +114,70 @@
 
   <!-- 4. What's in the box -->
   <section class="pdp-section pdp-tint" aria-labelledby="box-title">
-    <div class="c pdp-narrow">
+    <div class="c">
       <div class="pdp-head"><span class="pdp-eyebrow">In the box</span><h2 id="box-title">What's included.</h2></div>
       <ul class="pdp-box-list" id="p-box"></ul>
     </div>
   </section>
 
-  <!-- 5. Product demonstration -->
-  <section class="pdp-section" aria-labelledby="demo-title">
+  <!-- 5. How to use -->
+  <section class="pdp-section" id="getting-started" aria-labelledby="guide-title" hidden>
+    <div class="c">
+      <div class="pdp-head"><span class="pdp-eyebrow">First time here</span><h2 id="guide-title">Getting Started With Your VoltaGo MAX</h2></div>
+      <div class="pdp-steps" id="guide-grid"></div>
+    </div>
+  </section>
+
+  <!-- 6. Product demonstration -->
+  <section class="pdp-section pdp-tint" aria-labelledby="demo-title">
     <div class="c">
       <div class="pdp-head"><span class="pdp-eyebrow">See it in detail</span><h2 id="demo-title">Product demonstration.</h2></div>
       <div class="pdp-demo" id="p-demo"></div>
     </div>
   </section>
 
-  <!-- 6. Customer reviews and testimonials -->
-  <section class="pdp-section pdp-tint" aria-labelledby="reviews-title">
+  <!-- 7. Payment options -->
+  <section class="pdp-section pdp-tint2" aria-labelledby="payment-title">
+    <div class="c pdp-payment">
+      <div><span class="pdp-eyebrow">Payment</span><h2 id="payment-title">Secure ways to pay.</h2>
+        <p class="meta">Checkout is completed securely on voltacharger.com.</p></div>
+      <ul class="pdp-payments" id="payment-methods"></ul>
+    </div>
+  </section>
+
+  <!-- 8. Customer reviews — homepage visual language -->
+  <section class="quote tm-section" aria-labelledby="testimonials-title">
     <div class="c">
-      <div class="pdp-head"><span class="pdp-eyebrow">Customer voices</span><h2 id="reviews-title">Customer reviews.</h2><p class="lead" id="reviews-lead">Overall rating: 4.6 / 5 from 102 reviews on the live Volta store.</p></div>
-      <div class="pdp-reviews" id="reviews"></div>
+      <div class="tm-intro">
+        <div class="tm-eyebrow" aria-hidden="true">
+          <span class="tm-line"></span><span class="tm-pill"><i class="tm-spark"></i>Testimonials</span><span class="tm-line"></span>
+        </div>
+        <h2 id="testimonials-title">What our customers are saying</h2>
+        <p class="lead">Real experiences from people who trust Volta to keep their everyday devices powered and connected.</p>
+      </div>
+      <div class="tm-viewport" id="testimonial-carousel" tabindex="0" aria-roledescription="carousel" aria-label="Customer testimonials">
+        <div class="tm-track" id="testimonial-track"></div>
+      </div>
+      <div class="tm-controls">
+        <button class="tm-arrow" data-dir="-1" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="18" height="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12L19 12"/><path d="M11 6C11 6 5 10.42 5 12C5 13.58 11 18 11 18"/></svg></button>
+        <div class="tm-dots" id="testimonial-dots" role="group" aria-label="Choose testimonial"></div>
+        <button class="tm-arrow" data-dir="1" aria-label="Next testimonial"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="18" height="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 12L5 12"/><path d="M13 18C13 18 19 13.58 19 12C19 10.42 13 6 13 6"/></svg></button>
+      </div>
     </div>
   </section>
 
-  <!-- 7. Frequently asked questions -->
-  <section class="pdp-section" aria-labelledby="faq-title">
-    <div class="c pdp-narrow">
-      <div class="pdp-head"><span class="pdp-eyebrow">Good to know</span><h2 id="faq-title">Frequently asked questions.</h2></div>
-      <div class="faq pdp-faq" id="accordion"></div>
+  <!-- 9. FAQ — homepage dark glass accordion -->
+  <section class="sheet-wrap faq-band" aria-labelledby="faq-title">
+    <div class="c">
+      <div class="section-head" style="margin-bottom:32px">
+        <span class="meta" style="letter-spacing:.14em;text-transform:uppercase">Good to know</span>
+        <h2 id="faq-title">Frequently asked questions.</h2>
+      </div>
+      <div class="faq" id="accordion"></div>
     </div>
   </section>
 
-  <!-- 8. Related products -->
+  <!-- 10. Related products -->
   <section class="pdp-section pdp-tint" aria-labelledby="related-title">
     <div class="c">
       <div class="pdp-head"><span class="pdp-eyebrow">Complete your setup</span><h2 id="related-title">You may also like.</h2></div>
@@ -139,5 +193,6 @@
 <script src="assets/js/store.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/product.js"></script>
+<script src="assets/js/testimonials.js"></script>
 </body>
 </html>
