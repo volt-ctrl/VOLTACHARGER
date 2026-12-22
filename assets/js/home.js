@@ -20,6 +20,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const faqs = document.getElementById('faqs');
   if(faqs) faqs.innerHTML = faqHTML(FAQS);
 
+  /* holiday product demonstration: hover on desktop, tap on touch.
+     Only cards with a verified video URL in data.js participate. */
+  const demos = Array.from(document.querySelectorAll('.holiday-card[data-demo]'));
+  if(demos.length){
+    const stop = card => {
+      const v = card.querySelector('.hc-video');
+      if(v){ v.pause(); }
+      card.classList.remove('playing');
+      const btn = card.querySelector('.hc-demo-toggle');
+      if(btn) btn.setAttribute('aria-pressed','false');
+    };
+    const play = card => {
+      demos.forEach(other => { if(other !== card) stop(other); });
+      const v = card.querySelector('.hc-video');
+      if(!v) return;
+      if(!v.getAttribute('src')) v.setAttribute('src', v.dataset.src);
+      card.classList.add('playing');
+      const btn = card.querySelector('.hc-demo-toggle');
+      if(btn) btn.setAttribute('aria-pressed','true');
+      v.play().catch(() => stop(card));
+    };
+    demos.forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        if(window.matchMedia('(hover:hover)').matches) play(card);
+      });
+      card.addEventListener('mouseleave', () => {
+        if(window.matchMedia('(hover:hover)').matches) stop(card);
+      });
+      const btn = card.querySelector('.hc-demo-toggle');
+      if(btn) btn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        card.classList.contains('playing') ? stop(card) : play(card);
+      });
+    });
+  }
+
   /* testimonials: only verified reviews from data.js */
   const testimonials = document.getElementById('testimonials');
   if(testimonials){

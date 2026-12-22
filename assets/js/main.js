@@ -61,9 +61,14 @@ function holidayCardHTML(p){
   const variants = p.options
     ? Object.keys(p.options).map(k => p.options[k].join(' / ')).join(' · ')
     : '';
-  return `<article class="holiday-card">
+  const demo = p.video ? `
+      <video class="hc-video" muted loop playsinline preload="none" aria-hidden="true" data-src="${p.video}"></video>
+      <button class="hc-demo-toggle" type="button" aria-label="Play demonstration for ${p.title}" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="16" height="16"><path d="M8 5l11 7-11 7z"/></svg>
+      </button>` : '';
+  return `<article class="holiday-card"${p.video ? ' data-demo' : ''}>
     <a class="hc-media" href="${href}" aria-label="View ${p.title}">
-      <img src="${p.image}" alt="${p.title}" width="1080" height="1080" loading="lazy">
+      <img src="${p.image}" alt="${p.title}" width="1080" height="1080" loading="lazy">${demo}
     </a>
     <div class="hc-body">
       ${d ? '<span class="hc-badge">'+d+'% Off</span>' : ''}

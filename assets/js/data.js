@@ -178,6 +178,9 @@ const PRODUCTS = [
 /* --- Christmas deals: verified promotional products only ---------------
    Every price, compare-at price, discount, image, name and link is derived
    from PRODUCTS above. Copy is drawn from verified summaries and specs.
+   No verified product demonstration MP4 URLs exist in the supplied assets
+   or live store HTML, so no `video` URL is invented; holiday cards fall
+   back to their original product images until real URLs are supplied.
    --------------------------------------------------------------------- */
 const CHRISTMAS_DEALS = [
   {
@@ -209,6 +212,18 @@ const CHRISTMAS_DEALS = [
     headline:'Everything in its place.',
     label:'Compact travel case',
     story:'Keeps the cable, tips and adapters together in one compact case. No loose tips at the bottom of a bag — an easy, useful gift for travellers and commuters who like their setup tidy.'
+  },
+  {
+    id:'magring',
+    headline:'Keep every tip within reach.',
+    label:'Magnetic tip holder',
+    story:'Keeps the tip close to the cable when it is not in use, so the right connector is always ready to snap on. A small, considered gift for anyone who swaps between devices.'
+  },
+  {
+    id:'tip-case',
+    headline:'A home for every tip.',
+    label:'Durable tip container',
+    story:'A durable, lightweight place for the tips you swap. Keeps your magnetic connectors together at your desk or in your bag instead of loose in a drawer.'
   }
 ];
 
