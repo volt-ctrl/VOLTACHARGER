@@ -286,6 +286,13 @@ h3{font-size:var(--fs-h3);line-height:1.15;letter-spacing:var(--ls-h3)}
 .hero-product img{position:relative;z-index:1;width:min(100%,720px);height:auto;
   max-height:min(88%,400px);object-fit:contain;
   filter:drop-shadow(0 30px 44px rgba(0,0,0,.65))}
+/* MagRing ships on a white ground — frame it as an intentional white plate */
+.hero-slide[data-deal="magring"] .deal-halo{display:none}
+.hero-slide[data-deal="magring"] .hero-product::before{content:"";position:absolute;
+  width:min(72%,354px);aspect-ratio:1;border-radius:var(--r-card);background:var(--white);
+  box-shadow:var(--sh-sticky);z-index:0}
+.hero-slide[data-deal="magring"] .hero-product img{width:min(72%,354px);max-height:min(72%,354px);
+  padding:5%;border-radius:var(--r-float);filter:drop-shadow(0 14px 20px rgba(0,0,0,.18))}
 
 /* entrance motion — uses translate/scale so layout transforms stay free */
 .hero-slide .hero-copy>*,.hero-slide .hero-product{opacity:0;translate:0 18px}
@@ -326,6 +333,8 @@ h3{font-size:var(--fs-h3);line-height:1.15;letter-spacing:var(--ls-h3)}
   .deal-headline{font-size:clamp(32px,7vw,46px)}
   .hero-product{height:280px;min-height:280px;padding-right:0}
   .hero-product img{width:auto;max-width:100%;max-height:250px}
+  .hero-slide[data-deal="magring"] .hero-product::before{width:min(76%,250px)}
+  .hero-slide[data-deal="magring"] .hero-product img{width:min(76%,250px);max-height:250px}
   .hero-arrows{right:14px;top:auto;bottom:14px;transform:none;flex-direction:row}
   .hero-pagination{left:14px;top:auto;bottom:14px;transform:none}
   .hero-dots{flex-direction:row;gap:2px}

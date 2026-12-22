@@ -33,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- render slides and pagination ---------- */
   track.innerHTML = deals.map((d,i) => `
     <article class="hero-slide${i === 0 ? ' is-active' : ''}" id="deal-slide-${i}"
+      data-deal="${d.product.id}"
       aria-label="Christmas deal ${i + 1} of ${deals.length}: ${d.product.cardName || d.product.title}"
       ${i === 0 ? '' : 'aria-hidden="true" inert'}>
       <span class="hero-ghost" aria-hidden="true">${(d.product.cardName || d.product.title).toUpperCase()}</span>
