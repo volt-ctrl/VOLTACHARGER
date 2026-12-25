@@ -254,6 +254,19 @@ const DEMO_VIDEOS = {
   }
 };
 
+/* --- Transparent hero product assets -----------------------------------
+   Processed from the exact live Volta product images: white/light grounds
+   removed to true alpha, embedded promotional badges/text removed while
+   preserving every product marking and display. Used in the hero only.
+   --------------------------------------------------------------------- */
+const HERO_IMAGES = {
+  'voltago':'assets/img/hero/voltago-transparent.webp',
+  'max-cable':'assets/img/hero/max-cable-transparent.webp',
+  'gan-140':'assets/img/hero/gan-140-transparent.webp',
+  'max-lite':'assets/img/hero/max-lite-transparent.webp',
+  'zero':'assets/img/hero/zero-transparent.webp'
+};
+
 /* --- Homepage hero: product discovery slides ---------------------------
    Every category, name, description, specification, image and link is
    derived from verified PRODUCTS data. No unverified claims are added.

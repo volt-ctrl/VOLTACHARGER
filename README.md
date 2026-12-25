@@ -69,6 +69,8 @@ Holiday cards support inline product demonstration video on hover (desktop) or t
 
 **Strict orange rule:** `#EB5017` appears only on the Shop Now CTA and the active carousel indicator. Icons, category labels, spec cards and decorative shapes use charcoal/neutral tones.
 
+Hero product imagery uses genuine transparent WebP cutouts in `assets/img/hero/` (`HERO_IMAGES` in `data.js`), processed from the exact live Volta product images: white/light grounds removed to true alpha and embedded promotional text removed (the "Money Back 30 Days Guarantee" badge on the 140W charger and the headline/Thunderbolt copy on the Volta Zero), while preserving all real product markings including the VoltaGo MAX battery percentage display. The same transparent assets are used in the Wall Charger and Charging Cable category cards; the Carry Case card keeps its original lifestyle photograph, which has no white rectangular background or embedded text.
+
 Real product demonstration MP4s from the live Volta product pages (`DEMO_VIDEOS` in `data.js`) autoplay muted/loop/playsInline with verified posters for the VoltaGo MAX (7.8MB) and Volta MAX Cable (6.4MB); slides without a verified lightweight video show their own high-quality poster still rather than an unrelated video. Bottom category cards show real catalogue items only (Wall Charger, Charging Cable, Carry Case — replacing the reference's unavailable Wireless Earbuds). All other homepage sections remain intact.
 
 ### Section order and Special Holiday Offer

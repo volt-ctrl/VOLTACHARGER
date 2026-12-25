@@ -68,8 +68,9 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
     catHost.innerHTML = items.map(it => {
       const p = productBy(it.id);
+      const catImg = (typeof HERO_IMAGES !== 'undefined' && HERO_IMAGES[it.id]) || p.image;
       return `<a class="hd-cat" href="${productURL(p)}">
-        <img src="${p.image}" alt="" loading="lazy">
+        <img src="${catImg}" alt="" loading="lazy">
         <span class="hd-cat-copy"><b>${it.title}</b><span>${it.desc}</span></span>
         <span class="hd-cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
       </a>`;
@@ -88,8 +89,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const s = slides[i];
     const apply = () => {
       copy.innerHTML = HeroProductSlide(s);
+      const heroImg = (typeof HERO_IMAGES !== 'undefined' && HERO_IMAGES[s.id]) || s.product.image;
       visual.innerHTML =
-        `<img class="hd-img" src="${s.product.image}" alt="${s.product.cardName || s.product.title}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+        `<img class="hd-img" src="${heroImg}" alt="${s.product.cardName || s.product.title}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
       side.innerHTML = ProductSpecifications(s) + ProductDemo(s);
       if(animate && !reduce){
         requestAnimationFrame(() => visual.classList.remove('is-changing'));
@@ -166,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
     requestIdleCallback(() => {
       const next = slides[(index + 1) % n];
       const img = new Image();
-      img.src = next.product.image;
+      img.src = (typeof HERO_IMAGES !== 'undefined' && HERO_IMAGES[next.id]) || next.product.image;
     });
   }
 });
