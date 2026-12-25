@@ -8,25 +8,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/hero-discovery.css">
 </head>
-<body>
+<body class="home-hero">
 <div id="site-header"></div>
 
 <main id="main">
 
-  <!-- Hero: Christmas deals carousel — one verified offer per slide -->
-  <section class="hero-carousel" id="hero-carousel" aria-roledescription="carousel" aria-label="Christmas deals">
+  <!-- Hero: premium product discovery carousel -->
+  <section class="hero-discovery" id="hero-discovery" aria-roledescription="carousel" aria-label="Volta products">
     <div class="c">
-      <div class="hero-frame" id="hero-frame">
-        <span class="hero-orb hero-orb-a" aria-hidden="true"></span>
-        <span class="hero-orb hero-orb-b" aria-hidden="true"></span>
-        <div class="hero-track" id="hero-track"></div>
-        <div class="hero-pagination" id="hero-pagination" role="group" aria-label="Choose Christmas deal"></div>
-        <div class="hero-arrows" role="group" aria-label="Carousel navigation">
-          <button class="hero-arrow" data-dir="-1" aria-label="Previous deal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="20" height="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12L19 12"/><path d="M11 6C11 6 5 10.42 5 12C5 13.58 11 18 11 18"/></svg></button>
-          <button class="hero-arrow" data-dir="1" aria-label="Next deal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="20" height="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 12L5 12"/><path d="M13 18C13 18 19 13.58 19 12C19 10.42 13 6 13 6"/></svg></button>
+      <div class="hd-stage" id="hd-stage">
+        <div class="hd-rail" id="hd-indicators" role="tablist" aria-label="Choose a Volta product"></div>
+        <div class="hd-grid">
+          <div class="hd-copy" id="hd-copy" aria-live="polite"></div>
+          <div class="hd-visual" id="hd-visual"></div>
+          <div class="hd-side" id="hd-side"></div>
         </div>
       </div>
+      <div class="hd-categories" id="hd-categories" aria-label="Explore Volta categories"></div>
     </div>
   </section>
 
@@ -204,7 +204,7 @@
 <script src="assets/js/store.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/home.js"></script>
-<script src="assets/js/hero.js"></script>
+<script src="assets/js/heroDiscovery.js"></script>
 <script src="assets/js/testimonials.js"></script>
 </body>
 </html>

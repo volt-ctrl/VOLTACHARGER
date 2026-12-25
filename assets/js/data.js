@@ -240,6 +240,62 @@ const CHRISTMAS_DEALS = [
   }
 ];
 
+/* --- Verified product demonstration videos (live Volta product pages) ---
+   Only lightweight, product-specific MP4s are used for autoplay.
+   --------------------------------------------------------------------- */
+const DEMO_VIDEOS = {
+  'voltago': {
+    src: STORE + '/cdn/shop/videos/c/vp/7f578384f41649fe9cd6f55890b9f28f/7f578384f41649fe9cd6f55890b9f28f.HD-1080p-4.8Mbps-48371134.mp4?v=0',
+    poster: STORE + '/cdn/shop/files/preview_images/7f578384f41649fe9cd6f55890b9f28f.thumbnail.0000000000_medium.jpg?v=1748422645'
+  },
+  'max-cable': {
+    src: STORE + '/cdn/shop/videos/c/vp/aa0ec0bd07e649c3aba7ebd0d076fcef/aa0ec0bd07e649c3aba7ebd0d076fcef.HD-1080p-2.5Mbps-46856597.mp4?v=0',
+    poster: STORE + '/cdn/shop/files/preview_images/aa0ec0bd07e649c3aba7ebd0d076fcef.thumbnail.0000000000_medium.jpg?v=1746101091'
+  }
+};
+
+/* --- Homepage hero: product discovery slides ---------------------------
+   Every category, name, description, specification, image and link is
+   derived from verified PRODUCTS data. No unverified claims are added.
+   --------------------------------------------------------------------- */
+const HERO_PRODUCTS = [
+  {
+    id:'voltago', category:'Power Bank',
+    headline:'VoltaGo MAX — 27,000 mAh',
+    description:'High-capacity, airline-safe power with a clear LCD display, 140W USB-C laptop speed and Qi2 magnetic wireless charging.',
+    specs:[['27,000mAh','Capacity'],['140W','USB-C laptop speed'],['5 devices','Charge at once']],
+    poster:DEMO_VIDEOS['voltago'].poster, video:DEMO_VIDEOS['voltago']
+  },
+  {
+    id:'max-cable', category:'Charging Cable',
+    headline:'Volta MAX Cable',
+    description:'One magnetic cable for every device. Snap on instantly with up to 240W power, 20Gbps data and 4K display support.',
+    specs:[['240W','Fast charging'],['20Gbps','Data transfer'],['4K','Display output']],
+    poster:DEMO_VIDEOS['max-cable'].poster, video:DEMO_VIDEOS['max-cable']
+  },
+  {
+    id:'gan-140', category:'Wall Charger',
+    headline:'140W Giga GaN Charger',
+    description:'A compact wall charger for laptops, tablets and phones, built around 140W of Giga GaN power.',
+    specs:[['140W','Giga GaN output'],['3','Laptops, tablets & phones'],['Compact','Wall design']],
+    poster:IMG.gan
+  },
+  {
+    id:'max-lite', category:'Dual Magnetic Cable',
+    headline:'Volta MAX Lite',
+    description:'One cable, two devices, both charging. Leave the right tip in each device and snap on when you need power.',
+    specs:[['240W','Single head'],['100W','Dual head combined'],['3 tips','USB-C, Lightning, Micro USB']],
+    poster:IMG.liteDual
+  },
+  {
+    id:'zero', category:'USB-C Cable',
+    headline:'Volta Zero 240W',
+    description:'A straight 240W USB-C cable for the devices that never leave your desk.',
+    specs:[['240W','Power delivery'],['USB-C','Straight connector'],['0.5 / 1.5 m','Length options']],
+    poster:IMG.zero
+  }
+];
+
 /* --- VoltaGo MAX packages (verified from the live product page) --------
    Prices, compare-at prices, savings, shipping and inclusions are taken
    directly from the supplied VoltaGo MAX product page reference.

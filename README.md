@@ -63,13 +63,13 @@ The "What our customers are saying" section (`assets/js/testimonials.js`) is a d
 
 Holiday cards support inline product demonstration video on hover (desktop) or tap (touch), wired to a `video` field on each product. No verified product demonstration MP4 URLs exist in the supplied assets or live Volta HTML, so no fabricated videos are introduced — cards retain their original product images until real URLs are added to `data.js`.
 
-## Hero carousel: Christmas deals
+## Homepage hero: product discovery carousel
 
-The homepage hero (`assets/js/hero.js`, `CHRISTMAS_DEALS` in `assets/js/data.js`) is a seven-slide promotional carousel showing **one verified offer per slide**: Volta MAX Lite (Buy 2, get 3 · 33% Off), Volta Zero 240W, Volta MAX Cable, Volta USB-C & A Extension Cable, Volta Carry Case, Volta MagRing and Tip Container (each 30% Off). Every slide carries a Christmas deals label, discount badge, product name, premium product image, original and discounted prices, factual product storytelling and a prominent shopping CTA. All prices, discounts, images, variant notes and links are derived from `data.js` — none are hardcoded or invented. The CTA sits flush with the bottom edge of the hero information column on desktop; pagination has its own glass pill with clear separation from the copy.
+`index.html` (`#hero-discovery`), `assets/css/hero-discovery.css` and `assets/js/heroDiscovery.js` implement the warm cream (`#F8F3F1`) three-column product-discovery hero adapted from the supplied reference, with the header/navigation sharing the same cream ground and dark typography. Reusable component builders cover `CarouselIndicators`, `HeroProductSlide`, `ProductSpecifications`, `ProductDemo`, `FeaturedCategoryCards` and the `HeroCarousel` controller. Five verified Volta products rotate automatically every 7 seconds: VoltaGo MAX, Volta MAX Cable, 140W Giga GaN Charger, Volta MAX Lite and Volta Zero 240W. Vertical indicators, keyboard, touch swipe and hover/focus pause with 3s resume are supported; all copy, specs, imagery and Shop Now URLs come from `HERO_PRODUCTS` in `data.js`.
 
-The former two-slide campaign carousel and the separate gift-badge popup were retired: their purpose (revealing the Christmas deal) is now served directly by the hero carousel itself, removing a redundant interaction layer. The hero carries two slow ambient orbs and a soft product spotlight; no gradient ribbon or horizontal gradient line is present.
+**Strict orange rule:** `#EB5017` appears only on the Shop Now CTA and the active carousel indicator. Icons, category labels, spec cards and decorative shapes use charcoal/neutral tones.
 
-Autoplay runs every 6.5 seconds and pauses on hover, focus or touch, resuming after interaction ends. Numbered pagination indicators, previous/next arrows, touch swipe, keyboard arrows and `prefers-reduced-motion` are supported. The hero frame has a fixed height so slide changes cause no layout shift. Inactive slides are `inert` and `aria-hidden`.
+Real product demonstration MP4s from the live Volta product pages (`DEMO_VIDEOS` in `data.js`) autoplay muted/loop/playsInline with verified posters for the VoltaGo MAX (7.8MB) and Volta MAX Cable (6.4MB); slides without a verified lightweight video show their own high-quality poster still rather than an unrelated video. Bottom category cards show real catalogue items only (Wall Charger, Charging Cable, Carry Case — replacing the reference's unavailable Wireless Earbuds). All other homepage sections remain intact.
 
 ### Section order and Special Holiday Offer
 
