@@ -7,11 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
     el.innerHTML = starSVG.repeat(parseInt(el.getAttribute('data-stars'),10) || 5);
   });
 
-  /* Special Holiday Offer — products and prices come from data.js */
-  const holiday = document.getElementById('holiday-products');
-  if(holiday) holiday.innerHTML = ['zero','max-cable-only','extension','carry-case']
-    .map(id => holidayCardHTML(productBy(id))).join('');
-
   /* complementary products */
   const bundles = document.getElementById('bundles');
   if(bundles) bundles.innerHTML = ['voltago','gan-140','carry-case'].map(id => productCardHTML(productBy(id))).join('');

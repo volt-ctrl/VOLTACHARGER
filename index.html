@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css"><link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/hero-discovery.css">
+<link rel="stylesheet" href="assets/css/hero-discovery.css"><link rel="stylesheet" href="assets/css/holiday.css">
 </head>
 <body class="home-hero">
 <div id="site-header"></div>
@@ -30,17 +30,34 @@
     </div>
   </section>
 
-  <!-- Special Holiday Offer: immediately after the hero -->
-  <section class="holiday light" aria-labelledby="holiday-title">
+  <!-- Special Holiday Offer: curated bundles -->
+  <section class="holiday-offers" aria-labelledby="holiday-title">
     <div class="c">
-      <div class="holiday-head between">
-        <div class="section-head">
-          <h2 id="holiday-title">Special Holiday Offer.</h2>
-          <p class="lead">Get up to 35% off our bestsellers this holiday only.</p>
-        </div>
-        <a class="btn o" href="https://www.voltacharger.com/collections/holiday-offer">View All <i><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#ar"/></svg></i></a>
+      <div class="ho-strip">
+        <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>Over 350,000 customers worldwide. Trustpilot 4.6 stars</span>
+        <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M9 8l3-5 3 5"/></svg>Up to 40% off this holiday season</span>
+        <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg>Over 350,000 customers worldwide. Trustpilot 4.6 stars</span>
       </div>
-      <div class="holiday-grid" id="holiday-products"></div>
+
+      <div class="ho-head">
+        <div>
+          <span class="ho-label">HOLIDAY OFFERS <i aria-hidden="true"></i></span>
+          <h2 id="holiday-title">Special <em>Holiday</em> Offer.</h2>
+          <p class="lead">Our two best-value bundles, this holiday only.</p>
+        </div>
+        <ul class="ho-trust">
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span><b>Fast Delivery</b><small>Nationwide</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Secure Payment</b><small>100% Protected</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-2.5L17 21l-1.5-7"/></svg><span><b>Trusted by</b><small>350,000+ Customers</small></span></li>
+        </ul>
+      </div>
+
+      <div class="ho-grid" id="ho-grid"></div>
+    </div>
+    <div class="ho-gift" aria-hidden="true">
+      <span class="ho-gift-box"><span class="ho-gift-v"></span><span class="ho-gift-h"></span></span>
+      <span class="ho-gift-lid"><span class="ho-gift-v"></span><span class="ho-gift-h"></span></span>
+      <span class="ho-gift-bow"><i class="l"></i><i class="r"></i><i class="k"></i></span>
     </div>
   </section>
 
@@ -206,5 +223,6 @@
 <script src="assets/js/home.js"></script>
 <script src="assets/js/heroDiscovery.js"></script>
 <script src="assets/js/testimonials.js"></script>
+<script src="assets/js/holiday.js"></script>
 </body>
 </html>

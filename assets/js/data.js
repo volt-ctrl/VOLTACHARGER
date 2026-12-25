@@ -267,6 +267,49 @@ const HERO_IMAGES = {
   'zero':'assets/img/hero/zero-transparent.webp'
 };
 
+/* --- Special Holiday Offer bundles --------------------------------------
+   Prices, savings and conditions from the supplied reference and the live
+   Volta PowerBank-Max cable offer page. Savings are computed, not invented.
+   --------------------------------------------------------------------- */
+const HOLIDAY_BUNDLES = {
+  powerBank:{
+    id:'voltago-max-cable-bundle',
+    title:'VoltaGo MAX + Max Cable',
+    badge:'40% Off',
+    categoryLabel:'Power Bank Bundle',
+    now:222800, was:371300,
+    variants:[
+      'TPE (BLACK) / 0.5M (1.5ft) / x2 USB-C',
+      'TPE (PURPLE) / 0.5M (1.5ft) / x2 USB-C',
+      'TPE (Teal Blue) / 0.5M (1.5ft) / x2 USB-C',
+      'TPE (BLACK) / 1.5M (4.9ft) / 3 Mixed Tips',
+      'TPE (Teal Blue) / 1.5M (4.9ft) / 3 Mixed Tips'
+    ],
+    detailsUrl:STORE + '/pages/powerbank-max-cable-offer',
+    buyUrl:STORE + '/pages/powerbank-max-cable-offer'
+  },
+  tripleSet:{
+    id:'volta-max-cable-3-sets',
+    title:'Volta MAX Cable, 3 sets',
+    badge:'',
+    now:143800, was:215700,
+    variants:[
+      'TPE (BLACK) / 0.5M (1.5ft) / 3 Mixed Tips',
+      'TPE (PURPLE) / 0.5M (1.5ft) / 3 Mixed Tips',
+      'TPE (Teal Blue) / 0.5M (1.5ft) / 3 Mixed Tips',
+      'TPE (BLACK) / 1.5M (4.9ft) / 3 Mixed Tips'
+    ],
+    detailsUrl:STORE + '/products/volta-max-240w-cable',
+    buyUrl:STORE + '/pages/powerbank-max-cable-offer'
+  },
+  buy2get3:{
+    id:'volta-max-buy-2-get-3',
+    title:'Volta MAX Cable · Buy 2, Get 3',
+    badge:'3rd set free',
+    detailsUrl:STORE + '/products/volta-max-240w-cable'
+  }
+};
+
 /* --- Homepage hero: product discovery slides ---------------------------
    Every category, name, description, specification, image and link is
    derived from verified PRODUCTS data. No unverified claims are added.
