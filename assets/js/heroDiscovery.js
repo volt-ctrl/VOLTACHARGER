@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const s = slides[i];
     const apply = () => {
       copy.innerHTML = HeroProductSlide(s);
-      visual.innerHTML = '<span class="hd-shape" aria-hidden="true"></span>' +
+      visual.innerHTML =
         `<img class="hd-img" src="${s.product.image}" alt="${s.product.cardName || s.product.title}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
       side.innerHTML = ProductSpecifications(s) + ProductDemo(s);
       if(animate && !reduce){

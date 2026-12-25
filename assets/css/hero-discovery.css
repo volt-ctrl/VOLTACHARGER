@@ -58,11 +58,8 @@
 
 /* center product */
 .hd-visual{position:relative;display:grid;place-items:center;min-height:420px}
-.hd-shape{position:absolute;width:min(88%,460px);aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,.32) 56%,transparent 72%);
-  box-shadow:0 30px 80px rgba(17,17,17,.06);pointer-events:none}
 .hd-img{position:relative;z-index:1;width:auto;max-width:92%;max-height:430px;object-fit:contain;
-  filter:drop-shadow(0 28px 34px rgba(17,17,17,.18));
+  filter:drop-shadow(0 14px 16px rgba(17,17,17,.14));
   transition:opacity var(--t-base),transform var(--t-slow) var(--ease)}
 .hd-visual.is-changing .hd-img{opacity:0;transform:translateY(10px) scale(.97)}
 
