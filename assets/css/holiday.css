@@ -65,19 +65,20 @@
 .ho-was{font-size:12.5px;color:#8A8A8F;text-decoration:line-through}
 .ho-save{align-self:flex-start;padding:3px 9px;border-radius:var(--r-pill);
   background:#FFFFFF;color:#111111;font-size:11.5px;font-weight:600}
-.ho-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;
-  margin-top:4px;flex-wrap:wrap}
-.ho-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
-  color:#111111;border-bottom:1px solid rgba(17,17,17,.35);padding-bottom:1px}
-.ho-link svg{width:14px;height:14px;transition:transform var(--t-base) var(--ease)}
-.ho-link:hover svg{transform:translateX(4px)}
-.ho-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:38px;padding:0 15px;border-radius:var(--r-pill);background:var(--or);
-  color:#FFFFFF;font-size:12.5px;font-weight:600;white-space:nowrap;
-  transition:background var(--t-fast)}
-.ho-btn:hover{background:var(--or-deep)}
-.ho-btn svg{width:14px;height:14px;transition:transform var(--t-base) var(--ease)}
-.ho-btn:hover svg{transform:translateX(4px)}
+.ho-actions{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:6px}
+.ho-link,.ho-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;min-height:38px;padding:0 16px;border-radius:var(--r-pill);
+  font-size:12.5px;font-weight:600;white-space:nowrap;
+  transition:border-color var(--t-base) var(--ease),color var(--t-base) var(--ease),
+    background var(--t-fast)}
+.ho-link{background:transparent;border:1px solid rgba(17,17,17,.45);color:#111111}
+.ho-link:hover,.ho-link:focus-visible{border-color:var(--or);color:var(--or);background:transparent}
+.ho-btn{border:1px solid var(--or);background:var(--or);color:#FFFFFF}
+.ho-btn:hover,.ho-btn:focus-visible{background:var(--or-deep);border-color:var(--or-deep)}
+.ho-link svg,.ho-btn svg{width:15px;height:15px;flex:0 0 auto;
+  transition:transform var(--t-base) var(--ease),color var(--t-base) var(--ease)}
+.ho-link:hover svg,.ho-link:focus-visible svg,
+.ho-btn:hover svg,.ho-btn:focus-visible svg{transform:translateX(5px)}
 
 /* upper-right Buy 2, Get 3 card */
 .ho-middle{padding-top:16px}
