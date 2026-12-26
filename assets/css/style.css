@@ -427,13 +427,27 @@ h3{font-size:var(--fs-h3);line-height:1.15;letter-spacing:var(--ls-h3)}
 
 /* ---------- prominent before / after cable comparison ---------- */
 .compare-section{position:relative;overflow:hidden}
+/* seamless, unhurried liquid drift shared by hero, offers and comparison */
+@keyframes liquidDriftA{
+  0%{transform:translate3d(0,0,0) rotate(-12deg) scale(1)}
+  100%{transform:translate3d(28px,18px,0) rotate(-4deg) scale(1.06)}
+}
+@keyframes liquidDriftB{
+  0%{transform:translate3d(0,0,0) rotate(10deg) scale(1)}
+  100%{transform:translate3d(-24px,-16px,0) rotate(2deg) scale(1.05)}
+}
+.hero-liquid,.offer-liquid{position:absolute;pointer-events:none;z-index:0;
+  border-radius:50%;filter:blur(64px);will-change:transform}
+@media(prefers-reduced-motion:reduce){
+  .hero-liquid,.offer-liquid,.liquid-shape{animation:none!important}
+}
 .liquid-shape{position:absolute;pointer-events:none;z-index:0;border-radius:50%;filter:blur(60px)}
 .liquid-shape-a{width:52vw;height:36vw;left:-14vw;top:-12vw;
   background:radial-gradient(ellipse at 40% 40%,rgba(255,255,255,.055),transparent 70%);
-  transform:rotate(-18deg)}
+  animation:liquidDriftA 26s var(--ease) infinite alternate}
 .liquid-shape-b{width:46vw;height:30vw;right:-10vw;bottom:-14vw;
   background:radial-gradient(ellipse at 60% 60%,rgba(255,255,255,.045),transparent 70%);
-  transform:rotate(14deg)}
+  animation:liquidDriftB 30s var(--ease) -8s infinite alternate}
 .compare-layout{position:relative;z-index:1;display:grid;
   grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr);
   gap:clamp(28px,4vw,64px);align-items:center}

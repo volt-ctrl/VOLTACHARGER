@@ -20,9 +20,19 @@
 .home-hero .iconbtn:hover{background:rgba(17,17,17,.06)}
 .home-hero .hdr-actions .iconbtn svg{stroke:var(--hd-ink)}
 
-.hero-discovery{padding-top:clamp(16px,2.4vw,32px);padding-bottom:clamp(24px,3vw,48px);
+.hero-discovery{position:relative;overflow:hidden;
+  padding-top:clamp(16px,2.4vw,32px);padding-bottom:clamp(24px,3vw,48px);
   background:var(--cream);color:var(--hd-ink)}
-.hd-stage{position:relative;background:var(--cream);border:1px solid var(--hd-line);
+.hero-liquid-a{width:44vw;height:32vw;left:-12vw;top:-10vw;
+  background:radial-gradient(ellipse at 40% 40%,rgba(255,255,255,.92),transparent 70%);
+  animation:liquidDriftA 24s var(--ease) infinite alternate}
+.hero-liquid-b{width:38vw;height:28vw;right:-8vw;bottom:-12vw;
+  background:radial-gradient(ellipse at 60% 60%,rgba(17,17,17,.03),transparent 70%);
+  animation:liquidDriftB 28s var(--ease) -8s infinite alternate}
+.hero-discovery>.c{position:relative;z-index:1}
+.hd-stage{position:relative;background:var(--cream);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 48px rgba(17,17,17,.05);
   border-radius:var(--r-sheet);padding:clamp(28px,3.2vw,48px);overflow:hidden}
 .hd-grid{display:grid;grid-template-columns:minmax(240px,310px) minmax(300px,1fr) minmax(240px,280px);
   gap:clamp(20px,3vw,44px);align-items:center;min-height:clamp(460px,54vh,620px);
@@ -66,8 +76,14 @@
 /* right specifications and demo */
 .hd-side{display:flex;flex-direction:column;gap:12px;min-width:0}
 .hd-spec{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r-glass);
-  background:var(--hd-card);border:1px solid var(--hd-line);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.78);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 28px rgba(17,17,17,.05);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  transition:transform var(--t-base) var(--ease),background var(--t-base) var(--ease),
+    border-color var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease)}
+.hd-spec:hover{transform:translateY(-3px);background:rgba(255,255,255,.78);
+  border-color:rgba(255,255,255,.98);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 16px 34px rgba(17,17,17,.08)}
 .hd-spec-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;
   border-radius:var(--r-round);background:rgba(17,17,17,.06);color:var(--hd-ink)}
 .hd-spec-icon svg{width:18px;height:18px}
@@ -83,9 +99,15 @@
 /* bottom category cards */
 .hd-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .hd-cat{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:var(--r-card);
-  background:var(--hd-card);border:1px solid var(--hd-line);color:var(--hd-ink);
-  transition:transform var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease)}
-.hd-cat:hover{transform:translateY(-2px);box-shadow:var(--ds-sh-float)}
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.78);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 28px rgba(17,17,17,.05);
+  color:var(--hd-ink);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  transition:transform var(--t-base) var(--ease),background var(--t-base) var(--ease),
+    border-color var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease)}
+.hd-cat:hover{transform:translateY(-3px);background:rgba(255,255,255,.78);
+  border-color:rgba(255,255,255,.98);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 16px 34px rgba(17,17,17,.08)}
 .hd-cat img{width:72px;height:72px;object-fit:contain;flex:0 0 72px}
 .hd-cat-copy{flex:1;min-width:0}
 .hd-cat-copy b{display:block;font-size:15px;font-weight:700}
@@ -96,8 +118,11 @@
 .hd-cat:hover .hd-cat-arrow svg{transform:translateX(3px)}
 
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .hd-spec{background:rgba(255,255,255,.9)}
-  .hd-cat{background:rgba(255,255,255,.9)}
+  .hd-spec,.hd-cat{background:rgba(255,255,255,.9)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hd-spec,.hd-cat{transition:none!important}
+  .hd-spec:hover,.hd-cat:hover{transform:none}
 }
 
 @media(max-width:1023px){
