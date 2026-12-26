@@ -267,46 +267,32 @@ const HERO_IMAGES = {
   'zero':'assets/img/hero/zero-transparent.webp'
 };
 
-/* --- Special Holiday Offer bundles --------------------------------------
-   Prices, savings and conditions from the supplied reference and the live
-   Volta PowerBank-Max cable offer page. Savings are computed, not invented.
+/* --- Special Holiday Offer bundles (verified from live Volta homepage) ---
+   Prices, savings, availability and bundle photography are taken directly
+   from the live /collections/best-seller-2022 holiday bundle cards.
+   Variants: [label, currentPrice, savings, soldOut]
    --------------------------------------------------------------------- */
 const HOLIDAY_BUNDLES = {
   powerBank:{
-    id:'voltago-max-cable-bundle',
-    title:'VoltaGo MAX + Max Cable',
-    badge:'40% Off',
-    categoryLabel:'Power Bank Bundle',
+    id:'voltago-max-cable-bundle', title:'VoltaGo MAX + Max Cable', badge:'40% Off',
+    categoryLabel:'Power bank bundle', image:'assets/img/holiday/powerbank-bundle.webp',
     now:222800, was:371300,
-    variants:[
-      'TPE (BLACK) / 0.5M (1.5ft) / x2 USB-C',
-      'TPE (PURPLE) / 0.5M (1.5ft) / x2 USB-C',
-      'TPE (Teal Blue) / 0.5M (1.5ft) / x2 USB-C',
-      'TPE (BLACK) / 1.5M (4.9ft) / 3 Mixed Tips',
-      'TPE (Teal Blue) / 1.5M (4.9ft) / 3 Mixed Tips'
-    ],
     detailsUrl:STORE + '/pages/powerbank-max-cable-offer',
-    buyUrl:STORE + '/pages/powerbank-max-cable-offer'
+    buyUrl:STORE + '/pages/powerbank-max-cable-offer',
+    variants:[["TPE (BLACK) / 0.5M (1.5ft) / 3 Mixed Tips",224600,149600,1],["TPE (BLACK) / 0.5M (1.5ft) / x2 USB-C",222800,148500,0],["TPE (BLACK) / 0.5M (1.5ft) / x2 Lightning",222800,148500,1],["TPE (BLACK) / 1.5M (4.9ft) / 3 Mixed Tips",228100,152000,0],["TPE (BLACK) / 1.5M (4.9ft) / x2 USB-C",226900,151300,0],["TPE (BLACK) / 1.5M (4.9ft) / x2 Lightning",226900,151300,0],["TPE (PURPLE) / 0.5M (1.5ft) / 3 Mixed Tips",224600,149600,1],["TPE (PURPLE) / 0.5M (1.5ft) / x2 USB-C",222800,148500,0],["TPE (PURPLE) / 0.5M (1.5ft) / x2 Lightning",222800,148500,1],["TPE (PURPLE) / 1.5M (4.9ft) / 3 Mixed Tips",228100,152000,0],["TPE (PURPLE) / 1.5M (4.9ft) / x2 USB-C",226900,151300,0],["TPE (PURPLE) / 1.5M (4.9ft) / x2 Lightning",226900,151300,0],["TPE (Teal Blue) / 0.5M (1.5ft) / 3 Mixed Tips",224600,149600,0],["TPE (Teal Blue) / 0.5M (1.5ft) / x2 USB-C",222800,148500,0],["TPE (Teal Blue) / 0.5M (1.5ft) / x2 Lightning",222800,148500,0],["TPE (Teal Blue) / 1.5M (4.9ft) / 3 Mixed Tips",228100,152000,0],["TPE (Teal Blue) / 1.5M (4.9ft) / x2 USB-C",226900,151300,0],["TPE (Teal Blue) / 1.5M (4.9ft) / x2 Lightning",226900,151300,0],["Nylon Braided (Black) / 0.5M (1.5ft) / 3 Mixed Tips",224600,149600,1],["Nylon Braided (Black) / 0.5M (1.5ft) / x2 USB-C",222800,148500,1],["Nylon Braided (Black) / 0.5M (1.5ft) / x2 Lightning",222800,148500,1],["Nylon Braided (Black) / 1.5M (4.9ft) / 3 Mixed Tips",228100,152000,1],["Nylon Braided (Black) / 1.5M (4.9ft) / x2 USB-C",226900,151300,1],["Nylon Braided (Black) / 1.5M (4.9ft) / x2 Lightning",226900,151300,1],["Nylon Braided (Red) / 0.5M (1.5ft) / 3 Mixed Tips",224600,149600,1],["Nylon Braided (Red) / 0.5M (1.5ft) / x2 USB-C",222800,148500,1],["Nylon Braided (Red) / 0.5M (1.5ft) / x2 Lightning",222800,148500,1],["Nylon Braided (Red) / 1.5M (4.9ft) / 3 Mixed Tips",228100,152000,0],["Nylon Braided (Red) / 1.5M (4.9ft) / x2 USB-C",226900,151300,0],["Nylon Braided (Red) / 1.5M (4.9ft) / x2 Lightning",226900,151300,0]]
   },
   tripleSet:{
-    id:'volta-max-cable-3-sets',
-    title:'Volta MAX Cable, 3 sets',
-    badge:'',
-    now:143800, was:215700,
-    variants:[
-      'TPE (BLACK) / 0.5M (1.5ft) / 3 Mixed Tips',
-      'TPE (PURPLE) / 0.5M (1.5ft) / 3 Mixed Tips',
-      'TPE (Teal Blue) / 0.5M (1.5ft) / 3 Mixed Tips',
-      'TPE (BLACK) / 1.5M (4.9ft) / 3 Mixed Tips'
-    ],
-    detailsUrl:STORE + '/products/volta-max-240w-cable',
-    buyUrl:STORE + '/pages/powerbank-max-cable-offer'
+    id:'volta-max-cable-3-sets', title:'Volta MAX Cable, 3 sets', badge:'3rd set free',
+    categoryLabel:'BUY 2, GET 3', image:'assets/img/holiday/cable-bundle.webp',
+    now:143800, was:215600,
+    detailsUrl:STORE + '/pages/volta-max-cable-2-get-3',
+    buyUrl:STORE + '/pages/volta-max-cable-2-get-3',
+    variants:[["TPE (BLACK) / 0.5M (1.5ft) / 3 Mixed Tips",149700,74800,1],["TPE (BLACK) / 0.5M (1.5ft) / x2 USB-C",143800,71800,0],["TPE (BLACK) / 0.5M (1.5ft) / x2 Lightning",143800,71800,1],["TPE (BLACK) / 1.5M (4.9ft) / 3 Mixed Tips",161500,80700,0],["TPE (BLACK) / 1.5M (4.9ft) / x2 USB-C",157600,78700,0],["TPE (BLACK) / 1.5M (4.9ft) / x2 Lightning",157600,78700,0],["TPE (PURPLE) / 0.5M (1.5ft) / 3 Mixed Tips",149700,74800,1],["TPE (PURPLE) / 0.5M (1.5ft) / x2 USB-C",143800,71800,0],["TPE (PURPLE) / 0.5M (1.5ft) / x2 Lightning",143800,71800,1],["TPE (PURPLE) / 1.5M (4.9ft) / 3 Mixed Tips",161500,80700,0],["TPE (PURPLE) / 1.5M (4.9ft) / x2 USB-C",157600,78700,0],["TPE (PURPLE) / 1.5M (4.9ft) / x2 Lightning",157600,78700,0],["TPE (Teal Blue) / 0.5M (1.5ft) / 3 Mixed Tips",149700,74800,0],["TPE (Teal Blue) / 0.5M (1.5ft) / x2 USB-C",143800,71800,0],["TPE (Teal Blue) / 0.5M (1.5ft) / x2 Lightning",143800,71800,0],["TPE (Teal Blue) / 1.5M (4.9ft) / 3 Mixed Tips",161500,80700,0],["TPE (Teal Blue) / 1.5M (4.9ft) / x2 USB-C",157600,78700,0],["TPE (Teal Blue) / 1.5M (4.9ft) / x2 Lightning",157600,78700,0],["Nylon Braided (Black) / 0.5M (1.5ft) / 3 Mixed Tips",149700,74800,1],["Nylon Braided (Black) / 0.5M (1.5ft) / x2 USB-C",143800,71800,1],["Nylon Braided (Black) / 0.5M (1.5ft) / x2 Lightning",143800,71800,1],["Nylon Braided (Black) / 1.5M (4.9ft) / 3 Mixed Tips",161500,80700,1],["Nylon Braided (Black) / 1.5M (4.9ft) / x2 USB-C",157600,78700,1],["Nylon Braided (Black) / 1.5M (4.9ft) / x2 Lightning",157600,78700,1],["Nylon Braided (Red) / 0.5M (1.5ft) / 3 Mixed Tips",149700,74800,1],["Nylon Braided (Red) / 0.5M (1.5ft) / x2 USB-C",143800,71800,1],["Nylon Braided (Red) / 0.5M (1.5ft) / x2 Lightning",143800,71800,1],["Nylon Braided (Red) / 1.5M (4.9ft) / 3 Mixed Tips",161500,80700,0],["Nylon Braided (Red) / 1.5M (4.9ft) / x2 USB-C",157600,78700,0],["Nylon Braided (Red) / 1.5M (4.9ft) / x2 Lightning",157600,78700,0]]
   },
   buy2get3:{
-    id:'volta-max-buy-2-get-3',
-    title:'Volta MAX Cable · Buy 2, Get 3',
-    badge:'3rd set free',
-    detailsUrl:STORE + '/products/volta-max-240w-cable'
+    id:'volta-max-buy-2-get-3', title:'Volta MAX Cable · Buy 2, Get 3',
+    badge:'3rd set free', image:'assets/img/holiday/cable-bundle.webp',
+    detailsUrl:STORE + '/pages/volta-max-cable-2-get-3'
   }
 };
 

@@ -1,7 +1,8 @@
 /* ============================================================
-   VOLTA — Special Holiday Offer bundles
-   Vertical image-above-content cards in an asymmetrical grid.
-   Data-driven from HOLIDAY_BUNDLES in data.js.
+   VOLTA — Special Holiday Offer (two verified bundles)
+   Data-driven from HOLIDAY_BUNDLES in data.js, synced with the
+   live Volta homepage. Variant pricing and availability update
+   from the live option data.
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -10,91 +11,65 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const ngn = amount => money({ amount, currency:'NGN' });
   const arrow = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
-  const voltagoImg = (typeof HERO_IMAGES !== 'undefined' && HERO_IMAGES['voltago']) || IMG.voltago;
-  const cableImg = (typeof HERO_IMAGES !== 'undefined' && HERO_IMAGES['max-cable']) || IMG.max;
+  const b = HOLIDAY_BUNDLES.powerBank;
+  const t = HOLIDAY_BUNDLES.tripleSet;
   const voltagoDesc = (productBy('voltago') || {}).summary || '';
   const cableDesc = (productBy('max-cable') || {}).summary || '';
 
-  const b = HOLIDAY_BUNDLES.powerBank;
-  const t = HOLIDAY_BUNDLES.tripleSet;
-  const g = HOLIDAY_BUNDLES.buy2get3;
-
-  grid.innerHTML = `
-    <!-- Featured power bank bundle -->
-    <article class="ho-card ho-featured" aria-label="${b.title}">
-      <span class="ho-pill ho-pill-orange">${b.badge}</span>
-      <div class="ho-visual ho-pair">
-        <img src="${voltagoImg}" alt="VoltaGo MAX power bank" width="1080" height="1080" loading="lazy">
-        <span class="ho-plus" aria-hidden="true">+</span>
-        <img src="${cableImg}" alt="Volta MAX Cable" width="1080" height="1080" loading="lazy">
+  const cardHTML = (bundle, cls, desc) => `
+    <article class="ho-card ${cls}" aria-label="${bundle.title}">
+      <span class="ho-pill${cls === 'ho-featured' ? ' ho-pill-orange' : ''}">${bundle.badge}</span>
+      <div class="ho-visual">
+        <img src="${bundle.image}" alt="${bundle.title}" width="1100" height="1100" loading="lazy">
       </div>
       <div class="ho-detail">
-        <span class="ho-kicker">${b.categoryLabel}</span>
-        <h3>${b.title}</h3>
-        <p class="ho-desc">${voltagoDesc}</p>
-        <label class="ho-option-label" for="ho-sel-1">Choose an option</label>
-        <select class="ho-select" id="ho-sel-1" data-bundle="${b.id}">
-          ${b.variants.map(v => `<option value="${v}">${v}</option>`).join('')}
+        <span class="ho-kicker">${bundle.categoryLabel}</span>
+        <h3>${bundle.title}</h3>
+        <p class="ho-desc">${desc}</p>
+        <label class="ho-option-label" for="ho-sel-${bundle.id}">Choose an option</label>
+        <select class="ho-select" id="ho-sel-${bundle.id}" data-bundle="${bundle.id}">
+          ${bundle.variants.map(([label, price, save, soldOut], i) =>
+            `<option value="${i}" data-price="${price}" data-save="${save}"${soldOut ? ' disabled' : ''}${i === 1 ? ' selected' : ''}>${label}${soldOut ? ' — Sold out' : ''}</option>`).join('')}
         </select>
         <div class="ho-prices">
-          <span class="ho-now">${ngn(b.now)}.00</span>
-          <span class="ho-was">${ngn(b.was)}.00</span>
+          <span class="ho-now">${ngn(bundle.now)}.00</span>
+          <span class="ho-was">${ngn(bundle.was)}.00</span>
         </div>
-        <span class="ho-save">You save ${ngn(b.was - b.now)}</span>
+        <span class="ho-save">You save ${ngn(bundle.was - bundle.now)}</span>
         <div class="ho-actions">
-          <a class="ho-link" href="${b.detailsUrl}">See details ${arrow}</a>
-          <a class="ho-btn" href="${b.buyUrl}" data-buy="${b.id}">Buy now ${arrow}</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- Upper right: Buy 2, Get 3 -->
-    <article class="ho-card ho-middle" aria-label="Volta MAX Cable Buy 2 Get 3">
-      <span class="ho-pill">${g.badge}</span>
-      <div class="ho-cable-demo">
-        <div class="ho-cable-group">
-          <span class="ho-tag-mini">2x</span>
-          <img src="${cableImg}" alt="Two Volta MAX Cables" width="1080" height="1080" loading="lazy">
-        </div>
-        <span class="ho-middle-plus" aria-hidden="true">+</span>
-        <div class="ho-cable-group">
-          <span class="ho-tag-free">FREE</span>
-          <img src="${cableImg}" alt="Third Volta MAX Cable free" width="1080" height="1080" loading="lazy">
-        </div>
-      </div>
-      <a class="ho-offer-strip" href="${g.detailsUrl}">BUY 2, GET 3 ${arrow}</a>
-    </article>
-
-    <!-- Lower right: three-set cable offer -->
-    <article class="ho-card ho-right" aria-label="${t.title}">
-      <span class="ho-pill">3 Sets</span>
-      <div class="ho-visual ho-visual-single">
-        <img src="${cableImg}" alt="Volta MAX Cable, 3 sets" width="1080" height="1080" loading="lazy">
-      </div>
-      <div class="ho-detail">
-        <span class="ho-kicker">Cable Bundle</span>
-        <h3>${t.title}</h3>
-        <p class="ho-desc">${cableDesc}</p>
-        <label class="ho-option-label" for="ho-sel-3">Choose an option</label>
-        <select class="ho-select" id="ho-sel-3" data-bundle="${t.id}">
-          ${t.variants.map(v => `<option value="${v}">${v}</option>`).join('')}
-        </select>
-        <div class="ho-prices">
-          <span class="ho-now">${ngn(t.now)}.00</span>
-          <span class="ho-was">${ngn(t.was)}.00</span>
-        </div>
-        <span class="ho-save">You save ${ngn(t.was - t.now)}</span>
-        <div class="ho-actions">
-          <a class="ho-link" href="${t.detailsUrl}">See details ${arrow}</a>
-          <a class="ho-btn" href="${t.buyUrl}" data-buy="${t.id}">Buy now ${arrow}</a>
+          <a class="ho-link" href="${bundle.detailsUrl}">See details ${arrow}</a>
+          <a class="ho-btn" href="${bundle.buyUrl}" data-buy="${bundle.id}">Buy now ${arrow}</a>
         </div>
       </div>
     </article>`;
 
+  grid.innerHTML = cardHTML(b, 'ho-featured', voltagoDesc) + cardHTML(t, 'ho-right', cableDesc);
+
   const bundlesById = {
-    [b.id]:{ productId:'voltago', unit:{ amount:b.now, currency:'NGN', source:'Live store' } },
-    [t.id]:{ productId:'max-cable', unit:{ amount:t.now, currency:'NGN', source:'Live store' } }
+    [b.id]:{ ...b, productId:'voltago' },
+    [t.id]:{ ...t, productId:'max-cable' }
   };
+  let units = {
+    [b.id]:{ amount:b.now, currency:'NGN', source:'Live store' },
+    [t.id]:{ amount:t.now, currency:'NGN', source:'Live store' }
+  };
+
+  /* Variant selection updates displayed price, original price, savings and cart unit */
+  grid.addEventListener('change', e => {
+    const sel = e.target.closest('.ho-select');
+    if(!sel) return;
+    const bundle = bundlesById[sel.dataset.bundle];
+    if(!bundle) return;
+    const opt = sel.selectedOptions[0];
+    if(!opt) return;
+    const price = Number(opt.dataset.price);
+    const save = Number(opt.dataset.save);
+    const card = sel.closest('.ho-card');
+    card.querySelector('.ho-now').textContent = ngn(price) + '.00';
+    card.querySelector('.ho-was').textContent = ngn(price + save) + '.00';
+    card.querySelector('.ho-save').textContent = 'You save ' + ngn(save);
+    units[bundle.id] = { amount:price, currency:'NGN', source:'Live store' };
+  });
 
   grid.addEventListener('click', e => {
     const link = e.target.closest('[data-buy]');
@@ -104,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(!bundle) return;
     const sel = grid.querySelector('select[data-bundle="' + id + '"]');
     const opts = { bundle:id };
-    if(sel) opts.option = sel.value;
-    addToCart(bundle.productId, opts, 1, bundle.unit);
+    if(sel && sel.selectedOptions[0]) opts.option = sel.selectedOptions[0].textContent;
+    addToCart(bundle.productId, opts, 1, units[id]);
   });
 });
