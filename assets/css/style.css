@@ -432,6 +432,12 @@ h3{font-size:var(--fs-h3);line-height:1.15;letter-spacing:var(--ls-h3)}
 .compare-hint{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);
   margin-top:4px}
 .compare-hint svg{width:18px;height:18px}
+.compare-benefits{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.compare-benefit{width:108px;min-height:106px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;padding:14px 10px;text-align:center;
+  border-radius:var(--r-sm);border:1px solid var(--glass-line-dark);
+  background:rgba(255,255,255,.03);color:#fff;font-size:12.5px;line-height:1.3}
+.compare-benefit svg{width:26px;height:26px;color:#FFFFFF;stroke:#FFFFFF}
 @media(max-width:900px){.compare-layout{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- story chapters ---------- */
