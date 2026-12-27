@@ -15,7 +15,9 @@
   filter:blur(26px);animation:liquidDriftB 32s var(--ease) -10s infinite alternate}
 .love-section>.c{position:relative;z-index:1}
 
+.love-top-current{position:absolute;top:0;left:0;right:0;opacity:.55;z-index:0}
 .love-head{margin-bottom:clamp(28px,3.5vw,44px)}
+.love-head .e-current{width:124px;height:2px;border-radius:2px;margin-bottom:20px}
 .love-eyebrow{display:inline-flex;align-items:center;gap:12px;margin-bottom:14px;
   font-size:12px;font-weight:600;letter-spacing:.16em;color:#111111}
 .love-eyebrow i{display:block;width:28px;height:3px;border-radius:2px;background:var(--or)}
@@ -27,8 +29,19 @@
 .love-card{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(270px,24vw,320px);
   border-radius:var(--r-sheet);background:#ECE7E2;
   border:1px solid rgba(255,255,255,.85);
-  box-shadow:0 14px 38px rgba(30,30,30,.06),inset 0 1px 0 rgba(255,255,255,.9)}
+  box-shadow:0 14px 38px rgba(30,30,30,.06),inset 0 1px 0 rgba(255,255,255,.9);
+  animation:eRevealCard .7s var(--ease) both}
+.love-card:nth-child(2){animation-delay:.06s}
+.love-card:nth-child(3){animation-delay:.12s}
+.love-card:nth-child(4){animation-delay:.18s}
+.love-card:nth-child(5){animation-delay:.24s}
 .love-card--primary{grid-column:span 2;min-height:clamp(330px,30vw,420px)}
+/* electric energy & liquid-glass reflection layers */
+.love-card__energy,.love-card__sheen{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;
+  transition:opacity 380ms var(--ease)}
+.love-card__sheen{background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.16) 48%,transparent 60%);
+  transform:translateX(-120%);transition:transform 650ms var(--ease),opacity 380ms var(--ease)}
+.love-card:hover .love-card__sheen,.love-card:focus-within .love-card__sheen{opacity:1;transform:translateX(120%)}
 .love-card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   object-position:60% 50%;display:block;
   transition:transform 420ms var(--ease)}
@@ -87,6 +100,47 @@
 .love-card:not(.love-card--primary):hover .love-card__cta,
 .love-card:not(.love-card--primary):focus-within .love-card__cta{opacity:1;transform:translateY(0)}
 
+/* 1 — Magnetic Snap-in: precision field pulse + warm connection light */
+.love-card--magnetic .love-card__energy{
+  background:radial-gradient(circle at 56% 62%,var(--el-warm),transparent 42%)}
+.love-card--magnetic .love-card__badge::before{content:'';position:absolute;inset:-6px;
+  border-radius:18px;border:1px solid rgba(235,80,23,.55);opacity:0;pointer-events:none}
+.love-card--magnetic:hover .love-card__energy,
+.love-card--magnetic:focus-within .love-card__energy{opacity:1}
+.love-card--magnetic:hover .love-card__badge::before,
+.love-card--magnetic:focus-within .love-card__badge::before{animation:eField 1.9s var(--ease) infinite}
+
+/* 2 — Up to 240W: flowing current thread + restrained amber power illumination */
+.love-card--power .love-card__energy{
+  background:radial-gradient(circle at 28% 78%,rgba(245,166,91,.20),transparent 55%),
+    linear-gradient(90deg,transparent,var(--or) 30%,var(--el-amber) 55%,transparent);
+  background-size:100% 100%,200% 2px;
+  background-position:0 0,0 100%;
+  background-repeat:no-repeat;
+  animation:eFlow 4s linear infinite}
+.love-card--power:hover .love-card__energy,
+.love-card--power:focus-within .love-card__energy{opacity:1}
+
+/* 3 — Reinforced: metallic sheen + crisp depth, no glow */
+.love-card--reinforced:hover .love-card__img,
+.love-card--reinforced:focus-within .love-card__img{filter:contrast(1.05) saturate(1.05)}
+.love-card--reinforced:hover,
+.love-card--reinforced:focus-within{box-shadow:0 18px 44px rgba(30,30,30,.10),inset 0 1px 0 rgba(255,255,255,.95)}
+
+/* 4 — Multiple Compatibility: connected ecosystem thread */
+.love-card--compat .love-card__energy{inset:auto 22px 18px 22px;height:8px;
+  background:radial-gradient(circle,var(--or) 0 2px,transparent 2.5px) 0 50%/28px 8px repeat-x,
+    linear-gradient(90deg,transparent,rgba(245,166,91,.55),transparent)}
+.love-card--compat:hover .love-card__energy,
+.love-card--compat:focus-within .love-card__energy{opacity:.9}
+
+/* 5 — Smart Chip: technical amber illumination around the chip badge */
+.love-card--chip .love-card__energy{inset:auto auto auto 22px;top:22px;width:44px;height:44px;
+  border-radius:14px;box-shadow:0 0 0 1px rgba(245,166,91,.45),
+    0 0 0 9px rgba(245,166,91,.10),0 0 0 18px rgba(235,80,23,.045)}
+.love-card--chip:hover .love-card__energy,
+.love-card--chip:focus-within .love-card__energy{opacity:1;animation:eGlow 3.6s var(--ease) infinite}
+
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .love-card__badge{background:rgba(255,255,255,.94)}
 }
@@ -107,8 +161,13 @@
   .love-card:hover::after,.love-card:focus-within::after{opacity:0}
 }
 @media(prefers-reduced-motion:reduce){
-  .love-liquid{animation:none!important}
+  .love-liquid,.love-card,.e-current,.e-current::after,
+  .love-card--power .love-card__energy,
+  .love-card--magnetic .love-card__badge::before,
+  .love-card--chip .love-card__energy{animation:none!important}
   .love-card__img,.love-card::after,.love-card__desc,.love-card__body h3,
-  .love-card__arrow,.love-card__cta,.love-card__cta svg{transition:none!important}
+  .love-card__arrow,.love-card__cta,.love-card__cta svg,
+  .love-card__energy,.love-card__sheen{transition:none!important}
   .love-card:hover .love-card__img,.love-card:focus-within .love-card__img{transform:none}
+  .love-card__sheen{display:none}
 }
