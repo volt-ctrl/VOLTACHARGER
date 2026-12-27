@@ -1,0 +1,28 @@
+/* ============================================================
+   VOLTA — Electric Luxury motion system
+   Global motion rules, easing, focus states and animation intensity.
+   Single source of truth for all sections.
+   ============================================================ */
+:root{
+  --t-fast:.2s; --t-base:.3s; --t-slow:.6s;
+  --e-soft:cubic-bezier(.25,.45,.45,.95); --e-default:cubic-bezier(.2,.7,.2,1);
+  --e-sharp:cubic-bezier(.4,0,.2,1); --e-gentle:cubic-bezier(.48,.16,.16,1);
+  --m-low:1s; --m-medium:500ms; --m-slow:700ms;
+  --focus-ring:3px solid var(--or); --focus-offset:3px}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulseBright{0%,100%{box-shadow:0 0 0 0 rgba(235,80,23,.2)}50%{box-shadow:0 0 0 6px rgba(235,80,23,.4)}}
+@keyframes shimmer{from{background-position:0 50%}to{background-position:200% 50%}}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@keyframes borderPulse{0%,100%{border-color:rgba(55,200,214,.4)}50%{border-color:rgba(55,200,214,.8)}}
+@keyframes focusIn{opacity:0;outline:3px solid var(--or);outline-offset:3px;animation:.2s var(--e-default) focusIn}
+
+*:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+*:focus-visible:not(:focus){-webkit-tap-highlight-color:transparent}
+
+html{smooth-scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{transition:none!important;animation:none!important}
+  .no-reduce{display:none!important}
+}
