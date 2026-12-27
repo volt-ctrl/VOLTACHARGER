@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css"><link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/hero-discovery.css"><link rel="stylesheet" href="assets/css/holiday.css"><link rel="stylesheet" href="assets/css/magnetic.css"><link rel="stylesheet" href="assets/css/electric.css"><link rel="stylesheet" href="assets/css/love.css"><link rel="stylesheet" href="assets/css/experience.css">
+<link rel="stylesheet" href="assets/css/hero-discovery.css"><link rel="stylesheet" href="assets/css/holiday.css"><link rel="stylesheet" href="assets/css/magnetic.css"><link rel="stylesheet" href="assets/css/electric.css"><link rel="stylesheet" href="assets/css/love.css"><link rel="stylesheet" href="assets/css/experience.css"><link rel="stylesheet" href="assets/css/built.css">
 </head>
 <body class="home-hero">
 <div id="site-header"></div>
@@ -245,72 +245,50 @@
 
   <!-- Built for Real Life / In the Wild -->
   <section class="built-section" aria-labelledby="built-title">
-    <div class="c" style="padding:0 5vw">
-      <div class="built-header" style="display:grid;grid-template-columns:minmax(200px,1fr)minmax(200px,auto);gap:24px;align-items:center;padding-bottom:48px;border-bottom:1px solid rgba(247,245,242,.3);margin-bottom:64px">
-        <div class="built-identifier" style="position:relative;padding-left:24px">
-          <span class="built-orange-line" style="display:block;width:36px;height:1px;background:#F15A24;margin-bottom:12px"></span>
-          <span class="built-tag" style="text-transform:uppercase;font-family:Menlo,Monaco,Consolas,'DejaVu Sans Mono',monospace;font-size:11px;font-weight:700;letter-spacing:3.5px;color:#F15A24">04 â€” IN THE WILD</span>
+    <div class="c built-container">
+      <header class="built-header">
+        <div class="built-heading">
+          <p class="built-kicker"><span aria-hidden="true"></span>04 — IN THE WILD</p>
+          <h2 id="built-title">Built for <em>real life.</em></h2>
         </div>
-        <div class="built-heading" style="align-self:center">
-          <h1 id="built-title" style="font-family:Georgia,'Baskerville',serif;font-size:clamp(32px,4vw,38px);font-weight:700;line-height:1.1;color:#F7F5F2;margin:0 0 4px">
-            Built for <span style="color:#F15A24">real life.</span>
-          </h1>
-        Volta fans around the world show how easy charging can be, no matter the device, desk, or daily routine.</p>
+        <p class="built-intro">Volta fans around the world show how effortless charging can be — whatever the device, desk or daily routine.</p>
       </header>
 
-      <div class="built-grid" style="display:grid;grid-template-columns:minmax(0,50%)minmax(0,25%)minmax(0,25%);gap:20px">
-        <!-- Large feature card: spans both rows -->
-        <article class="built-card built-card--large" style="grid-row:span 2;min-height:420px;border-radius:20px;overflow:hidden;position:relative">
-          <img src="assets/img/lifestyle/parent_with_toddler.webp" alt="A parent holding a child while a device charges with a Volta cable" style="width:100%;height:100%;object-fit:cover;transition:transform .4s var(--e-default)}">
-          <div class="built-card__overlay" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.8) 0%,rgba(8,8,8,0) 45%);transition:background .4s var(--e-default)}">
-            <div class="built-card__meta" style="position:absolute;left:24px;bottom:24px;display:flex;flex-direction:column;gap:4px">
-              <span class="built-tag" style="text-transform:uppercase;font-family:Menlo,Monaco,Consolas,'DejaVu Sans Mono',monospace;font-size:11px;font-weight:700;letter-spacing:3.5px;color:#F15A24">Magazine Feature</span>
-              <h3 style="font-family:Georgia,'Baskerville',serif;font-size:clamp(28px,1.8vw,34px);font-weight:700;line-height:1.2;color:#F7F5F2;margin:0;max-width:80%;font-style:italic">The family that charges together</h3>
-            </div>
-          </div>
-        </article>
+      <div class="built-grid">
+        <a class="built-card built-card--feature" href="https://www.voltacharger.com/blogs/news/magnetic-charging-for-parents-a-safer-smarter-way-to-charge-at-home" target="_blank" rel="noopener" aria-label="For parents: Save devices from snags with Volta Max">
+          <img src="assets/img/lifestyle/parents.webp" alt="A parent and child at home with a Volta charging cable" width="434" height="323" loading="lazy">
+          <span class="built-card__shade" aria-hidden="true"></span>
+          <span class="built-card__copy"><span class="built-card__category">FOR PARENTS WITH KIDS</span><span class="built-card__title">Save Devices From Snags <small>With Volta Max</small></span></span>
+          <span class="built-card__arrow" aria-hidden="true">↗</span>
+        </a>
 
-        <!-- Middle column: two stacked cards -->
-        <article class="built-card built-card--mid1" style="border-radius:20px;overflow:hidden;position:relative;min-height:220px">
-          <img src="assets/img/lifestyle/visually-impaired.webp" alt="Find, Snap & Charge with" style="width:100%;height:100%;object-fit:cover;transition:transform .4s var(--e-default)}">
-          <div class="built-card__overlay" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.8) 0%,rgba(8,8,8,0) 45%);transition:background .4s var(--e-default)}">
-            <div class="built-card__meta" style="position:absolute;left:24px;bottom:24px;display:flex;flex-direction:column;gap:4px">
-              <span class="built-tag" style="text-transform:uppercase;font-family:Menlo,Monaco,Consolas,'DejaVu Sans Mono',monospace;font-size:11px;font-weight:700;letter-spacing:3.5px;color:#F15A24">Accessibility</span>
-              <h3 style="font-family:Georgia,'Baskerville',serif;font-size:20px;font-weight:600;line-height:1.3;color:#F7F5F2;margin:0;max-width:80%;font-style:italic">Clear path to connection</h3>
-            </div>
-          </div>
-        </article>
+        <a class="built-card" href="https://www.voltacharger.com/blogs/news/magnetic-charging-for-the-visually-impaired" target="_blank" rel="noopener" aria-label="For visually impaired: Find, snap and charge with Volta Max">
+          <img src="assets/img/lifestyle/visually-impaired.webp" alt="A Volta customer using magnetic charging" width="1000" height="750" loading="lazy">
+          <span class="built-card__shade" aria-hidden="true"></span>
+          <span class="built-card__copy"><span class="built-card__category">FOR VISUALLY IMPAIRED</span><span class="built-card__title">Find, Snap &amp; Charge with <small>Volta Max</small></span></span>
+          <span class="built-card__arrow" aria-hidden="true">↗</span>
+        </a>
 
-        <article class="built-card built-card--mid2" style="border-radius:20px;overflow:hidden;position:relative;min-height:220px">
-          <img src="assets/img/lifestyle/pet_owners.webp" alt="Strong enough to withstand" style="width:100%;height:100%;object-fit:cover;transition:transform .4s var(--e-default)}">
-          <div class="built-card__overlay" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.8) 0%,rgba(8,8,8,0) 45%);transition:background .4s var(--e-default)}">
-            <div class="built-card__meta" style="position:absolute;left:24px;bottom:24px;display:flex;flex-direction:column;gap:4px">
-              <span class="built-tag" style="text-transform:uppercase;font-family:Menlo,Monaco,Consolas,'DejaVu Sans Mono',monospace;font-size:11px;font-weight:700;letter-spacing:3.5px;color:#F15A24">Pet Corner</span>
-              <h3 style="font-family:Georgia,'Baskerville',serif;font-size:20px;font-weight:600;line-height:1.3;color:#F7F5F2;margin:0;max-width:80%;font-style:italic">Pets and power</h3>
-            </div>
-          </div>
-        </article>
+        <a class="built-card" href="https://www.voltacharger.com/blogs/news/magnetic-charging-for-pet-owners-protect-your-devices-from-curious-pets" target="_blank" rel="noopener" aria-label="For pet owners: Strong enough to withstand angry pets">
+          <img src="assets/img/lifestyle/pet-owners.webp" alt="A pet owner and dog near a charging cable" width="684" height="657" loading="lazy">
+          <span class="built-card__shade" aria-hidden="true"></span>
+          <span class="built-card__copy"><span class="built-card__category">FOR PET OWNERS</span><span class="built-card__title">Strong enough to withstand <small>Angry Pets</small></span></span>
+          <span class="built-card__arrow" aria-hidden="true">↗</span>
+        </a>
 
-        <!-- Right column: two stacked cards -->
-        <article class="built-card built-card--mid3" style="border-radius:20px;overflow:hidden;position:relative;min-height:220px">
-          <img src="assets/img/lifestyle/gamers.webp" alt="Experience Seamless Gaming" style="width:100%;height:100%;object-fit:cover;transition:transform .4s var(--e-default)}">
-          <div class="built-card__overlay" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.8) 0%,rgba(8,8,8,0) 45%);transition:background .4s var(--e-default)}">
-            <div class="built-card__meta" style="position:absolute;left:24px;bottom:24px;display:flex;flex-direction:column;gap:4px">
-              <span class="built-tag" style="text-transform:uppercase;font-family:Menlo,Monaco,Consolas,'DejaVu Sans Mono',monospace;font-size:11px;font-weight:700;letter-spacing:3.5px;color:#F15A24">Gaming</span>
-              <h3 style="font-family:Georgia,'Baskerville',serif;font-size:20px;font-weight:600;line-height:1.3;color:#F7F5F2;margin:0;max-width:80%;font-style:italic">Full-throttle charging</h3>
-            </div>
-          </div>
-        </article>
+        <a class="built-card" href="https://www.voltacharger.com/blogs/news/magnetic-charging-for-gamers-the-smarter-way-to-power-your-gaming-setup" target="_blank" rel="noopener" aria-label="For gamers: Experience seamless gaming with Volta Max Cable">
+          <img src="assets/img/lifestyle/gamers.webp" alt="A gaming device connected with a Volta cable" width="816" height="780" loading="lazy">
+          <span class="built-card__shade" aria-hidden="true"></span>
+          <span class="built-card__copy"><span class="built-card__category">FOR GAMERS</span><span class="built-card__title">Experience Seamless Gaming <small>With Volta Max Cable</small></span></span>
+          <span class="built-card__arrow" aria-hidden="true">↗</span>
+        </a>
 
-        <article class="built-card built-card--mid4" style="border-radius:20px;overflow:hidden;position:relative;min-height:220px">
-          <img src="assets/img/lifestyle/elderly_hands.webp" alt="Easier Charging" style="width:100%;height:100%;object-fit:cover;transition:transform .4s var(--e-default)}">
-          <div class="built-card__overlay" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.8) 0%,rgba(8,8,8,0) 45%);transition:background .4s var(--e-default)}">
-            <div class="built-card__meta" style="position:absolute;left:24px;bottom:24px;display:flex;flex-direction:column;gap:4px">
-              <span class="built-tag" style="text-transform:uppercase;font-family:Menlo,Monaco,Consolas,'DejaVu Sans Mono',monospace;font-size:11px;font-weight:700;letter-spacing:3.5px;color:#F15A24">Accessibility</span>
-              <h3 style="font-family:Georgia,'Baskerville',serif;font-size:20px;font-weight:600;line-height:1.3;color:#F7F5F2;margin:0;max-width:80%;font-style:italic">Gentle on hands</h3>
-            </div>
-          </div>
-        </article>
+        <a class="built-card" href="https://www.voltacharger.com/blogs/news/magnetic-charging-for-the-physically-challenged" target="_blank" rel="noopener" aria-label="For people with shaky hands: Easier charging with a magnetic snap">
+          <img src="assets/img/lifestyle/shaky-hands.webp" alt="An older customer using a magnetic charging cable" width="580" height="554" loading="lazy">
+          <span class="built-card__shade" aria-hidden="true"></span>
+          <span class="built-card__copy"><span class="built-card__category">FOR PEOPLE WITH SHAKY HANDS</span><span class="built-card__title">Easier Charging <small>With a Magnetic Snap</small></span></span>
+          <span class="built-card__arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
   </section>
