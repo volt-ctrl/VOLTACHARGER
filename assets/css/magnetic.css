@@ -1,70 +1,213 @@
 /* ============================================================
-   VOLTA — Magnetic Charging, Perfected.
-   Light warm off-white liquid-glass product storytelling.
+   VOLTA — Electric Magnetic
+   "Magnetic Charging, Perfected." Technology showcase.
+   Warm off-white base, cyan electromagnetic field, Volta orange.
    ============================================================ */
-.mag-section{position:relative;overflow:hidden;
-  background:#F8F6F3;color:#111111;
+.mag-section{
+  --mag-ink:#151515;
+  --mag-cyan:#37C8D6;
+  --mag-aqua:rgba(55,200,214,.22);
+  --mag-amber:#F5A65B;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 76% 24%,rgba(55,200,214,.08),transparent 42%),
+    radial-gradient(ellipse at 18% 82%,rgba(245,166,91,.10),transparent 40%),
+    #F8F6F3;
+  color:var(--mag-ink);
   padding:clamp(64px,8vw,120px) 0}
-.mag-liquid{position:absolute;pointer-events:none;z-index:0;border-radius:50%;
-  filter:blur(64px);will-change:transform}
-.mag-liquid-a{width:46vw;height:32vw;left:-12vw;top:-8vw;
-  background:radial-gradient(ellipse at 40% 40%,rgba(255,255,255,.95),transparent 70%);
+.mag-liquid{position:absolute;pointer-events:none;z-index:0;border-radius:50%;filter:blur(70px)}
+.mag-liquid-a{width:44vw;height:30vw;left:-12vw;top:-8vw;
+  background:radial-gradient(ellipse at 42% 42%,rgba(255,255,255,.95),transparent 70%);
   animation:liquidDriftA 26s var(--ease) infinite alternate}
 .mag-liquid-b{width:42vw;height:28vw;right:-10vw;bottom:-10vw;
-  background:radial-gradient(ellipse at 60% 60%,rgba(255,255,255,.85),transparent 70%);
+  background:radial-gradient(ellipse at 58% 58%,rgba(220,247,250,.62),transparent 70%);
   animation:liquidDriftB 30s var(--ease) -8s infinite alternate}
+/* fine engineering texture — barely perceptible */
+.mag-texture{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(21,21,21,.10) .6px,transparent .6px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 45%,transparent 30%,#000 95%);
+  mask-image:radial-gradient(ellipse at 50% 45%,transparent 30%,#000 95%)}
 .mag-section>.c{position:relative;z-index:1}
 
-.mag-hero{display:grid;grid-template-columns:1fr 1.05fr;
-  gap:clamp(32px,5vw,72px);align-items:center}
-.mag-copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
-.mag-logo{width:132px;height:auto;display:block;filter:none}
-.mag-label{display:inline-flex;align-items:center;gap:12px;
-  font-size:12px;font-weight:600;letter-spacing:.16em;color:#111111}
-.mag-label i{display:block;width:28px;height:2px;background:var(--or)}
-.mag-copy h2{font-size:clamp(36px,4.5vw,64px);line-height:1.04;
-  letter-spacing:var(--ls-h2);color:#111111;text-wrap:balance}
-.mag-copy .lead{font-size:var(--fs-lead);color:#555555;max-width:38ch;line-height:1.55}
-.mag-visual{position:relative;display:grid;place-items:center;min-height:clamp(320px,36vw,460px);
-  border-radius:var(--r-sheet);overflow:hidden;
-  background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.78);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 12px 35px rgba(30,30,30,.045);
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.mag-orb{position:absolute;width:72%;aspect-ratio:1;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,.3) 55%,transparent 72%)}
-.mag-visual img{position:relative;z-index:1;width:min(100%,533px);height:auto;
-  max-width:calc(100% - 48px);object-fit:contain;
-  filter:drop-shadow(0 16px 22px rgba(17,17,17,.10))}
+@keyframes magBeacon{0%,100%{opacity:.65;box-shadow:0 0 0 0 rgba(235,80,23,.30)}50%{opacity:1;box-shadow:0 0 0 6px rgba(235,80,23,0)}}
+@keyframes magRingPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.42}50%{transform:translate(-50%,-50%) scale(1.08);opacity:.78}}
+@keyframes magRingSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes magDashFlow{to{stroke-dashoffset:-48}}
+@keyframes magCorePulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes magSnapPulse{0%{transform:translate(-50%,-50%) scale(.65);opacity:.75}100%{transform:translate(-50%,-50%) scale(2);opacity:0}}
+@keyframes magFloat{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+@keyframes magSnapIn{from{transform:translateX(-14px);opacity:.82}to{transform:translateX(0);opacity:1}}
+@keyframes magPathFlow{to{background-position:200% 50%}}
 
-/* three frosted glass benefit cards */
+/* ------------------------------------------------------------
+   Hero composition
+   ------------------------------------------------------------ */
+.mag-hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(32px,5vw,72px);align-items:center}
+.mag-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.mag-label{display:inline-flex;align-items:center;gap:12px;
+  font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--mag-ink)}
+.mag-label__beacon{display:block;width:8px;height:8px;border-radius:50%;background:var(--or);
+  animation:magBeacon 3.4s var(--ease) infinite}
+.mag-copy h2{font-size:clamp(40px,5vw,72px);line-height:1.03;
+  letter-spacing:var(--ls-h2);color:var(--mag-ink);text-wrap:balance}
+.mag-copy h2 em{font-style:normal;color:var(--or)}
+.mag-copy .lead{font-size:var(--fs-lead);color:#58585E;max-width:38ch;line-height:1.68}
+.mag-accent{display:block;width:68px;height:2px;border-radius:2px;margin-top:4px;
+  background:linear-gradient(90deg,var(--or) 0 42%,rgba(55,200,214,.55) 42% 100%)}
+
+/* ------------------------------------------------------------
+   Magnetic product stage — suspended connector + field energy
+   ------------------------------------------------------------ */
+.mag-visual{position:relative;display:grid;place-items:center;
+  min-height:clamp(340px,38vw,470px);border-radius:var(--r-sheet);overflow:hidden;
+  background:
+    radial-gradient(ellipse at 40% 50%,rgba(226,250,252,.78),transparent 44%),
+    radial-gradient(ellipse at 68% 36%,rgba(255,255,255,.96),transparent 55%),
+    linear-gradient(145deg,rgba(255,255,255,.78),rgba(248,246,243,.58) 55%,rgba(255,244,236,.62));
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(55,200,214,.10),
+    0 22px 55px rgba(21,21,21,.065);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.mag-stage-glow{position:absolute;inset:-25%;pointer-events:none;
+  background:radial-gradient(circle at 40% 50%,rgba(55,200,214,.16),transparent 36%),
+    radial-gradient(circle at 62% 62%,rgba(245,166,91,.10),transparent 34%);
+  animation:magCorePulse 7s var(--ease) infinite alternate}
+.mag-field{position:absolute;left:40%;top:50%;border-radius:50%;pointer-events:none;
+  transform:translate(-50%,-50%)}
+.mag-field--1{width:190px;height:190px;border:1px solid rgba(55,200,214,.38);
+  box-shadow:0 0 30px rgba(55,200,214,.12),inset 0 0 26px rgba(55,200,214,.08);
+  animation:magRingPulse 5.4s var(--ease) infinite}
+.mag-field--2{width:284px;height:284px;border:1px dashed rgba(55,200,214,.30);
+  animation:magRingSpin 34s linear infinite}
+.mag-field--3{width:390px;height:390px;border:1px solid rgba(235,80,23,.12);
+  box-shadow:0 0 40px rgba(245,166,91,.08);
+  animation:magRingPulse 7.2s var(--ease) -3s infinite}
+.mag-field-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  opacity:.85}
+.mag-field-lines path{stroke-dasharray:5 11;animation:magDashFlow 4.8s linear infinite}
+.mag-field-lines path:nth-child(even){animation-duration:6.2s;animation-direction:reverse}
+.mag-core-glow{position:absolute;left:40%;top:50%;width:150px;height:110px;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;filter:blur(20px);
+  background:radial-gradient(circle,rgba(55,200,214,.42),rgba(55,200,214,.14) 48%,transparent 72%);
+  animation:magCorePulse 4s var(--ease) infinite}
+.mag-connection-pulse{position:absolute;left:40%;top:50%;width:14px;height:14px;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(circle,#FFFFFF 0%,rgba(55,200,214,.85) 45%,transparent 72%);
+  box-shadow:0 0 18px rgba(55,200,214,.55),0 0 6px rgba(235,80,23,.35)}
+.mag-connection-pulse::after{content:'';position:absolute;inset:-2px;border-radius:50%;
+  border:1px solid rgba(55,200,214,.65);animation:magSnapPulse 3.2s var(--ease) infinite}
+.mag-product{position:relative;z-index:3;display:grid;place-items:center;width:100%;
+  animation:magFloat 7s var(--ease) infinite alternate}
+.mag-product img{width:min(100%,533px);max-width:calc(100% - 48px);height:auto;
+  object-fit:contain;display:block;
+  filter:drop-shadow(0 22px 28px rgba(21,21,21,.16)) drop-shadow(0 0 16px rgba(55,200,214,.12));
+  animation:magSnapIn .9s var(--ease) both}
+.mag-stage-reflection{position:absolute;left:8%;right:8%;bottom:12%;height:1px;z-index:2;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(55,200,214,.35) 38%,rgba(235,80,23,.28) 50%,rgba(55,200,214,.35) 62%,transparent)}
+.mag-visual:hover .mag-field--1,.mag-visual:focus-within .mag-field--1{opacity:.9}
+.mag-visual:hover .mag-field-lines,.mag-visual:focus-within .mag-field-lines{opacity:1}
+
+/* ------------------------------------------------------------
+   Three magnetic-inspired frosted glass benefit cards
+   ------------------------------------------------------------ */
 .mag-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;margin-top:clamp(32px,4vw,48px)}
-.mag-card{display:flex;flex-direction:column;align-items:flex-start;gap:14px;
-  padding:28px;border-radius:var(--r-card);
-  background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.75);
-  box-shadow:0 12px 35px rgba(30,30,30,.045),inset 0 1px 0 rgba(255,255,255,.9);
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  gap:16px;margin-top:clamp(32px,4vw,48px);align-items:stretch}
+.mag-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:16px;
+  padding:30px;border-radius:var(--r-card);overflow:hidden;
+  background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.42));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 14px 36px rgba(21,21,21,.05),inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(55,200,214,.10);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
   transition:transform var(--t-base) var(--ease),background var(--t-base) var(--ease),
     border-color var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease)}
-.mag-card:hover{transform:translateY(-3px);background:rgba(255,255,255,.68);
-  border-color:rgba(255,255,255,.95);box-shadow:0 18px 42px rgba(30,30,30,.07),
-    inset 0 1px 0 rgba(255,255,255,1)}
-.mag-icon{width:46px;height:46px;border-radius:var(--r-pill);display:grid;place-items:center;
-  background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);color:#111111}
-.mag-icon img{width:40px;height:41px;object-fit:contain;display:block}
-.mag-card h3{font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.02em;color:#111111}
-.mag-card p{font-size:14px;line-height:1.6;color:#555555}
-.mag-steps{margin-top:clamp(32px,4vw,48px)}
+.mag-card::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 18% 18%,rgba(55,200,214,.13),transparent 52%);
+  transition:opacity var(--t-base) var(--ease)}
+.mag-card:hover{transform:translateY(-4px);
+  background:linear-gradient(150deg,rgba(255,255,255,.82),rgba(255,255,255,.58));
+  border-color:rgba(255,255,255,1);
+  box-shadow:0 22px 48px rgba(21,21,21,.08),inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(55,200,214,.22)}
+.mag-card:hover::before{opacity:1}
+.mag-icon{position:relative;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(242,252,253,.82));
+  border:1px solid rgba(255,255,255,1);
+  box-shadow:0 6px 18px rgba(21,21,21,.06),inset 0 1px 0 rgba(255,255,255,1)}
+.mag-icon__ring{position:absolute;inset:-7px;border-radius:22px;
+  border:1px solid rgba(55,200,214,.32);opacity:.8;
+  transition:transform var(--t-base) var(--ease),border-color var(--t-base) var(--ease)}
+.mag-card:hover .mag-icon__ring{transform:scale(1.08);border-color:rgba(235,80,23,.35)}
+.mag-icon img{width:38px;height:39px;object-fit:contain;display:block;position:relative;z-index:1}
+.mag-card h3{font-size:19px;font-weight:600;line-height:1.28;letter-spacing:-.02em;color:var(--mag-ink)}
+.mag-card p{font-size:14px;line-height:1.65;color:#57575E;flex:1}
+.mag-card__line{display:block;width:36px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--or),rgba(55,200,214,.55));
+  transition:width var(--t-base) var(--ease)}
+.mag-card:hover .mag-card__line{width:58px}
+
+/* ------------------------------------------------------------
+   Three-step connected magnetic charging process
+   ------------------------------------------------------------ */
+.mag-steps{position:relative;margin-top:clamp(32px,4vw,48px)}
+.mag-step-path{position:absolute;z-index:0;left:16.6%;right:16.6%;top:16px;height:2px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(55,200,214,.55) 20%,var(--or) 50%,rgba(55,200,214,.55) 80%,transparent);
+  background-size:200% 100%;animation:magPathFlow 6s linear infinite}
+.mag-step{position:relative;z-index:1;min-height:200px;background:#202226;
+  border-radius:var(--r-card);border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 14px 34px rgba(21,21,21,.08);
+  transition:transform var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease)}
+.mag-step::before{content:'';position:absolute;z-index:3;top:15px;left:50%;
+  width:8px;height:8px;border-radius:50%;transform:translateX(-50%);
+  background:#FFFFFF;border:2px solid var(--or);
+  box-shadow:0 0 0 4px rgba(55,200,214,.22)}
+.mag-step img{transition:transform .5s var(--ease)}
+.mag-step::after{content:'';position:absolute;inset:auto 0 0 0;height:42%;pointer-events:none;
+  background:linear-gradient(to top,rgba(21,21,21,.36),transparent)}
+.mag-step .mag-step__overlay{left:14px;right:14px;bottom:14px;padding:14px 16px;
+  background:rgba(21,21,21,.42);border:1px solid rgba(255,255,255,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.mag-step .mag-step__overlay .num{color:var(--or);font-size:24px;letter-spacing:-.02em}
+.mag-step .mag-step__overlay b{color:#FFFFFF;font-size:16px}
+.mag-step .mag-step__overlay span{color:rgba(255,255,255,.90);font-size:13.5px}
+.mag-step:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(21,21,21,.12)}
+.mag-step:hover img{transform:scale(1.035)}
+.mag-step:hover .mag-step__overlay{background:rgba(21,21,21,.54);border-color:rgba(55,200,214,.42)}
+
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .mag-visual,.mag-card{background:rgba(255,255,255,.88)}
+  .mag-visual,.mag-card{background:rgba(255,255,255,.92)}
 }
 @media(max-width:900px){
-  .mag-hero{grid-template-columns:minmax(0,1fr)}
-  .mag-visual{min-height:320px}
+  .mag-hero{grid-template-columns:minmax(0,1fr);gap:28px}
+  .mag-visual{min-height:360px}
+  .mag-field-lines{opacity:.7}
+}
+@media(max-width:700px){
   .mag-benefits{grid-template-columns:minmax(0,1fr)}
+  .mag-steps{gap:24px}
+  .mag-step-path{left:20px;right:auto;top:0;bottom:0;width:2px;height:auto;
+    background:linear-gradient(180deg,transparent,rgba(55,200,214,.55) 20%,var(--or) 50%,rgba(55,200,214,.55) 80%,transparent);
+    background-size:100% 200%;background-position:50% 0;animation-name:magPathFlowVertical}
+  .mag-step::before{top:20px;left:0;transform:none}
+}
+@keyframes magPathFlowVertical{to{background-position:50% 200%}}
+@media(max-width:520px){
+  .mag-visual{min-height:270px}
+  .mag-field--2{width:210px;height:210px}
+  .mag-field--3{width:290px;height:290px}
+  .mag-product img{max-width:calc(100% - 24px)}
+  .mag-card{padding:24px}
 }
 @media(prefers-reduced-motion:reduce){
-  .mag-liquid{animation:none!important}
-  .mag-card{transition:none!important}
-  .mag-card:hover{transform:none}
+  .mag-liquid,.mag-label__beacon,.mag-stage-glow,.mag-field--1,.mag-field--2,.mag-field--3,
+  .mag-field-lines path,.mag-core-glow,.mag-connection-pulse,.mag-connection-pulse::after,
+  .mag-product,.mag-product img,.mag-step-path{animation:none!important}
+  .mag-card,.mag-card::before,.mag-icon__ring,.mag-card__line,.mag-step,.mag-step img,
+  .mag-step__overlay{transition:none!important}
+  .mag-card:hover,.mag-step:hover{transform:none}
+  .mag-field-lines{opacity:.6}
 }
