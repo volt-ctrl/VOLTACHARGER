@@ -1,0 +1,114 @@
+/* ============================================================
+   VOLTA — You'll Definitely Love Volta
+   Asymmetrical product-features bento grid with hover-to-reveal.
+   ============================================================ */
+.love-section{position:relative;overflow:hidden;background:#FAF7F4;color:#111111;
+  padding:clamp(64px,7vw,110px) 0}
+.love-liquid{position:absolute;pointer-events:none;z-index:0;will-change:transform}
+.love-liquid-a{width:52vw;height:26vw;right:-18vw;top:-14vw;border-radius:48% 52% 60% 40%;
+  border:1px solid rgba(243,113,17,.10);
+  background:radial-gradient(ellipse at 55% 55%,rgba(255,255,255,.85),rgba(255,240,228,.45) 55%,transparent 72%);
+  filter:blur(24px);animation:liquidDriftA 28s var(--ease) infinite alternate}
+.love-liquid-b{width:46vw;height:22vw;left:-16vw;bottom:-12vw;border-radius:55% 45% 42% 58%;
+  border:1px solid rgba(243,113,17,.08);
+  background:radial-gradient(ellipse at 45% 45%,rgba(255,255,255,.85),rgba(255,240,228,.38) 55%,transparent 72%);
+  filter:blur(26px);animation:liquidDriftB 32s var(--ease) -10s infinite alternate}
+.love-section>.c{position:relative;z-index:1}
+
+.love-head{margin-bottom:clamp(28px,3.5vw,44px)}
+.love-eyebrow{display:inline-flex;align-items:center;gap:12px;margin-bottom:14px;
+  font-size:12px;font-weight:600;letter-spacing:.16em;color:#111111}
+.love-eyebrow i{display:block;width:28px;height:3px;border-radius:2px;background:var(--or)}
+.love-head h2{font-size:clamp(36px,5vw,66px);line-height:1.06;letter-spacing:var(--ls-h2);
+  color:#111111;text-wrap:balance}
+.love-head h2 em{font-style:normal;color:var(--or)}
+
+.love-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.love-card{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(270px,24vw,320px);
+  border-radius:var(--r-sheet);background:#ECE7E2;
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 14px 38px rgba(30,30,30,.06),inset 0 1px 0 rgba(255,255,255,.9)}
+.love-card--primary{grid-column:span 2;min-height:clamp(330px,30vw,420px)}
+.love-card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:60% 50%;display:block;
+  transition:transform 420ms var(--ease)}
+.love-card:nth-child(2) .love-card__img{object-position:65% 50%}
+.love-card:nth-child(3) .love-card__img{object-position:60% 50%}
+.love-card:nth-child(4) .love-card__img{object-position:70% 50%}
+.love-card:nth-child(5) .love-card__img{object-position:55% 45%}
+/* baseline scrim for title legibility; hover veil deepens smoothly */
+.love-card::before,.love-card::after{content:'';position:absolute;inset:0;pointer-events:none}
+.love-card::before{z-index:1;
+  background:linear-gradient(180deg,rgba(17,17,17,.06) 0%,transparent 30%,
+    rgba(17,17,17,.14) 55%,rgba(17,17,17,.74) 100%)}
+.love-card::after{z-index:2;opacity:0;
+  background:linear-gradient(180deg,rgba(17,17,17,.14) 0%,rgba(17,17,17,.28) 42%,rgba(17,17,17,.82) 100%);
+  transition:opacity 380ms var(--ease)}
+
+.love-card__badge{position:absolute;z-index:3;top:22px;left:22px;
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--or);
+  background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 6px 18px rgba(30,30,30,.08);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.love-card__badge svg{width:20px;height:20px}
+.love-card__body{position:absolute;z-index:3;left:clamp(20px,2.2vw,30px);
+  right:clamp(20px,2.2vw,30px);bottom:clamp(20px,2.2vw,30px);
+  color:#FFFFFF;pointer-events:none}
+.love-card__body h3{margin:0 0 8px;font-size:clamp(21px,1.9vw,28px);font-weight:700;
+  line-height:1.14;letter-spacing:-.03em;transition:transform 380ms var(--ease)}
+.love-card--primary .love-card__body h3{font-size:clamp(26px,2.5vw,38px)}
+.love-card__desc{margin:0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.92);
+  max-width:46ch;opacity:0;transform:translateY(14px);
+  transition:opacity 380ms var(--ease),transform 380ms var(--ease)}
+.love-card--primary .love-card__desc{max-width:34ch}
+.love-card__cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  padding:8px 14px;border-radius:var(--r-pill);font-size:13px;font-weight:600;color:#FFFFFF;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.6);
+  pointer-events:auto;transition:opacity 380ms var(--ease),transform 380ms var(--ease),
+    background var(--t-base) var(--ease)}
+.love-card__cta svg{width:16px;height:16px;transition:transform var(--t-base) var(--ease)}
+.love-card__cta:hover{background:rgba(255,255,255,.26)}
+.love-card__cta:hover svg{transform:translateX(3px)}
+.love-card__cta:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.love-card__arrow{position:absolute;z-index:3;top:22px;right:22px;
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.9);color:#111111;
+  opacity:0;transform:translate(-6px,6px);
+  transition:opacity 380ms var(--ease),transform 380ms var(--ease)}
+.love-card__arrow svg{width:17px;height:17px}
+.love-card__overlay-link{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.love-card__overlay-link:focus-visible{outline:2px solid var(--or);outline-offset:-4px}
+
+.love-card:hover .love-card__img,.love-card:focus-within .love-card__img{transform:scale(1.045)}
+.love-card:hover::after,.love-card:focus-within::after{opacity:1}
+.love-card:hover .love-card__desc,.love-card:focus-within .love-card__desc{opacity:1;transform:translateY(0)}
+.love-card:hover .love-card__body h3,.love-card:focus-within .love-card__body h3{transform:translateY(-4px)}
+.love-card:hover .love-card__arrow,.love-card:focus-within .love-card__arrow{opacity:1;transform:translate(0,0)}
+.love-card:not(.love-card--primary):hover .love-card__cta,
+.love-card:not(.love-card--primary):focus-within .love-card__cta{opacity:1;transform:translateY(0)}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .love-card__badge{background:rgba(255,255,255,.94)}
+}
+@media(max-width:900px){
+  .love-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .love-card--primary{grid-column:span 2;min-height:clamp(300px,42vw,380px)}
+}
+@media(max-width:620px),(hover:none){
+  .love-grid{grid-template-columns:minmax(0,1fr)}
+  .love-card,.love-card--primary{grid-column:auto;min-height:270px}
+  .love-card--primary{min-height:320px}
+  .love-card::after{opacity:0}
+  .love-card__desc{opacity:1;transform:none}
+  .love-card__arrow{opacity:1;transform:none}
+  .love-card__body h3{transform:none}
+  .love-card__img{transform:none}
+  .love-card:hover .love-card__img,.love-card:focus-within .love-card__img{transform:none}
+  .love-card:hover::after,.love-card:focus-within::after{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .love-liquid{animation:none!important}
+  .love-card__img,.love-card::after,.love-card__desc,.love-card__body h3,
+  .love-card__arrow,.love-card__cta,.love-card__cta svg{transition:none!important}
+  .love-card:hover .love-card__img,.love-card:focus-within .love-card__img{transform:none}
+}
