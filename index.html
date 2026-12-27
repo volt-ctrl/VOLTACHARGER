@@ -390,6 +390,28 @@
 
 <div id="site-footer"></div>
 
+<!-- Single on-demand product demo player for the hero carousel -->
+<div class="hd-demo-modal" id="hd-demo-modal" hidden>
+  <div class="hd-demo-modal__back" data-demo-close></div>
+  <div class="hd-demo-modal__panel" role="dialog" aria-modal="true" aria-labelledby="hd-demo-title">
+    <div class="hd-demo-modal__head">
+      <div><span class="hd-demo-modal__kicker">OFFICIAL PRODUCT DEMONSTRATION</span><h2 id="hd-demo-title">Product demo</h2></div>
+      <button type="button" class="hd-demo-modal__close" data-demo-close aria-label="Close product demo">×</button>
+    </div>
+    <div class="hd-demo-modal__stage">
+      <div class="hd-demo-modal__loading" id="hd-demo-loading" role="status" aria-live="polite"><span class="hd-demo-modal__spinner" aria-hidden="true"></span>Loading video…</div>
+      <video id="hd-demo-video" playsinline muted preload="none" aria-label="Product demonstration"></video>
+      <div class="hd-demo-modal__error" id="hd-demo-error" hidden role="alert"><p>This video could not be loaded.</p><button type="button" class="hd-demo-btn" data-demo-retry>Try again</button></div>
+      <button type="button" class="hd-demo-modal__replay" data-demo-replay hidden>↻ Replay demo</button>
+    </div>
+    <div class="hd-demo-modal__controls">
+      <button type="button" class="hd-demo-btn" data-demo-toggle aria-label="Pause video">❚❚ Pause</button>
+      <button type="button" class="hd-demo-btn" data-demo-mute aria-label="Unmute video">Sound off</button>
+      <span class="hd-demo-modal__progress" aria-hidden="true"><span id="hd-demo-bar"></span></span>
+    </div>
+  </div>
+</div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 24 24" fill="none"><path d="M18.5 12L5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 18C13 18 19 13.58 19 12C19 10.42 13 6 13 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <script src="assets/js/data.js"></script>

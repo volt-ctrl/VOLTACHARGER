@@ -49,15 +49,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function ProductDemo(s){
     if(s.video){
-      return `<div class="hd-demo">
-        <video id="hd-video" muted loop playsinline autoplay preload="metadata" poster="${s.video.poster}"
-          aria-label="${s.headline} demonstration"><source src="${s.video.src}" type="video/mp4"></video>
-        <span class="hd-demo-badge">Product demonstration</span>
-      </div>`;
+      return `<button type="button" class="hd-demo hd-demo--launch" data-demo-open="${s.id}"
+          aria-label="Play product demonstration for ${s.headline}">
+        <img class="hd-demo-bg" src="${s.video.poster}" alt="" loading="lazy" aria-hidden="true">
+        <img class="hd-demo-poster" src="${s.video.poster}" alt="${s.headline} product video cover" loading="lazy">
+        <span class="hd-demo-play" aria-hidden="true">▶</span>
+        <span class="hd-demo-badge">Watch product demo</span>
+      </button>`;
     }
     return `<div class="hd-demo">
       <img src="${s.poster || s.product.image}" alt="${s.headline} in detail" loading="lazy">
-      <span class="hd-demo-badge">Product view</span>
+      <span class="hd-demo-badge">Product view · No demo video</span>
     </div>`;
   }
   function FeaturedCategoryCards(){
@@ -77,6 +79,130 @@ document.addEventListener('DOMContentLoaded', () => {
     }).join('');
   }
 
+  /* ---------- on-demand product demo player ---------- */
+  const modal = document.getElementById('hd-demo-modal');
+  const demoVideo = document.getElementById('hd-demo-video');
+  const demoTitle = document.getElementById('hd-demo-title');
+  const demoLoading = document.getElementById('hd-demo-loading');
+  const demoError = document.getElementById('hd-demo-error');
+  const demoBtnToggle = modal && modal.querySelector('[data-demo-toggle]');
+  const demoBtnMute = modal && modal.querySelector('[data-demo-mute]');
+  const demoReplay = modal && modal.querySelector('[data-demo-replay]');
+  const demoBar = document.getElementById('hd-demo-bar');
+  let demoTrigger = null;
+  let currentDemoId = null;
+
+  function demoStop(){
+    if(!demoVideo) return;
+    demoVideo.pause();
+    demoVideo.removeAttribute('src');
+    demoVideo.load();
+    if(demoLoading) demoLoading.hidden = false;
+    if(demoError) demoError.hidden = true;
+    if(demoReplay) demoReplay.hidden = true;
+    if(demoBar) demoBar.style.width = '0%';
+    currentDemoId = null;
+  }
+  function demoClose(restoreFocus){
+    if(!modal || modal.hidden) return;
+    demoStop();
+    modal.hidden = true;
+    document.body.classList.remove('hd-demo-open');
+    if(restoreFocus && demoTrigger && document.contains(demoTrigger)) demoTrigger.focus();
+    demoTrigger = null;
+    resume();
+  }
+  function demoLoad(){
+    if(!demoVideo || !currentDemoId) return;
+    const s = slides.find(x => x.id === currentDemoId);
+    if(!s || !s.video) return;
+    demoLoading.hidden = false;
+    demoError.hidden = true;
+    demoReplay.hidden = true;
+    demoVideo.addEventListener('canplay', () => {
+      demoLoading.hidden = true;
+      demoVideo.play().catch(() => {
+        demoBtnToggle.textContent = '▶ Play';
+        demoBtnToggle.setAttribute('aria-label', 'Play video');
+      });
+    }, { once:true });
+    demoVideo.src = s.video.src;
+    demoVideo.load();
+  }
+  function demoOpen(id, trigger){
+    const s = slides.find(x => x.id === id);
+    if(!modal || !demoVideo || !s || !s.video) return;
+    demoStop();
+    pause();
+    demoTrigger = trigger;
+    currentDemoId = id;
+    demoTitle.textContent = s.headline;
+    demoVideo.setAttribute('aria-label', s.headline + ' official product demonstration');
+    demoVideo.muted = true;
+    demoBtnMute.textContent = 'Sound off';
+    demoBtnMute.setAttribute('aria-label', 'Unmute video');
+    demoBtnToggle.textContent = '❚❚ Pause';
+    demoBtnToggle.setAttribute('aria-label', 'Pause video');
+    modal.hidden = false;
+    document.body.classList.add('hd-demo-open');
+    demoLoad();
+    modal.querySelector('.hd-demo-modal__close').focus();
+  }
+  if(modal && demoVideo){
+    demoVideo.addEventListener('canplay', () => { demoLoading.hidden = true; demoError.hidden = true; });
+    demoVideo.addEventListener('playing', () => {
+      demoLoading.hidden = true;
+      demoReplay.hidden = true;
+      demoBtnToggle.textContent = '❚❚ Pause';
+      demoBtnToggle.setAttribute('aria-label', 'Pause video');
+    });
+    demoVideo.addEventListener('pause', () => {
+      if(!demoVideo.ended){
+        demoBtnToggle.textContent = '▶ Play';
+        demoBtnToggle.setAttribute('aria-label', 'Play video');
+      }
+    });
+    demoVideo.addEventListener('ended', () => {
+      demoReplay.hidden = false;
+      demoBtnToggle.textContent = '↻ Replay';
+      demoBtnToggle.setAttribute('aria-label', 'Replay video');
+    });
+    demoVideo.addEventListener('error', () => {
+      demoLoading.hidden = true;
+      demoError.hidden = false;
+      demoBtnToggle.textContent = '▶ Play';
+      demoBtnToggle.setAttribute('aria-label', 'Play video');
+    });
+    demoVideo.addEventListener('timeupdate', () => {
+      if(demoVideo.duration) demoBar.style.width = (demoVideo.currentTime / demoVideo.duration * 100) + '%';
+    });
+    stage.addEventListener('click', e => {
+      const btn = e.target.closest('[data-demo-open]');
+      if(btn) demoOpen(btn.dataset.demoOpen, btn);
+    });
+    modal.addEventListener('click', e => {
+      if(e.target.closest('[data-demo-close]')) demoClose(true);
+      else if(e.target.closest('[data-demo-toggle]')){
+        if(demoVideo.ended || !demoVideo.getAttribute('src')) demoLoad();
+        else if(demoVideo.paused) demoVideo.play().catch(() => {});
+        else demoVideo.pause();
+      }
+      else if(e.target.closest('[data-demo-mute]')){
+        demoVideo.muted = !demoVideo.muted;
+        demoBtnMute.textContent = demoVideo.muted ? 'Sound off' : 'Sound on';
+        demoBtnMute.setAttribute('aria-label', demoVideo.muted ? 'Unmute video' : 'Mute video');
+      }
+      else if(e.target.closest('[data-demo-retry]')) demoLoad();
+      else if(e.target.closest('[data-demo-replay]')){
+        demoVideo.currentTime = 0;
+        demoVideo.play().catch(() => {});
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape' && !modal.hidden) demoClose(true);
+    });
+  }
+
   /* ---------- controller ---------- */
   let index = 0;
   let timer = null;
@@ -88,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function paint(i, animate){
     const s = slides[i];
     const apply = () => {
+      if(currentDemoId) demoClose(false);
       copy.innerHTML = HeroProductSlide(s);
       const heroImg = (typeof HERO_IMAGES !== 'undefined' && HERO_IMAGES[s.id]) || s.product.image;
       visual.innerHTML =
@@ -161,7 +288,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if(e.key === 'ArrowRight' || e.key === 'ArrowDown'){ e.preventDefault(); go(index + 1, true); }
     if(e.key === 'ArrowLeft' || e.key === 'ArrowUp'){ e.preventDefault(); go(index - 1, true); }
   });
-  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden){
+      stop();
+      if(demoVideo && !demoVideo.paused) demoVideo.pause();
+    } else start();
+  });
 
   /* Warm the next slide's image while idle, without loading all media at once */
   if('requestIdleCallback' in window){

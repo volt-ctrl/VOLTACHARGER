@@ -240,18 +240,40 @@ const CHRISTMAS_DEALS = [
   }
 ];
 
-/* --- Verified product demonstration videos (live Volta product pages) ---
-   Only lightweight, product-specific MP4s are used for autoplay.
+/* --- Verified official product demonstration videos ---------------------
+   Source: Volta's official Storista "Homepage New" widget
+   (widget KQMYNjqqsGorpb0, https://www.voltacharger.com/?openPlayer=true&widget=KQMYNjqqsGorpb0&video=...).
+   Original vertical MP4s and posters are hosted locally at full source
+   quality; the video is only requested when a visitor opens that demo.
+   Each video is tied to the exact product published with that video ID.
    --------------------------------------------------------------------- */
 const DEMO_VIDEOS = {
   'voltago': {
-    src: STORE + '/cdn/shop/videos/c/vp/7f578384f41649fe9cd6f55890b9f28f/7f578384f41649fe9cd6f55890b9f28f.HD-1080p-4.8Mbps-48371134.mp4?v=0',
-    poster: STORE + '/cdn/shop/files/preview_images/7f578384f41649fe9cd6f55890b9f28f.thumbnail.0000000000_medium.jpg?v=1748422645'
+    videoId: 1304418,
+    productHandle: 'voltago-max-powerbank',
+    src: 'assets/video/voltago-1304418.mp4',
+    poster: 'assets/video/voltago-1304418.jpg',
+    source: 'https://www.voltacharger.com/?openPlayer=true&widget=KQMYNjqqsGorpb0&video=1304418'
   },
   'max-cable': {
-    src: STORE + '/cdn/shop/videos/c/vp/aa0ec0bd07e649c3aba7ebd0d076fcef/aa0ec0bd07e649c3aba7ebd0d076fcef.HD-1080p-2.5Mbps-46856597.mp4?v=0',
-    poster: STORE + '/cdn/shop/files/preview_images/aa0ec0bd07e649c3aba7ebd0d076fcef.thumbnail.0000000000_medium.jpg?v=1746101091'
+    videoId: 1352479,
+    productHandle: 'volta-max-240w-cable',
+    src: 'assets/video/max-cable-1352479.mp4',
+    poster: 'assets/video/max-cable-1352479.jpg',
+    source: 'https://www.voltacharger.com/?openPlayer=true&widget=KQMYNjqqsGorpb0&video=1352479'
+  },
+  'gan-140': {
+    videoId: 1352376,
+    productHandle: '140w-giga-gan-charger',
+    src: 'assets/video/giga-140-1352376.mp4',
+    poster: 'assets/video/giga-140-1352376.jpg',
+    source: 'https://www.voltacharger.com/?openPlayer=true&widget=KQMYNjqqsGorpb0&video=1352376'
   }
+  /* The same official widget also publishes video 1304442 for Volta Mag
+     Adapter (assets/video/mag-adapter-1304442.mp4). It is not assigned here
+     because Volta Mag Adapter is not currently a hero carousel slide.
+     Volta MAX Lite and Volta Zero have no verified demo video in this widget
+     and are intentionally left without one. */
 };
 
 /* --- Transparent hero product assets -----------------------------------
@@ -320,7 +342,7 @@ const HERO_PRODUCTS = [
     headline:'140W Giga GaN Charger',
     description:'A compact wall charger for laptops, tablets and phones, built around 140W of Giga GaN power.',
     specs:[['140W','Giga GaN output'],['3','Laptops, tablets & phones'],['Compact','Wall design']],
-    poster:IMG.gan
+    poster:DEMO_VIDEOS['gan-140'].poster, video:DEMO_VIDEOS['gan-140']
   },
   {
     id:'max-lite', category:'Dual Magnetic Cable',
