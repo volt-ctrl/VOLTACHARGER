@@ -14,7 +14,7 @@
     radial-gradient(ellipse at 18% 82%,rgba(245,166,91,.10),transparent 40%),
     #F8F6F3;
   color:var(--mag-ink);
-  padding:clamp(64px,8vw,120px) 0}
+  padding:clamp(64px,8vw,120px) 0 clamp(36px,4vw,64px)}
 .mag-liquid{position:absolute;pointer-events:none;z-index:0;border-radius:50%;filter:blur(70px)}
 .mag-liquid-a{width:44vw;height:30vw;left:-12vw;top:-8vw;
   background:radial-gradient(ellipse at 42% 42%,rgba(255,255,255,.95),transparent 70%);
@@ -38,7 +38,6 @@
 @keyframes magSnapPulse{0%{transform:translate(-50%,-50%) scale(.65);opacity:.75}100%{transform:translate(-50%,-50%) scale(2);opacity:0}}
 @keyframes magFloat{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 @keyframes magSnapIn{from{transform:translateX(-14px);opacity:.82}to{transform:translateX(0);opacity:1}}
-@keyframes magPathFlow{to{background-position:200% 50%}}
 
 /* ------------------------------------------------------------
    Hero composition
@@ -149,35 +148,6 @@
   transition:width var(--t-base) var(--ease)}
 .mag-card:hover .mag-card__line{width:58px}
 
-/* ------------------------------------------------------------
-   Three-step connected magnetic charging process
-   ------------------------------------------------------------ */
-.mag-steps{position:relative;margin-top:clamp(32px,4vw,48px)}
-.mag-step-path{position:absolute;z-index:0;left:16.6%;right:16.6%;top:16px;height:2px;
-  pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(55,200,214,.55) 20%,var(--or) 50%,rgba(55,200,214,.55) 80%,transparent);
-  background-size:200% 100%;animation:magPathFlow 6s linear infinite}
-.mag-step{position:relative;z-index:1;min-height:200px;background:#202226;
-  border-radius:var(--r-card);border:1px solid rgba(255,255,255,.75);
-  box-shadow:0 14px 34px rgba(21,21,21,.08);
-  transition:transform var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease)}
-.mag-step::before{content:'';position:absolute;z-index:3;top:15px;left:50%;
-  width:8px;height:8px;border-radius:50%;transform:translateX(-50%);
-  background:#FFFFFF;border:2px solid var(--or);
-  box-shadow:0 0 0 4px rgba(55,200,214,.22)}
-.mag-step img{transition:transform .5s var(--ease)}
-.mag-step::after{content:'';position:absolute;inset:auto 0 0 0;height:42%;pointer-events:none;
-  background:linear-gradient(to top,rgba(21,21,21,.36),transparent)}
-.mag-step .mag-step__overlay{left:14px;right:14px;bottom:14px;padding:14px 16px;
-  background:rgba(21,21,21,.42);border:1px solid rgba(255,255,255,.24);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.mag-step .mag-step__overlay .num{color:var(--or);font-size:24px;letter-spacing:-.02em}
-.mag-step .mag-step__overlay b{color:#FFFFFF;font-size:16px}
-.mag-step .mag-step__overlay span{color:rgba(255,255,255,.90);font-size:13.5px}
-.mag-step:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(21,21,21,.12)}
-.mag-step:hover img{transform:scale(1.035)}
-.mag-step:hover .mag-step__overlay{background:rgba(21,21,21,.54);border-color:rgba(55,200,214,.42)}
-
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .mag-visual,.mag-card{background:rgba(255,255,255,.92)}
 }
@@ -188,13 +158,7 @@
 }
 @media(max-width:700px){
   .mag-benefits{grid-template-columns:minmax(0,1fr)}
-  .mag-steps{gap:24px}
-  .mag-step-path{left:20px;right:auto;top:0;bottom:0;width:2px;height:auto;
-    background:linear-gradient(180deg,transparent,rgba(55,200,214,.55) 20%,var(--or) 50%,rgba(55,200,214,.55) 80%,transparent);
-    background-size:100% 200%;background-position:50% 0;animation-name:magPathFlowVertical}
-  .mag-step::before{top:20px;left:0;transform:none}
 }
-@keyframes magPathFlowVertical{to{background-position:50% 200%}}
 @media(max-width:520px){
   .mag-visual{min-height:270px}
   .mag-field--2{width:210px;height:210px}
@@ -205,9 +169,8 @@
 @media(prefers-reduced-motion:reduce){
   .mag-liquid,.mag-label__beacon,.mag-stage-glow,.mag-field--1,.mag-field--2,.mag-field--3,
   .mag-field-lines path,.mag-core-glow,.mag-connection-pulse,.mag-connection-pulse::after,
-  .mag-product,.mag-product img,.mag-step-path{animation:none!important}
-  .mag-card,.mag-card::before,.mag-icon__ring,.mag-card__line,.mag-step,.mag-step img,
-  .mag-step__overlay{transition:none!important}
-  .mag-card:hover,.mag-step:hover{transform:none}
+  .mag-product,.mag-product img{animation:none!important}
+  .mag-card,.mag-card::before,.mag-icon__ring,.mag-card__line{transition:none!important}
+  .mag-card:hover{transform:none}
   .mag-field-lines{opacity:.6}
 }

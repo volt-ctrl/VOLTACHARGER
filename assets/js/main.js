@@ -164,7 +164,7 @@ function headerHTML(){
           ${g.columns.map(c => '<div class="mega-col"><h3>'+c.title+'</h3>'+c.links.map(([t,h]) => '<a href="'+h+'">'+t+'</a>').join('')+'</div>').join('')}
           <div class="mega-col"><h3>Discover</h3>
             <a href="${STORE}/collections/all">Shop all products</a>
-            <a href="${STORE}/pages/about-volta-2026">Our story</a>
+            <a href="about.html">Our story</a>
           </div>
         </div>
       </div>
@@ -178,7 +178,7 @@ function headerHTML(){
     <div class="hdr-in">
       <button class="iconbtn menu-toggle" aria-label="Open menu" aria-expanded="false">${icon('menu')}</button>
       <a class="logo" href="index.html" aria-label="Volta home"><img src="assets/img/volta-logo-white.svg" width="93" height="30" alt="Volta"></a>
-      <nav class="nav" aria-label="Main navigation">${navItems}<a class="nav-link" href="${STORE}/pages/about-volta-2026">About Us</a></nav>
+      <nav class="nav" aria-label="Main navigation">${navItems}<a class="nav-link" href="about.html">About Us</a></nav>
       <div class="hdr-actions">
         <button class="iconbtn search-toggle" aria-label="Open search" aria-expanded="false">${icon('search')}</button>
         <a class="iconbtn" href="${STORE}/account" aria-label="Account">${icon('user')}</a>
@@ -226,7 +226,7 @@ function footerHTML(){
           ['Accessories','collection.html?cat=accessories']
         ])}
         ${col('Company',[
-          ['Our story',STORE+'/pages/about-volta-2026'],
+          ['Our story','about.html'],
           ['Journal',STORE+'/blogs/news'],
           ['Reviews',STORE+'/pages/happy-customers'],
           ['Bulk orders',STORE+'/pages/volta-b2b']
@@ -261,7 +261,7 @@ function drawersHTML(){
           <summary>${g.label} ${icon('down')}</summary>
           <div>${g.columns.flatMap(c => c.links).map(([t,h]) => '<a href="'+h+'">'+t+'</a>').join('')}</div>
         </details>`).join('')}
-        <a class="m-top" href="${STORE}/pages/about-volta-2026">About Us ${icon('arrow')}</a>
+        <a class="m-top" href="about.html">About Us ${icon('arrow')}</a>
         <a class="m-top" href="${STORE}/pages/contact-us">Support ${icon('arrow')}</a>
       </nav>
     </aside>

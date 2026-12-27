@@ -1,5 +1,5 @@
 (() => {
-  const root = document.querySelector('.about-story');
+  const root = document.querySelector('.about-story') || document.querySelector('.about-hook');
   if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const reveals = [...root.querySelectorAll('[data-about-reveal]')];
