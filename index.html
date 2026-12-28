@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css"><link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/hero-discovery.css"><link rel="stylesheet" href="assets/css/holiday.css"><link rel="stylesheet" href="assets/css/magnetic.css"><link rel="stylesheet" href="assets/css/electric.css"><link rel="stylesheet" href="assets/css/love.css"><link rel="stylesheet" href="assets/css/experience.css"><link rel="stylesheet" href="assets/css/built.css"><link rel="stylesheet" href="assets/css/needs.css"><link rel="stylesheet" href="assets/css/about.css">
+<link rel="stylesheet" href="assets/css/hero-discovery.css"><link rel="stylesheet" href="assets/css/holiday.css"><link rel="stylesheet" href="assets/css/magnetic.css"><link rel="stylesheet" href="assets/css/electric.css"><link rel="stylesheet" href="assets/css/love.css"><link rel="stylesheet" href="assets/css/experience.css"><link rel="stylesheet" href="assets/css/built.css"><link rel="stylesheet" href="assets/css/needs.css"><link rel="stylesheet" href="assets/css/about.css"><link rel="stylesheet" href="assets/css/stories.css">
 </head>
 <body class="home-hero">
 <div id="site-header"></div>
@@ -342,6 +342,22 @@
       </div>
     </div>
   </section>
+  <!-- Customer Stories: Electric Glass video-testimonial placeholders, ready for real videos -->
+  <section class="stories-section" id="customer-stories" aria-labelledby="stories-title">
+    <div class="c">
+      <header class="stories-head">
+        <p class="stories-eyebrow"><span class="stories-eyebrow__dot" aria-hidden="true"></span>CUSTOMER STORIES <span class="stories-eyebrow__sep" aria-hidden="true">·</span> VIDEO COMING SOON</p>
+        <h2 id="stories-title">Real people. <em>Real experiences.</em></h2>
+        <p class="stories-lead">Discover how Volta fits into the everyday lives of the people who use it.</p>
+      </header>
+      <div class="stories-grid" id="stories-grid"></div>
+      <div class="stories-foot">
+        <p class="stories-note">We're collecting genuine video stories from Volta customers. These cards are placeholders until real videos are published.</p>
+        <a class="stories-cta" href="#hero-discovery">Find your perfect charging companion <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="numbers" aria-label="Volta in numbers">
     <div class="c"><div class="numbers-grid">
       <div><b>350,000+</b><span>Volta customers</span></div>
@@ -412,6 +428,41 @@
   </div>
 </div>
 
+<!-- Customer story video player / upcoming-video notice -->
+<div class="stories-modal" id="stories-modal" hidden>
+  <div class="stories-modal__back" data-story-close></div>
+  <div class="stories-modal__panel" role="dialog" aria-modal="true" aria-labelledby="stories-modal-title">
+    <div class="stories-modal__head">
+      <div>
+        <span class="stories-modal__kicker">CUSTOMER STORY</span>
+        <h2 id="stories-modal-title">Customer video coming soon.</h2>
+      </div>
+      <button type="button" class="stories-modal__close" data-story-close aria-label="Close customer story">×</button>
+    </div>
+    <div class="stories-modal__body">
+      <div class="stories-modal__notice" data-story-notice role="status" aria-live="polite">
+        <span class="stories-modal__notice-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>
+        </span>
+        <p>We're collecting genuine video feedback from people who use Volta every day. Check back soon to watch real customer stories.</p>
+      </div>
+      <div class="stories-modal__player" data-story-player hidden>
+        <div class="stories-modal__stage">
+          <div class="stories-modal__loading" data-story-loading role="status" aria-live="polite">Loading video…</div>
+          <video id="stories-video" playsinline muted preload="none" aria-label="Customer story video"></video>
+          <div class="stories-modal__error" data-story-error hidden role="alert"><p>This video could not be loaded.</p><button type="button" class="stories-modal__btn" data-story-retry>Try again</button></div>
+          <button type="button" class="stories-modal__replay" data-story-replay hidden>↻ Replay</button>
+        </div>
+        <div class="stories-modal__controls">
+          <button type="button" class="stories-modal__btn" data-story-toggle aria-label="Pause video">❚❚ Pause</button>
+          <button type="button" class="stories-modal__btn" data-story-mute aria-label="Unmute video">Sound off</button>
+          <span class="stories-modal__progress" aria-hidden="true"><span data-story-bar></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 24 24" fill="none"><path d="M18.5 12L5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 18C13 18 19 13.58 19 12C19 10.42 13 6 13 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <script src="assets/js/data.js"></script>
@@ -420,6 +471,7 @@
 <script src="assets/js/home.js"></script>
 <script src="assets/js/heroDiscovery.js"></script>
 <script src="assets/js/testimonials.js"></script>
+<script src="assets/js/customerStories.js"></script>
 <script src="assets/js/holiday.js"></script>
 <script src="assets/js/about.js"></script>
 </body>

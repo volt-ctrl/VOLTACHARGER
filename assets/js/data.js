@@ -467,6 +467,80 @@ const FAQS = [
   }
 ];
 
+/* --- Customer Stories / Video Testimonials -------------------------------
+   Placeholder compositions until genuine customer video testimonials are
+   published. Thumbnails are existing approved Volta lifestyle/product
+   photographs (never AI-generated faces). Do NOT add a customer name,
+   testimonial summary, rating or verifiedPurchase flag unless it has been
+   verified from an actual customer video. To publish a story: set `name`,
+   `video` (URL or local MP4), optionally `summary` and `verifiedPurchase:true`
+   only when confirmed; the card and modal switch to full video playback
+   automatically.
+   --------------------------------------------------------------------- */
+const CUSTOMER_STORIES = [
+  {
+    id:'story-voltago',
+    name:'',
+    product:'VoltaGo MAX — 27,000 mAh',
+    thumbnail:'assets/img/needs/voltago-in-use-optimized.webp',
+    alt:'VoltaGo MAX powering a laptop, phone, earbuds and smartwatch on a desk',
+    video:'',
+    summary:'',
+    verifiedPurchase:false,
+    featured:true
+  },
+  {
+    id:'story-travel',
+    name:'',
+    product:'Volta MAX Cable',
+    thumbnail:'assets/img/needs/media-grid-3-optimized.webp',
+    alt:'Charging essentials packed into a travel bag',
+    video:'',
+    summary:'',
+    verifiedPurchase:false
+  },
+  {
+    id:'story-desk',
+    name:'',
+    product:'Volta MAX Lite',
+    thumbnail:'assets/img/needs/media-grid-4-optimized.webp',
+    alt:'A phone, tablet, earbuds and cable arranged together',
+    video:'',
+    summary:'',
+    verifiedPurchase:false
+  },
+  {
+    id:'story-work',
+    name:'',
+    product:'VoltaGo MAX — 27,000 mAh',
+    thumbnail:'assets/img/needs/media-grid-2-optimized.webp',
+    alt:'A Volta power bank carried alongside a laptop for work on the go',
+    video:'',
+    summary:'',
+    verifiedPurchase:false
+  },
+  {
+    id:'story-red',
+    name:'',
+    product:'Volta MAX Cable',
+    thumbnail:'assets/img/needs/media-grid-5-optimized.webp',
+    alt:'A red Volta cable charging a phone and laptop',
+    video:'',
+    summary:'',
+    verifiedPurchase:false
+  },
+  {
+    id:'story-snap',
+    name:'',
+    product:'Volta MAX Cable',
+    thumbnail:'assets/img/features/magnetic-snap.webp',
+    alt:'A Volta magnetic cable snapping onto a charging tip',
+    video:'',
+    summary:'',
+    verifiedPurchase:false
+  }
+];
+
 /* --- helpers ------------------------------------------------------------ */
 function money(price){
   if(!price) return '';
