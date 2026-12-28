@@ -469,75 +469,71 @@ const FAQS = [
 
 /* --- Customer Stories / Video Testimonials -------------------------------
    Placeholder compositions until genuine customer video testimonials are
-   published. Thumbnails are existing approved Volta lifestyle/product
-   photographs (never AI-generated faces). Do NOT add a customer name,
-   testimonial summary, rating or verifiedPurchase flag unless it has been
-   verified from an actual customer video. To publish a story: set `name`,
-   `video` (URL or local MP4), optionally `summary` and `verifiedPurchase:true`
-   only when confirmed; the card and modal switch to full video playback
-   automatically.
+   published. Covers are real, high-resolution Unsplash lifestyle portraits
+   of adults, optimised locally at 1200px and 640px WebP with face-aware
+   4:3 crops. Photographer/source credit is retained on every entry and
+   displayed in the section footer. The people pictured are NOT Volta
+   customers and do NOT endorse any product: `name`, `product`, `summary`,
+   rating and `verifiedPurchase` stay empty/false until verified from an
+   actual customer video. To publish a story, fill in `name`, `video`
+   (URL or local MP4), `product`, optionally `summary` and
+   `verifiedPurchase:true` only when confirmed; the card and modal switch
+   to full video playback automatically.
    --------------------------------------------------------------------- */
 const CUSTOMER_STORIES = [
   {
-    id:'story-voltago',
-    name:'',
-    product:'VoltaGo MAX — 27,000 mAh',
-    thumbnail:'assets/img/needs/voltago-in-use-optimized.webp',
-    alt:'VoltaGo MAX powering a laptop, phone, earbuds and smartwatch on a desk',
-    video:'',
-    summary:'',
-    verifiedPurchase:false,
-    featured:true
+    id:'story-curly',
+    name:'', product:'',
+    thumbnail:'assets/img/stories/story-curly-1200.webp',
+    thumbnailSmall:'assets/img/stories/story-curly-640.webp',
+    alt:'A smiling woman with curly hair seated at a wooden table',
+    credit:{ name:'Nolan Manning', url:'https://unsplash.com/photos/smiling-woman-at-wooden-table-Ll9YOG20UFI' },
+    video:'', summary:'', verifiedPurchase:false, featured:true
   },
   {
-    id:'story-travel',
-    name:'',
-    product:'Volta MAX Cable',
-    thumbnail:'assets/img/needs/media-grid-3-optimized.webp',
-    alt:'Charging essentials packed into a travel bag',
-    video:'',
-    summary:'',
-    verifiedPurchase:false
+    id:'story-cafe',
+    name:'', product:'',
+    thumbnail:'assets/img/stories/story-cafe-1200.webp',
+    thumbnailSmall:'assets/img/stories/story-cafe-640.webp',
+    alt:'A man smiling while working on a laptop in a bright cafe',
+    credit:{ name:'İlker Kurtel', url:'https://unsplash.com/photos/man-smiling-while-working-on-laptop-in-cafe-RPCgAsRHh34' },
+    video:'', summary:'', verifiedPurchase:false
   },
   {
-    id:'story-desk',
-    name:'',
-    product:'Volta MAX Lite',
-    thumbnail:'assets/img/needs/media-grid-4-optimized.webp',
-    alt:'A phone, tablet, earbuds and cable arranged together',
-    video:'',
-    summary:'',
-    verifiedPurchase:false
+    id:'story-outdoor',
+    name:'', product:'',
+    thumbnail:'assets/img/stories/story-outdoor-1200.webp',
+    thumbnailSmall:'assets/img/stories/story-outdoor-640.webp',
+    alt:'A woman laughing outdoors in a denim jacket in warm daylight',
+    credit:{ name:'Slav Romanov', url:'https://unsplash.com/photos/smiling-woman-sitting-on-grass-during-daytime-BrEAp01_m5w' },
+    video:'', summary:'', verifiedPurchase:false
   },
   {
-    id:'story-work',
-    name:'',
-    product:'VoltaGo MAX — 27,000 mAh',
-    thumbnail:'assets/img/needs/media-grid-2-optimized.webp',
-    alt:'A Volta power bank carried alongside a laptop for work on the go',
-    video:'',
-    summary:'',
-    verifiedPurchase:false
+    id:'story-golden',
+    name:'', product:'',
+    thumbnail:'assets/img/stories/story-golden-1200.webp',
+    thumbnailSmall:'assets/img/stories/story-golden-640.webp',
+    alt:'A man in warm golden-hour light with a relaxed, natural expression',
+    credit:{ name:'Arjunsyah', url:'https://unsplash.com/photos/shallow-focus-photography-of-man-in-yellow-crew-neck-shirt-TBUA5KHJn6k' },
+    video:'', summary:'', verifiedPurchase:false
   },
   {
-    id:'story-red',
-    name:'',
-    product:'Volta MAX Cable',
-    thumbnail:'assets/img/needs/media-grid-5-optimized.webp',
-    alt:'A red Volta cable charging a phone and laptop',
-    video:'',
-    summary:'',
-    verifiedPurchase:false
+    id:'story-laptop',
+    name:'', product:'',
+    thumbnail:'assets/img/stories/story-laptop-1200.webp',
+    thumbnailSmall:'assets/img/stories/story-laptop-640.webp',
+    alt:'A woman with glasses laughing while using a laptop in a cosy cafe',
+    credit:{ name:'Brooke Cagle', url:'https://unsplash.com/photos/silver-laptop-on-womans-lap-n1m25jvupEU' },
+    video:'', summary:'', verifiedPurchase:false
   },
   {
-    id:'story-snap',
-    name:'',
-    product:'Volta MAX Cable',
-    thumbnail:'assets/img/features/magnetic-snap.webp',
-    alt:'A Volta magnetic cable snapping onto a charging tip',
-    video:'',
-    summary:'',
-    verifiedPurchase:false
+    id:'story-laugh',
+    name:'', product:'',
+    thumbnail:'assets/img/stories/story-laugh-1200.webp',
+    thumbnailSmall:'assets/img/stories/story-laugh-640.webp',
+    alt:'A person with short brown hair laughing against a neutral wall',
+    credit:{ name:'nrd', url:'https://unsplash.com/photos/person-laughing-in-blue-shirt-y3kC_7Qhmjk' },
+    video:'', summary:'', verifiedPurchase:false
   }
 ];
 

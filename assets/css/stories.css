@@ -67,29 +67,32 @@
 .story-card__media{position:relative;display:block;width:100%;aspect-ratio:4/3;
   overflow:hidden;background:#e7e3dd;isolation:isolate}
 .story-card--featured .story-card__media{aspect-ratio:auto;flex:1;min-height:320px}
-.story-card__media img{width:100%;height:100%;display:block;object-fit:cover;
+.story-card__media img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 32%;
   transition:transform .38s var(--ease)}
 .story-card:hover .story-card__media img,.story-card:focus-visible .story-card__media img{
   transform:scale(1.045)}
 .story-card__scrim{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(12,12,14,.14) 0%,transparent 38%,rgba(12,12,14,.46) 100%)}
+  background:linear-gradient(180deg,rgba(12,12,14,.18) 0%,transparent 34%,rgba(12,12,14,.52) 100%)}
 .story-card__label{position:absolute;z-index:2;left:14px;top:14px;
   padding:7px 12px;border-radius:var(--r-pill);
-  border:1px solid rgba(255,255,255,.30);background:rgba(17,17,17,.46);
+  border:1px solid rgba(255,255,255,.30);background:rgba(17,17,17,.50);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  color:#fff;font:600 9.5px/1 var(--font,Montserrat,Arial,sans-serif);letter-spacing:.12em;text-transform:uppercase}
-.story-card__play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);
+  color:#fff;font:600 9px/1 var(--font,Montserrat,Arial,sans-serif);letter-spacing:.11em;text-transform:uppercase}
+/* Centred horizontally, set just below the face so portraits stay unobstructed */
+.story-card__play{position:absolute;z-index:2;left:50%;top:58%;transform:translate(-50%,-50%);
   width:62px;height:62px;border-radius:var(--r-round);display:grid;place-items:center;
-  border:1px solid rgba(255,255,255,.72);background:rgba(255,255,255,.20);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;
-  box-shadow:0 10px 30px rgba(0,0,0,.22);
+  border:1px solid rgba(255,255,255,.74);background:rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(235,80,23,.18),
+    0 10px 30px rgba(0,0,0,.28);
   transition:transform .35s var(--ease),background .35s var(--ease),
     border-color .35s var(--ease),box-shadow .35s var(--ease)}
 .story-card__play svg{width:20px;height:20px;margin-left:3px}
 .story-card:hover .story-card__play,.story-card:focus-visible .story-card__play{
   transform:translate(-50%,-50%) scale(1.1);
   background:rgba(235,80,23,.92);border-color:rgba(235,80,23,.96);
-  box-shadow:0 12px 32px rgba(235,80,23,.30)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 4px rgba(235,80,23,.14),
+    0 12px 34px rgba(235,80,23,.32)}
 
 /* card copy */
 .story-card__body{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;
@@ -98,6 +101,8 @@
   letter-spacing:.10em;text-transform:uppercase;color:var(--st-muted)}
 .story-card__product{margin:0;font:700 clamp(15px,1.4vw,18px)/1.3 var(--font,Montserrat,Arial,sans-serif);
   letter-spacing:-.025em;color:var(--st-ink)}
+.story-card__product--pending{color:var(--st-muted);font:500 12px/1.4 var(--font,Montserrat,Arial,sans-serif);
+  letter-spacing:.01em}
 .story-card__summary{margin:2px 0 0;color:var(--st-muted);
   font:400 13px/1.55 var(--font,Montserrat,Arial,sans-serif)}
 .story-card__foot{display:flex;align-items:center;gap:8px;margin-top:6px;
@@ -112,8 +117,13 @@
 /* footer note + discovery CTA */
 .stories-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
   margin-top:clamp(28px,3.5vw,44px)}
-.stories-note{max-width:56ch;margin:0;color:var(--st-muted);
+.stories-foot__copy{display:flex;flex-direction:column;gap:8px;flex:1;min-width:260px}
+.stories-note{max-width:62ch;margin:0;color:var(--st-muted);
   font:400 13px/1.6 var(--font,Montserrat,Arial,sans-serif)}
+.stories-credits{max-width:68ch;margin:0;color:#85817c;
+  font:400 11px/1.55 var(--font,Montserrat,Arial,sans-serif)}
+.stories-credits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.stories-credits a:hover{color:var(--st-or)}
 .stories-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;
   min-height:48px;padding:12px 22px;border:1px solid rgba(17,17,17,.62);
   border-radius:var(--r-sm);background:transparent;color:var(--st-ink);

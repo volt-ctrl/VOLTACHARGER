@@ -18,28 +18,47 @@ document.addEventListener('DOMContentLoaded', () => {
   function StoryCard(s){
     const hasVideo = Boolean(s.video);
     const name = s.name ? s.name : 'Customer name coming soon';
+    const product = s.product ? s.product : 'Product association to be confirmed';
     const aria = hasVideo
-      ? `Play customer story video for ${s.name || s.product}`
-      : `Customer video coming soon for ${s.product}`;
+      ? `Play customer story video for ${s.name || product}`
+      : 'Customer video coming soon — story placeholder';
+    const sizes = s.featured
+      ? '(max-width:640px) 92vw, (max-width:1023px) 92vw, 620px'
+      : '(max-width:640px) 92vw, (max-width:1023px) 46vw, 380px';
     return `<button type="button" class="story-card${s.featured ? ' story-card--featured' : ''}"
         data-story-open="${s.id}" aria-label="${aria}">
       <span class="story-card__media">
-        <img src="${s.thumbnail}" alt="${s.alt || s.product}" loading="lazy" decoding="async">
+        <img src="${s.thumbnail}" ${s.thumbnailSmall
+          ? `srcset="${s.thumbnailSmall} 640w, ${s.thumbnail} 1200w" sizes="${sizes}"`
+          : ''} alt="${s.alt || 'Lifestyle portrait placeholder'}" width="1200" height="900"
+          loading="lazy" decoding="async">
         <span class="story-card__scrim" aria-hidden="true"></span>
-        <span class="story-card__label">${hasVideo ? 'Customer story' : 'Upcoming customer story'}</span>
+        <span class="story-card__label">${hasVideo ? 'Customer story' : 'Video testimonial coming soon'}</span>
         <span class="story-card__play" aria-hidden="true">${playSVG}</span>
       </span>
       <span class="story-card__body">
         <span class="story-card__name">${name}</span>
-        <span class="story-card__product">${s.product}</span>
+        <span class="story-card__product${s.product ? '' : ' story-card__product--pending'}">${product}</span>
         ${s.summary ? `<span class="story-card__summary">${s.summary}</span>` : ''}
         ${s.verifiedPurchase ? `<span class="story-card__verified">${checkSVG}Verified purchase</span>` : ''}
-        <span class="story-card__foot"><i aria-hidden="true"></i>${hasVideo ? 'Watch video' : 'Video coming soon'}</span>
+        <span class="story-card__foot"><i aria-hidden="true"></i>${hasVideo ? 'Watch video' : 'Customer story placeholder'}</span>
       </span>
     </button>`;
   }
 
   grid.innerHTML = CUSTOMER_STORIES.map(StoryCard).join('');
+
+  /* Retain Unsplash photographer/source attribution for every placeholder */
+  const credits = document.getElementById('stories-credits');
+  if(credits){
+    const seen = new Map();
+    CUSTOMER_STORIES.forEach(s => { if(s.credit) seen.set(s.credit.url, s.credit); });
+    if(seen.size){
+      credits.innerHTML = 'Placeholder portraits: ' + [...seen.values()].map(c =>
+        `<a href="${c.url}" target="_blank" rel="noopener noreferrer">${c.name}</a>`
+      ).join(', ') + ' via <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>. Portraits are illustrative and not Volta customers.';
+    }
+  }
 
   /* ---------- shared modal: placeholder notice + future video player ---------- */
   const modal = document.getElementById('stories-modal');
