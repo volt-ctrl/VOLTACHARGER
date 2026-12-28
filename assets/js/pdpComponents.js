@@ -15,7 +15,7 @@ const PDPComponents = (() => {
   /* ---------- 1. ProductGallery ---------- */
   function ProductGallery(ctx){
     const p = ctx.product, m = C.mediaFor(p);
-    const images = m.gallery;
+    const images = (ctx.gallery && ctx.gallery.length) ? ctx.gallery : m.gallery;
     const thumbs = images.map((src, i) => `
       <button type="button" class="pdp-thumb${i === 0 ? ' is-active' : ''}" data-gallery-image="${i}"
         aria-pressed="${i === 0}" aria-label="View image ${i + 1} of ${images.length}">
@@ -40,7 +40,7 @@ const PDPComponents = (() => {
     const main = root.querySelector('[data-gallery-main]');
     const thumbs = root.querySelector('.pdp-thumbs');
     if(!stage || !main || !thumbs) return;
-    const images = C.gallery(ctx.product);
+    const images = (ctx.gallery && ctx.gallery.length) ? ctx.gallery : C.gallery(ctx.product);
     const select = i => {
       const src = images[i];
       if(!src) return;
@@ -89,6 +89,8 @@ const PDPComponents = (() => {
       </div>
       <p class="pdp-stock">${p.availability || 'In stock'}</p>
       <p class="pdp-line-total" data-pdp-line-total hidden></p>
+      ${ctx.keySpecs && ctx.keySpecs.length ? `<ul class="pdp-key-specs">${ctx.keySpecs.map(([k,v]) =>
+        `<li><b>${v}</b><span>${k}</span></li>`).join('')}</ul>` : ''}
     </section>`;
   }
 
@@ -257,7 +259,40 @@ const PDPComponents = (() => {
 
   /* ---------- 8. RelatedProducts ---------- */
   function RelatedProducts(ctx){
-    return C.relatedProducts(ctx.product, 4).map(x => productCardHTML(x)).join('');
+    const list = (ctx.relatedOverride && ctx.relatedOverride.length)
+      ? ctx.relatedOverride.map(id => productBy(id)).filter(Boolean).slice(0,4)
+      : C.relatedProducts(ctx.product, 4);
+    return list.map(x => productCardHTML(x)).join('');
+  }
+
+  /* ---------- additional reusable storytelling components ---------- */
+  function ProductStorySection(ctx, data){
+    if(!data || !data.story || !data.story.length) return '';
+    return `<div class="pdp-story-grid">` + data.story.map((item,i) => `
+      <article class="pdp-story-item${i % 2 ? ' is-reversed' : ''}">
+        <div class="pdp-story-media"><img src="${item.image}" alt="${item.alt || item.title}" loading="lazy" decoding="async"></div>
+        <div class="pdp-story-copy"><span class="pdp-story-num">0${i+1}</span><h3>${item.title}</h3><p>${item.text}</p></div>
+      </article>`).join('') + '</div>';
+  }
+  function ProductChargingEstimates(ctx, data){
+    if(!data || !data.estimates || !data.estimates.length) return '';
+    return `<p class="pdp-estimates-note">${data.estimatesNote || 'Published estimates; actual results vary by device and usage.'}</p>
+      <div class="pdp-estimates-grid">` + data.estimates.map(([device,value]) =>
+        `<div class="pdp-estimate"><b>${value}</b><span>${device}</span></div>`).join('') + '</div>';
+  }
+  function ProductComparison(ctx, data){
+    if(!data || !data.comparison) return '';
+    const c = data.comparison;
+    return `<div class="pdp-comparison-wrap">
+      <table class="pdp-comparison"><thead><tr><th scope="col">${c.columns[0]}</th><th scope="col">${c.columns[1]}</th></tr></thead>
+        <tbody>${c.rows.map(([a,b]) => `<tr><td class="is-volta">✓ ${a}</td><td>✕ ${b}</td></tr>`).join('')}</tbody></table>
+      ${c.sourceNote ? `<p class="meta pdp-comparison-note">${c.sourceNote}</p>` : ''}
+    </div>`;
+  }
+  function ProductTrust(ctx, data){
+    if(!data || !data.trust || !data.trust.length) return '';
+    return `<div class="pdp-trust-grid">` + data.trust.map(t => `
+      <article class="pdp-trust-item"><h3>${t.title}</h3><p>${t.text}</p></article>`).join('') + '</div>';
   }
 
   /* ---------- 9. MobileStickyPurchaseBar ---------- */
@@ -362,6 +397,7 @@ const PDPComponents = (() => {
     ProductVariantSelector, bindVariants,
     ProductPurchasePanel, bindPurchase,
     ProductFeatureSection,
+    ProductStorySection, ProductChargingEstimates, ProductComparison, ProductTrust,
     ProductReviews,
     ProductFAQ,
     RelatedProducts,

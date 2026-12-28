@@ -170,7 +170,7 @@ const PRODUCTS = [
     category:'power-banks', image:IMG.voltago,
     demoVideoId:'voltago',
     price:{ amount:302700, currency:'NGN', source:'Live store' },
-    rating:4.7, availability:'In stock',
+    rating:4.7, tag:'Best seller', availability:'In stock',
     summary:'27,000 mAh airline-safe power with a clear LCD display and MagSafe compatibility.',
     description:'A high-capacity power bank with a clear LCD power display, 140W USB-C laptop speed and the ability to charge five devices at once. TSA-approved for air travel, with MagSafe compatibility and a 1.5-hour quick recharge.',
     benefits:['TSA-approved and airline-safe','140W USB-C laptop speed','Charge 5 devices at once','LCD power display','1.5 hours quick recharge','Emergency power station','MagSafe compatibility'],

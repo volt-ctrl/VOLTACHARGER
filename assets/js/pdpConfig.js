@@ -11,7 +11,7 @@
 const PRODUCT_PAGE_ARCHETYPES = {
   'power-banks': {
     label: 'Power bank',
-    sections:['packages','gallery','overview','features','specs','inBox','guide','demo','payment','reviews','faq','related'],
+    sections:['packages','story','estimates','overview','features','specs','inBox','guide','comparison','trust','demo','payment','reviews','faq','related'],
     allowPackages:true,
     allowGuide:true,
     faqSource:'VOLTAGO_FAQS'
@@ -74,6 +74,93 @@ const VOLTAGO_GUIDE = [
   ['Read the display','The LCD shows input and output wattage and temperature while you charge.',IMG.gallery[4]]
 ];
 const PDP_PAYMENT_METHODS = ['American Express','Apple Pay','Google Pay','Klarna','Mastercard','PayPal','Shop Pay','Visa'];
+
+/* ------------------------------------------------------------------
+   VoltaGo MAX — 27,000 mAh verified product content
+   Sources: supplied VOLTAGO_FAQS / PRODUCTS in data.js and the official
+   live Volta PDP (https://www.voltacharger.com/products/voltago-max-powerbank),
+   including its published comparison graphic. All imagery below is
+   genuine Volta product media (local optimised copies under
+   assets/img/voltago/). Claims NOT published in those sources —
+   Panasonic cells, a separate money-back guarantee, and UL/CE/FCC/RoHS
+   certification marks — are deliberately omitted rather than guessed.
+   ------------------------------------------------------------------ */
+const VOLTAGO_DATA = {
+  sourceUrl:'https://www.voltacharger.com/products/voltago-max-powerbank',
+  gallery:[
+    IMG.voltago,
+    'assets/img/voltago/dark-lcd.webp',
+    'assets/img/voltago/qi2-indicator.webp',
+    'assets/img/voltago/223w-output.webp',
+    'assets/img/needs/voltago-in-use-optimized.webp',
+    'assets/img/voltago/travel-pocket.webp'
+  ],
+  keySpecs:[
+    ['Capacity','27,000mAh (99Wh)'],
+    ['Laptop charging','140W USB-C'],
+    ['Combined output','Up to 223W'],
+    ['Wireless','15W Qi2 magnetic'],
+    ['Devices','Charge up to 5 at once'],
+    ['Quick recharge','1.5 hours'],
+    ['Air travel','TSA-approved carry-on']
+  ],
+  story:[
+    { title:'140W USB-C laptop charging',
+      text:'USB-C1 delivers up to 140W using USB PD 3.1 — enough for laptop fast charging from a single port.',
+      image:IMG.gallery[3], alt:'VoltaGo MAX delivering 140W USB-C laptop charging' },
+    { title:'Up to 223W combined output',
+      text:'Across all ports the VoltaGo MAX delivers up to 223W combined, adapting to each connected device.',
+      image:'assets/img/voltago/223w-output.webp', alt:'VoltaGo MAX showing 140W single-port and 223W multi-port output' },
+    { title:'15W Qi2 magnetic wireless charging',
+      text:'A Qi2-certified 15W magnetic pad, compatible with MagSafe-enabled devices, charges without a cable.',
+      image:'assets/img/voltago/qi2-indicator.webp', alt:'VoltaGo MAX with Qi2 magnetic charging indicator' },
+    { title:'Charge up to five devices at once',
+      text:'Three USB-C ports (140W, 45W, 20W), one USB-A port (18W) and the 15W wireless pad power up to five devices simultaneously.',
+      image:'assets/img/needs/voltago-in-use-optimized.webp', alt:'VoltaGo MAX powering a laptop, phone, earbuds and smartwatch together' },
+    { title:'Live power display',
+      text:'The integrated LCD shows real-time power and port status while you charge.',
+      image:'assets/img/voltago/dark-lcd.webp', alt:'VoltaGo MAX LCD power display' },
+    { title:'1.5-hour quick recharge',
+      text:'Recharge the power bank in under 1.5 hours using a 60W USB-C PD charger.',
+      image:IMG.voltago, alt:'VoltaGo MAX power bank' },
+    { title:'Pass-through charging',
+      text:'Pass-through charging is supported, allowing the power bank and connected devices to charge at the same time.',
+      image:'assets/img/voltago/qi-wireless.webp', alt:'VoltaGo MAX charging indicator with wireless charging' },
+    { title:'Airline-safe 99Wh capacity',
+      text:'27,000mAh (99Wh) is TSA-approved for carry-on luggage, rated at the maximum capacity airlines allow in carry-on.',
+      image:'assets/img/voltago/travel-pocket.webp', alt:'VoltaGo MAX carried in a travel backpack pocket' },
+    { title:'Built to last',
+      text:'Over 850 charge cycles, a military-grade build and a 2+ year lifespan — compared with around 6 months for standard power banks.',
+      image:'assets/img/voltago/comparison.webp', alt:'VoltaGo MAX performance and lifespan comparison with standard power banks' }
+  ],
+  estimatesNote:'Charging estimates published by Volta; actual results vary by device, battery condition and usage.',
+  estimates:[
+    ['iPhone','Up to 8 full charges'],
+    ['Android phones','Up to 5 full charges'],
+    ['USB-C laptops','Up to 2.2 full charges'],
+    ['Cameras','Up to 12 full charges'],
+    ['Game controllers','Up to 5 full charges'],
+    ['AirPods','Up to 50 full charges']
+  ],
+  trust:[
+    { title:'18-month limited warranty', text:'Covers manufacturing defects, as stated on the official Volta product page.' },
+    { title:'30-day returns', text:'Returns within 30 days of purchase, no questions asked.' },
+    { title:'Shipping benefits', text:'Free shipping on Volta MAX; Travel Pack and Power Bundle include expedited free shipping. Volta ships to 150 countries.' },
+    { title:'Flight-ready & Qi2-certified', text:'TSA-approved / FAA flight-ready for carry-on luggage, with a Qi2-certified 15W magnetic pad.' },
+    { title:'Built-in safety features', text:'Overcharge protection, temperature regulation, short-circuit protection and smart power distribution.' }
+  ],
+  comparison:{
+    columns:['VoltaGo MAX','Standard Power Banks'],
+    rows:[
+      ['2+ Year Lifespan','6 Months Lifespan'],
+      ['Military Grade Build','Cheap Build'],
+      ['27,000mAh','< 25,000mAh'],
+      ['1.5 Hours Recharge Time','3+ Hours Recharge Time']
+    ],
+    sourceNote:'Comparison points from Volta’s published VoltaGo MAX comparison graphic; over 850 charge cycles from the published specifications.'
+  },
+  relatedIds:['max-cable','gan-140','carry-case','tips-only']
+};
 
 /* Conflicts and gaps that need explicit review decisions. Documented,
    not silently resolved — no prices, handles or specs are invented here. */
