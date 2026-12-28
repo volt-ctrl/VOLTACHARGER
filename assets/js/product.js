@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const id = new URLSearchParams(location.search).get('id') || 'voltago';
   const p = productBy(id) || PRODUCTS[0];
   const isVoltaGo = p.id === 'voltago';
+  /* Verified currency of the VoltaGo package source — never assume NGN globally. */
+  const pkgCurrency = (productBy('voltago') || {}).price.currency;
   document.title = p.title + ' — VOLTA';
   document.getElementById('crumb-product').textContent = p.title;
   document.getElementById('p-tag').textContent = p.tag || (isVoltaGo ? 'Best seller' : p.category.replace('-',' '));
@@ -74,9 +76,9 @@ document.addEventListener('DOMContentLoaded', () => {
           ${pkg.badge ? '<span class="pdp-pkg-badge">' + pkg.badge + '</span>' : ''}
         </div>
         <div class="pdp-pkg-name">${pkg.name}</div>
-        <div class="pdp-pkg-price"><b>${money({amount:pkg.price,currency:'NGN'})}</b>
-          <span class="was">${money({amount:pkg.was,currency:'NGN'})}</span></div>
-        <span class="pdp-pkg-save">Save ${money({amount:pkg.save,currency:'NGN'})}</span>
+        <div class="pdp-pkg-price"><b>${money({amount:pkg.price,currency:pkgCurrency})}</b>
+          <span class="was">${money({amount:pkg.was,currency:pkgCurrency})}</span></div>
+        <span class="pdp-pkg-save">Save ${money({amount:pkg.save,currency:pkgCurrency})}</span>
         <span class="pdp-pkg-ship">${pkg.shipping}</span>
         <div class="pdp-pkg-items">
           ${pkg.items.map(it => '<span class="pdp-pkg-item"><img src="' + it.image + '" alt="" loading="lazy">' + it.name + '</span>').join('')}
@@ -143,14 +145,14 @@ document.addEventListener('DOMContentLoaded', () => {
       optHTML += '<div><div class="opt-label"><span>Choose a pack</span><span>Best offer first</span></div><div class="packcards">' +
         p.options.pack.map((v,i) => '<label class="pack"><input type="radio" name="pack" value="'+v.label+'" '+(i===0?'checked':'')+'>' +
           '<span class="ptitle">'+v.label+'</span><span class="pdesc">'+v.note+'</span>' +
-          '<span class="pprice">£'+v.price.toFixed(2)+(v.was?' <span class="was">£'+v.was.toFixed(2)+'</span>':'')+'</span></label>').join('') +
+          '<span class="pprice">'+money({amount:v.price,currency:p.price.currency})+(v.was?' <span class="was">'+money({amount:v.was,currency:p.price.currency})+'</span>':'')+'</span></label>').join('') +
         '</div></div>';
     }
   }
   host.innerHTML = optHTML;
 
   function currentPrice(){
-    if(isVoltaGo && selectedPackage) return { amount:selectedPackage.price, currency:'NGN', was:selectedPackage.was, source:'Live store' };
+    if(isVoltaGo && selectedPackage) return { amount:selectedPackage.price, currency:pkgCurrency, was:selectedPackage.was, source:'Live store' };
     if(p.options && p.options.pack){
       const chosen = p.options.pack.find(x => x.label === opts.pack) || p.options.pack[0];
       return { amount:chosen.price, currency:p.price.currency, was:chosen.was, source:p.price.source };
@@ -163,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const badge = document.getElementById('p-discount');
     if(price.was){
       badge.textContent = isVoltaGo
-        ? 'Save ' + money({ amount: selectedPackage.save, currency:'NGN' })
+        ? 'Save ' + money({ amount: selectedPackage.save, currency:pkgCurrency })
         : (price.currency === 'GBP' ? Math.round : Math.ceil)((1 - price.amount / price.was) * 100) + '% Off';
       badge.hidden = false;
     } else badge.hidden = true;

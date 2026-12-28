@@ -65,6 +65,8 @@ const IMG = {
 
 /* --- products -----------------------------------------------------------
    price: { amount, currency, source, from?, was? }
+   demoVideoId?: key into DEMO_VIDEOS below (not a URL); only set where a
+   verified official demonstration exists for that exact product.
    --------------------------------------------------------------------- */
 const PRODUCTS = [
   {
@@ -92,6 +94,7 @@ const PRODUCTS = [
   {
     id:'max-cable', title:'Volta MAX Cable', handle:'volta-max-240w-cable',
     category:'magnetic-cables', image:IMG.max, gallery:IMG.gallery,
+    demoVideoId:'max-cable',
     price:{ amount:72700, currency:'NGN', source:'Live store', from:true },
     rating:4.6, reviews:102, tag:'Best seller', availability:'In stock', compat:['USB-C','Lightning','Micro USB'],
     summary:'Stop wearing out your charging port.',
@@ -157,6 +160,7 @@ const PRODUCTS = [
   {
     id:'gan-140', title:'140W Giga GaN Charger', handle:'140w-giga-gan-charger',
     category:'chargers', image:IMG.gan,
+    demoVideoId:'gan-140',
     price:{ amount:164300, currency:'NGN', source:'Live store' },
     rating:4.7, availability:'In stock',
     summary:'A compact wall charger for laptops, tablets and phones.'
@@ -164,6 +168,7 @@ const PRODUCTS = [
   {
     id:'voltago', title:'VoltaGo MAX — 27,000 mAh', handle:'voltago-max-powerbank',
     category:'power-banks', image:IMG.voltago,
+    demoVideoId:'voltago',
     price:{ amount:302700, currency:'NGN', source:'Live store' },
     rating:4.7, availability:'In stock',
     summary:'27,000 mAh airline-safe power with a clear LCD display and MagSafe compatibility.',
