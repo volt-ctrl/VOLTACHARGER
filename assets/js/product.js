@@ -58,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const ctx = {
     product:p, archetype, state, priceOverride, currentPrice, discountText,
     gallery: vData ? vData.gallery : null,
+    heroBenefits: vData ? vData.heroBenefits : null,
     keySpecs: vData ? vData.keySpecs : null,
     relatedOverride: vData ? vData.relatedIds : null,
     registerAddButton(btn){ addButtons.push(btn); }
@@ -141,7 +142,8 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="pdp-packages" id="package-grid" role="radiogroup" aria-label="VoltaGo MAX packages">` +
         VOLTAGO_PACKAGES.map((pkg,i) => `
-          <div class="pdp-package" role="radio" tabindex="${i === 0 ? 0 : -1}"
+          <div class="pdp-package${vData && vData.recommendedBundleId === pkg.id ? ' is-recommended' : ''}"
+            role="radio" tabindex="${i === 0 ? 0 : -1}"
             aria-checked="${i === 0}" data-pkg="${pkg.id}">
             <div class="pdp-pkg-top">
               <span class="pdp-pkg-radio" aria-hidden="true"></span>
@@ -186,6 +188,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if(specs){
       sectionHTML.push(`<section class="pdp-section" aria-labelledby="specs-title">
         <div class="c"><div class="pdp-head"><span class="pdp-eyebrow">Details</span><h2 id="specs-title">Product specifications.</h2></div>
+          ${vData && vData.keySpecs ? `<div class="pdp-spec-strip">${vData.keySpecs.map(([k,v]) =>
+            `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>` : ''}
           ${specs}
           <p class="meta" style="margin-top:16px">Specifications are taken from the referenced Volta sources. Availability is confirmed at checkout.</p>
         </div></section>`);

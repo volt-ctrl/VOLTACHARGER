@@ -432,6 +432,21 @@ const VOLTAGO_FAQS = [
     q:'What is the return or warranty policy?',
     a:'You have 30 days to return your order. Detailed warranty terms are confirmed on the live Volta product page.',
     source:'Live PDP'
+  },
+  {
+    q:'Does it support pass-through charging?',
+    a:'Yes. Pass-through charging is supported, allowing the power bank and connected devices to charge at the same time.',
+    source:'Live PDP'
+  },
+  {
+    q:'Is wireless charging supported?',
+    a:'Yes. It features a Qi2-certified 15W magnetic wireless pad, compatible with MagSafe-enabled devices and Qi-supported phones and accessories.',
+    source:'Live PDP'
+  },
+  {
+    q:'Does the VoltaGo Max come with a warranty?',
+    a:'Yes, the VoltaGo Max includes a 18-month limited warranty covering manufacturing defects.',
+    source:'Live PDP'
   }
 ];
 

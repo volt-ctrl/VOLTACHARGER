@@ -95,14 +95,25 @@ const VOLTAGO_DATA = {
     'assets/img/needs/voltago-in-use-optimized.webp',
     'assets/img/voltago/travel-pocket.webp'
   ],
+  recommendedBundleId:'power', /* "Best Value" badge verified in VOLTAGO_PACKAGES */
+  /* Hero stays focused on the four most persuasive verified benefits; the
+     full specification set lives in the storytelling sections below. */
+  heroBenefits:[
+    ['Airline-safe capacity','27,000mAh (99Wh)'],
+    ['Laptop fast charging','140W USB-C PD 3.1'],
+    ['Combined output','Up to 223W'],
+    ['Quick recharge','1.5 hours']
+  ],
   keySpecs:[
     ['Capacity','27,000mAh (99Wh)'],
-    ['Laptop charging','140W USB-C'],
+    ['Laptop charging','140W USB-C PD 3.1'],
     ['Combined output','Up to 223W'],
     ['Wireless','15W Qi2 magnetic'],
     ['Devices','Charge up to 5 at once'],
     ['Quick recharge','1.5 hours'],
-    ['Air travel','TSA-approved carry-on']
+    ['Air travel','TSA-approved carry-on'],
+    ['Pass-through','Supported'],
+    ['Battery lifecycle','Over 850 charge cycles']
   ],
   story:[
     { title:'140W USB-C laptop charging',
@@ -129,9 +140,15 @@ const VOLTAGO_DATA = {
     { title:'Airline-safe 99Wh capacity',
       text:'27,000mAh (99Wh) is TSA-approved for carry-on luggage, rated at the maximum capacity airlines allow in carry-on.',
       image:'assets/img/voltago/travel-pocket.webp', alt:'VoltaGo MAX carried in a travel backpack pocket' },
-    { title:'Built to last',
-      text:'Over 850 charge cycles, a military-grade build and a 2+ year lifespan — compared with around 6 months for standard power banks.',
+    { title:'High-efficiency battery cells & long lifecycle',
+      text:'High-efficiency lithium-ion cells deliver over 850 charge cycles in a military-grade build — a 2+ year lifespan compared with around 6 months for standard power banks.',
       image:'assets/img/voltago/comparison.webp', alt:'VoltaGo MAX performance and lifespan comparison with standard power banks' }
+  ],
+  compatibleGroups:[
+    ['Laptops','MacBook Pro / Air (M1–M4), Dell XPS, HP Spectre, ThinkPad X1, Surface Laptop, ZenBook, Razer Blade, Galaxy Book'],
+    ['Tablets','iPad Pro & Air (USB-C), Galaxy Tab S8/S9/S10, Surface Pro, Lenovo Tab P11 Pro'],
+    ['Phones','iPhone 12–16 series (MagSafe), Galaxy S21–S25, Pixel 6–9, OnePlus 9–12, Xiaomi 14/15'],
+    ['Wearables & audio','Galaxy Watch, Pixel Watch, Fitbit, Sony WH-1000XM, Bose QuietComfort, Jabra, AirPods']
   ],
   estimatesNote:'Charging estimates published by Volta; actual results vary by device, battery condition and usage.',
   estimates:[
@@ -157,7 +174,14 @@ const VOLTAGO_DATA = {
       ['27,000mAh','< 25,000mAh'],
       ['1.5 Hours Recharge Time','3+ Hours Recharge Time']
     ],
-    sourceNote:'Comparison points from Volta’s published VoltaGo MAX comparison graphic; over 850 charge cycles from the published specifications.'
+    sourceNote:'Direct comparison rows come from Volta’s published VoltaGo MAX comparison graphic; over 850 charge cycles from the published specifications. Standard power bank values are not stated where Volta does not publish them.',
+    capabilities:[
+      ['Laptop charging','140W USB-C PD 3.1'],
+      ['Simultaneous devices','Up to 5 devices · 223W combined'],
+      ['Magnetic wireless','15W Qi2-certified pad'],
+      ['Airline suitability','27,000mAh / 99Wh · TSA carry-on'],
+      ['Live power display','Integrated LCD with real-time power and port status']
+    ]
   },
   relatedIds:['max-cable','gan-140','carry-case','tips-only']
 };

@@ -41,23 +41,23 @@ const PDPComponents = (() => {
     const thumbs = root.querySelector('.pdp-thumbs');
     if(!stage || !main || !thumbs) return;
     const images = (ctx.gallery && ctx.gallery.length) ? ctx.gallery : C.gallery(ctx.product);
-    const select = i => {
-      const src = images[i];
-      if(!src) return;
-      main.src = src;
-      main.alt = ctx.product.title;
-      thumbs.querySelectorAll('[data-gallery-image]').forEach(b => {
-        const active = Number(b.dataset.galleryImage) === i;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      if(typeof ctx.openZoom === 'function') ctx.openZoom(src);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let swapTimer;
+    const setImage = src => {
+      if(reduce){ main.src = src; main.alt = ctx.product.title; return; }
+      main.classList.add('is-changing');
+      clearTimeout(swapTimer);
+      swapTimer = setTimeout(() => {
+        main.src = src;
+        main.alt = ctx.product.title;
+        requestAnimationFrame(() => main.classList.remove('is-changing'));
+      }, 120);
     };
     thumbs.addEventListener('click', e => {
       const imgBtn = e.target.closest('[data-gallery-image]');
       if(imgBtn){
         const i = Number(imgBtn.dataset.galleryImage);
-        main.src = images[i];
+        setImage(images[i]);
         thumbs.querySelectorAll('[data-gallery-image]').forEach(b => {
           const active = b === imgBtn;
           b.classList.toggle('is-active', active);
@@ -89,8 +89,9 @@ const PDPComponents = (() => {
       </div>
       <p class="pdp-stock">${p.availability || 'In stock'}</p>
       <p class="pdp-line-total" data-pdp-line-total hidden></p>
-      ${ctx.keySpecs && ctx.keySpecs.length ? `<ul class="pdp-key-specs">${ctx.keySpecs.map(([k,v]) =>
-        `<li><b>${v}</b><span>${k}</span></li>`).join('')}</ul>` : ''}
+      ${((ctx.heroBenefits && ctx.heroBenefits.length) || (ctx.keySpecs && ctx.keySpecs.length))
+        ? `<ul class="pdp-key-specs">${(ctx.heroBenefits || ctx.keySpecs).map(([k,v]) =>
+          `<li><b>${v}</b><span>${k}</span></li>`).join('')}</ul>` : ''}
     </section>`;
   }
 
@@ -278,7 +279,11 @@ const PDPComponents = (() => {
     if(!data || !data.estimates || !data.estimates.length) return '';
     return `<p class="pdp-estimates-note">${data.estimatesNote || 'Published estimates; actual results vary by device and usage.'}</p>
       <div class="pdp-estimates-grid">` + data.estimates.map(([device,value]) =>
-        `<div class="pdp-estimate"><b>${value}</b><span>${device}</span></div>`).join('') + '</div>';
+        `<div class="pdp-estimate"><b>${value}</b><span>${device}</span></div>`).join('') + '</div>' +
+      (data.compatibleGroups && data.compatibleGroups.length
+        ? `<div class="pdp-compat">` + data.compatibleGroups.map(([group,devices]) =>
+          `<div class="pdp-compat-row"><b>${group}</b><span>${devices}</span></div>`).join('') + '</div>'
+        : '');
   }
   function ProductComparison(ctx, data){
     if(!data || !data.comparison) return '';
@@ -286,6 +291,10 @@ const PDPComponents = (() => {
     return `<div class="pdp-comparison-wrap">
       <table class="pdp-comparison"><thead><tr><th scope="col">${c.columns[0]}</th><th scope="col">${c.columns[1]}</th></tr></thead>
         <tbody>${c.rows.map(([a,b]) => `<tr><td class="is-volta">✓ ${a}</td><td>✕ ${b}</td></tr>`).join('')}</tbody></table>
+      ${c.capabilities && c.capabilities.length
+        ? `<div class="pdp-comparison-capabilities">` + c.capabilities.map(([label,value]) =>
+          `<div><span>${label}</span><b>${value}</b></div>`).join('') + '</div>'
+        : ''}
       ${c.sourceNote ? `<p class="meta pdp-comparison-note">${c.sourceNote}</p>` : ''}
     </div>`;
   }
