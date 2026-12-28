@@ -75,28 +75,25 @@
 
 /* right specifications and demo */
 .hd-side{display:flex;flex-direction:column;gap:12px;min-width:0}
-.hd-spec{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r-glass);
-  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.78);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 28px rgba(17,17,17,.05);
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  transition:transform var(--t-base) var(--ease),background var(--t-base) var(--ease),
-    border-color var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease)}
-.hd-spec:hover{transform:translateY(-3px);background:rgba(255,255,255,.78);
-  border-color:rgba(255,255,255,.98);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 16px 34px rgba(17,17,17,.08)}
-.hd-spec-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;
-  border-radius:var(--r-round);background:rgba(17,17,17,.06);color:var(--hd-ink)}
-.hd-spec-icon svg{width:18px;height:18px}
+/* Outlined feature highlights: transparent ground, hairline border, dark type,
+   minimal icon; Volta orange rationed to the headline spec of each product. */
+.hd-spec{display:flex;align-items:center;gap:13px;padding:14px 16px;border-radius:var(--r-glass);
+  background:transparent;border:1px solid var(--hd-line);
+  transition:border-color var(--t-base) var(--ease)}
+.hd-spec:hover{border-color:rgba(17,17,17,.34)}
+.hd-spec-icon{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;
+  border-radius:var(--r-round);border:1px solid rgba(17,17,17,.14);color:var(--hd-ink)}
+.hd-spec-icon svg{width:16px;height:16px}
+.hd-spec-text{min-width:0}
 .hd-spec-text b{display:block;font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--hd-ink)}
-.hd-spec-text span{display:block;font-size:12.5px;color:var(--hd-sec)}
-/* Silent product preview: muted looping video for the active slide, with the
-   product image underneath as the automatic fallback. No CTA — the whole
-   panel is the (subtle) play surface for the full-video modal. */
+.hd-spec--key .hd-spec-text b{color:var(--or)}
+.hd-spec-text span{display:block;font-size:12.5px;color:var(--hd-sec);line-height:1.35}
+/* Silent product preview: integrated muted looping showcase with no player
+   controls. The product image underneath is the fallback on autoplay block
+   or load failure. */
 .hd-preview{position:relative;display:block;width:100%;aspect-ratio:1/1;
   border-radius:var(--r-glass);overflow:hidden;background:var(--hd-card);
-  border:1px solid var(--hd-line);padding:0;margin:0;font:inherit;color:inherit;text-align:left;
-  transition:transform var(--t-base) var(--ease),border-color var(--t-base) var(--ease),
-    box-shadow var(--t-base) var(--ease)}
+  border:1px solid var(--hd-line)}
 .hd-preview__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   filter:blur(20px);opacity:.4;transform:scale(1.14)}
 .hd-preview__img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;
@@ -105,17 +102,18 @@
   background:transparent;opacity:0;transition:opacity var(--t-base) var(--ease)}
 .hd-preview.is-live .hd-preview__img{opacity:0}
 .hd-preview.is-live .hd-preview__video{opacity:1}
-.hd-preview--video{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hd-preview--video:hover{transform:translateY(-3px);border-color:rgba(17,17,17,.18);
-  box-shadow:0 16px 34px rgba(17,17,17,.08)}
-.hd-preview--video:focus-visible{outline:3px solid #37c8d6;outline-offset:3px}
-.hd-preview__cue{position:absolute;right:10px;bottom:10px;z-index:2;width:34px;height:34px;
-  border-radius:50%;display:grid;place-items:center;color:#fff;
-  background:rgba(17,17,17,.64);box-shadow:0 6px 18px rgba(0,0,0,.3);
-  transition:background var(--t-base) var(--ease),transform var(--t-base) var(--ease)}
-.hd-preview__cue svg{width:13px;height:13px;margin-left:2px}
-.hd-preview--video:hover .hd-preview__cue{background:var(--or);transform:scale(1.07)}
-.hd-preview--static{cursor:default}
+/* Outlined Watch Product Demo CTA — transparent in both default and hover */
+.hd-demo-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:46px;padding:12px 20px;border:1px solid rgba(17,17,17,.72);
+  border-radius:var(--r-sm);background:transparent;color:var(--hd-ink);
+  font:600 13px/1 var(--font,Montserrat,Arial,sans-serif);letter-spacing:.01em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:border-color .3s var(--ease),color .3s var(--ease)}
+.hd-demo-cta:hover{border-color:var(--or);color:var(--or);background:transparent}
+.hd-demo-cta:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.hd-demo-cta__arrow{display:inline-block;font-size:16px;line-height:1;
+  transition:transform .3s var(--ease)}
+.hd-demo-cta:hover .hd-demo-cta__arrow{transform:translateX(6px)}
 
 /* On-demand product demo player */
 .hd-demo-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:16px}
@@ -162,8 +160,8 @@
 body.hd-demo-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .hd-demo-modal__spinner{animation:none}
-  .hd-preview,.hd-preview__img,.hd-preview__video,.hd-preview__cue{transition:none}
-  .hd-preview--video:hover{transform:none}
+  .hd-preview__img,.hd-preview__video,.hd-demo-cta,.hd-demo-cta__arrow{transition:none}
+  .hd-demo-cta:hover .hd-demo-cta__arrow{transform:none}
 }
 
 /* bottom category cards */
@@ -188,19 +186,20 @@ body.hd-demo-open{overflow:hidden}
 .hd-cat:hover .hd-cat-arrow svg{transform:translateX(3px)}
 
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .hd-spec,.hd-cat{background:rgba(255,255,255,.9)}
+  .hd-cat{background:rgba(255,255,255,.9)}
 }
 @media(prefers-reduced-motion:reduce){
   .hd-spec,.hd-cat{transition:none!important}
-  .hd-spec:hover,.hd-cat:hover{transform:none}
+  .hd-cat:hover{transform:none}
 }
 
 @media(max-width:1023px){
   .hd-grid{grid-template-columns:minmax(220px,280px) minmax(0,1fr);padding-left:clamp(42px,5vw,56px)}
-  /* full-width feature row with the silent preview as a cinematic strip below */
+  /* full-width outlined feature row, silent preview strip, then the outlined CTA */
   .hd-side{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
     gap:12px;align-items:start}
   .hd-preview{grid-column:1/-1;aspect-ratio:16/7}
+  .hd-demo-cta{grid-column:1/-1;justify-self:start;width:auto}
 }
 @media(max-width:700px){
   .hd-stage{padding:22px 18px}
@@ -212,6 +211,7 @@ body.hd-demo-open{overflow:hidden}
   .hd-img{max-height:300px}
   .hd-side{order:3;grid-template-columns:minmax(0,1fr)}
   .hd-preview{aspect-ratio:1/1}
+  .hd-demo-cta{justify-self:stretch;width:100%}
   .hd-categories{grid-template-columns:minmax(0,1fr);gap:10px}
   .hd-cat img{width:56px;height:56px;flex-basis:56px}
 }

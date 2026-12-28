@@ -62,34 +62,38 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>`;
   }
   function ProductSpecifications(s){
-    return s.specs.slice(0,3).map(([label,sub]) => `
-      <div class="hd-spec">
+    return s.specs.slice(0,3).map(([label,sub],i) => `
+      <div class="hd-spec${i === 0 ? ' hd-spec--key' : ''}">
         <span class="hd-spec-icon" aria-hidden="true">${specIcon(label,sub)}</span>
         <span class="hd-spec-text"><b>${label}</b><span>${sub}</span></span>
       </div>`).join('');
   }
   /* Silent product preview: a muted, looping video that only loads for the
-     active slide. Products without a verified official video keep their
-     product image presentation and no video interaction at all. */
+     active slide. It is a visual showcase with no player controls; the
+     outlined CTA below it opens the full-video modal. Products without a
+     verified official video keep their product image presentation only. */
   function ProductPreview(s){
     const name = s.product.cardName || s.product.title;
     if(s.video){
       const heroImg = (typeof HERO_IMAGES !== 'undefined' && HERO_IMAGES[s.id]) || s.product.image;
-      return `<button type="button" class="hd-preview hd-preview--video" data-preview-open="${s.id}"
-          aria-label="Open the full product video for ${name}">
+      return `<div class="hd-preview hd-preview--video">
         <img class="hd-preview__bg" src="${s.video.poster}" alt="" aria-hidden="true" loading="lazy">
         <img class="hd-preview__img" src="${heroImg}" alt="${name}" loading="lazy">
         <video class="hd-preview__video" data-preview-video muted playsinline loop preload="none"
           poster="${s.video.poster}" tabindex="-1" aria-hidden="true"></video>
-        <span class="hd-preview__cue" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-        </span>
-      </button>`;
+      </div>`;
     }
     return `<div class="hd-preview hd-preview--static">
       <img class="hd-preview__bg" src="${s.poster}" alt="" aria-hidden="true" loading="lazy">
       <img class="hd-preview__img" src="${s.poster}" alt="${name}" loading="lazy">
     </div>`;
+  }
+  function ProductDemoCTA(s){
+    if(!s.video) return '';
+    return `<button type="button" class="hd-demo-cta" data-demo-open="${s.id}"
+        aria-label="Watch product demo for ${s.product.cardName || s.product.title}">
+      <span>Watch Product Demo</span><span class="hd-demo-cta__arrow" aria-hidden="true">→</span>
+    </button>`;
   }
   function FeaturedCategoryCards(){
     const items = [
@@ -245,8 +249,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if(demoVideo.duration) demoBar.style.width = (demoVideo.currentTime / demoVideo.duration * 100) + '%';
     });
     stage.addEventListener('click', e => {
-      const btn = e.target.closest('[data-preview-open]');
-      if(btn) demoOpen(btn.dataset.previewOpen, btn);
+      const btn = e.target.closest('[data-demo-open]');
+      if(btn) demoOpen(btn.dataset.demoOpen, btn);
     });
     modal.addEventListener('click', e => {
       if(e.target.closest('[data-demo-close]')){ demoClose(true); previewStart(); }
@@ -288,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const heroImg = (typeof HERO_IMAGES !== 'undefined' && HERO_IMAGES[s.id]) || s.product.image;
       visual.innerHTML =
         `<img class="hd-img" src="${heroImg}" alt="${s.product.cardName || s.product.title}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
-      side.innerHTML = ProductSpecifications(s) + ProductPreview(s);
+      side.innerHTML = ProductSpecifications(s) + ProductPreview(s) + ProductDemoCTA(s);
       previewStart();
       if(animate && !reduce){
         requestAnimationFrame(() => visual.classList.remove('is-changing'));
