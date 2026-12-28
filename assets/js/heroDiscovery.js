@@ -1,8 +1,8 @@
 /* ============================================================
    VOLTA — premium product discovery hero carousel
    Data-driven components: HeroCarousel, HeroProductSlide,
-   ProductSpecifications, ProductDemo, CarouselIndicators,
-   FeaturedCategoryCards.
+   ProductSpecifications, ProductPreview (silent on-slide video),
+   ProductDemo (modal), CarouselIndicators, FeaturedCategoryCards.
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -18,11 +18,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const n = slides.length;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const specIcons = [
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10v4"/><path d="M6 10v4M10 10v4"/></svg>',
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 13h6l-1 9 9-12h-6z"/></svg>',
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'
-  ];
+  /* Compact, product-relevant feature icons — chosen from the verified
+     label/sub-label of each specification, not a fixed rotation. */
+  const featureIcons = {
+    battery:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10v4"/><path d="M6 10v4M10 10v4"/></svg>',
+    bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 13h6l-1 9 9-12h-6z"/></svg>',
+    ports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+    data:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17V7M7 7L4 10M7 7l3 3"/><path d="M17 7v10M17 17l3-3M17 17l-3-3"/></svg>',
+    monitor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+    magnet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v8a6 6 0 0 0 12 0V4"/><path d="M6 9h4M14 9h4"/></svg>',
+    plug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg>',
+    size:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 4v16M4 9h16"/></svg>',
+    ruler:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15L15 3l6 6L9 21z"/><path d="M7 11l2 2M11 7l2 2M11 15l2 2"/></svg>'
+  };
+  function specIcon(label, sub){
+    const t = (label + ' ' + sub).toLowerCase();
+    if(/mah|capacity/.test(t)) return featureIcons.battery;
+    if(/length|0\.5|1\.5/.test(t)) return featureIcons.ruler;
+    if(/gbps|data transfer/.test(t)) return featureIcons.data;
+    if(/4k|display/.test(t)) return featureIcons.monitor;
+    if(/\d+w\b|watt/.test(t)) return featureIcons.bolt;
+    if(/tip|magnet/.test(t)) return featureIcons.magnet;
+    if(/device|phones|tablets|at once/.test(t)) return featureIcons.ports;
+    if(/usb-c|connector|straight/.test(t)) return featureIcons.plug;
+    if(/compact|wall/.test(t)) return featureIcons.size;
+    return featureIcons.bolt;
+  }
 
   /* ---------- reusable components ---------- */
   function CarouselIndicators(){
@@ -41,25 +62,33 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>`;
   }
   function ProductSpecifications(s){
-    return s.specs.slice(0,3).map(([label,sub],i) => `
+    return s.specs.slice(0,3).map(([label,sub]) => `
       <div class="hd-spec">
-        <span class="hd-spec-icon" aria-hidden="true">${specIcons[i % specIcons.length]}</span>
+        <span class="hd-spec-icon" aria-hidden="true">${specIcon(label,sub)}</span>
         <span class="hd-spec-text"><b>${label}</b><span>${sub}</span></span>
       </div>`).join('');
   }
-  function ProductDemo(s){
+  /* Silent product preview: a muted, looping video that only loads for the
+     active slide. Products without a verified official video keep their
+     product image presentation and no video interaction at all. */
+  function ProductPreview(s){
+    const name = s.product.cardName || s.product.title;
     if(s.video){
-      return `<button type="button" class="hd-demo hd-demo--launch" data-demo-open="${s.id}"
-          aria-label="Play product demonstration for ${s.headline}">
-        <img class="hd-demo-bg" src="${s.video.poster}" alt="" loading="lazy" aria-hidden="true">
-        <img class="hd-demo-poster" src="${s.video.poster}" alt="${s.headline} product video cover" loading="lazy">
-        <span class="hd-demo-play" aria-hidden="true">▶</span>
-        <span class="hd-demo-badge">Watch product demo</span>
+      const heroImg = (typeof HERO_IMAGES !== 'undefined' && HERO_IMAGES[s.id]) || s.product.image;
+      return `<button type="button" class="hd-preview hd-preview--video" data-preview-open="${s.id}"
+          aria-label="Open the full product video for ${name}">
+        <img class="hd-preview__bg" src="${s.video.poster}" alt="" aria-hidden="true" loading="lazy">
+        <img class="hd-preview__img" src="${heroImg}" alt="${name}" loading="lazy">
+        <video class="hd-preview__video" data-preview-video muted playsinline loop preload="none"
+          poster="${s.video.poster}" tabindex="-1" aria-hidden="true"></video>
+        <span class="hd-preview__cue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </span>
       </button>`;
     }
-    return `<div class="hd-demo">
-      <img src="${s.poster || s.product.image}" alt="${s.headline} in detail" loading="lazy">
-      <span class="hd-demo-badge">Product view · No demo video</span>
+    return `<div class="hd-preview hd-preview--static">
+      <img class="hd-preview__bg" src="${s.poster}" alt="" aria-hidden="true" loading="lazy">
+      <img class="hd-preview__img" src="${s.poster}" alt="${name}" loading="lazy">
     </div>`;
   }
   function FeaturedCategoryCards(){
@@ -91,6 +120,44 @@ document.addEventListener('DOMContentLoaded', () => {
   const demoBar = document.getElementById('hd-demo-bar');
   let demoTrigger = null;
   let currentDemoId = null;
+
+  /* ---------- silent on-slide preview playback ----------
+     Only the active slide's preview is loaded and playing; it is paused
+     whenever the modal opens, the tab is hidden, or the slide changes.
+     Autoplay failure or a load error simply leaves the product image
+     visible underneath the video. */
+  function previewNode(){ return side.querySelector('[data-preview-video]'); }
+  function previewStop(){
+    const v = previewNode();
+    if(v && !v.paused) v.pause();
+  }
+  function previewStart(){
+    const v = previewNode();
+    if(!v) return;
+    const s = slides[index];
+    if(!s || !s.video || reduce || (modal && !modal.hidden)) return;
+    if(v.dataset.loaded !== s.id){
+      v.dataset.loaded = s.id;
+      v.src = s.video.src;
+    }
+    /* play() itself starts the deferred (preload="none") fetch; a rejection
+       simply means autoplay was blocked and the product image stays visible. */
+    v.play().catch(() => {});
+  }
+  if(side){
+    side.addEventListener('playing', e => {
+      if(e.target.matches && e.target.matches('[data-preview-video]')){
+        const p = e.target.closest('.hd-preview');
+        if(p) p.classList.add('is-live');
+      }
+    }, true);
+    side.addEventListener('error', e => {
+      if(e.target.matches && e.target.matches('[data-preview-video]')){
+        const p = e.target.closest('.hd-preview');
+        if(p) p.classList.remove('is-live');
+      }
+    }, true);
+  }
 
   function demoStop(){
     if(!demoVideo) return;
@@ -133,6 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const s = slides.find(x => x.id === id);
     if(!modal || !demoVideo || !s || !s.video) return;
     demoStop();
+    previewStop();
     pause();
     demoTrigger = trigger;
     currentDemoId = id;
@@ -177,11 +245,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if(demoVideo.duration) demoBar.style.width = (demoVideo.currentTime / demoVideo.duration * 100) + '%';
     });
     stage.addEventListener('click', e => {
-      const btn = e.target.closest('[data-demo-open]');
-      if(btn) demoOpen(btn.dataset.demoOpen, btn);
+      const btn = e.target.closest('[data-preview-open]');
+      if(btn) demoOpen(btn.dataset.previewOpen, btn);
     });
     modal.addEventListener('click', e => {
-      if(e.target.closest('[data-demo-close]')) demoClose(true);
+      if(e.target.closest('[data-demo-close]')){ demoClose(true); previewStart(); }
       else if(e.target.closest('[data-demo-toggle]')){
         if(demoVideo.ended || !demoVideo.getAttribute('src')) demoLoad();
         else if(demoVideo.paused) demoVideo.play().catch(() => {});
@@ -199,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
     document.addEventListener('keydown', e => {
-      if(e.key === 'Escape' && !modal.hidden) demoClose(true);
+      if(e.key === 'Escape' && !modal.hidden){ demoClose(true); previewStart(); }
     });
   }
 
@@ -213,13 +281,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function paint(i, animate){
     const s = slides[i];
+    previewStop();
     const apply = () => {
       if(currentDemoId) demoClose(false);
       copy.innerHTML = HeroProductSlide(s);
       const heroImg = (typeof HERO_IMAGES !== 'undefined' && HERO_IMAGES[s.id]) || s.product.image;
       visual.innerHTML =
         `<img class="hd-img" src="${heroImg}" alt="${s.product.cardName || s.product.title}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
-      side.innerHTML = ProductSpecifications(s) + ProductDemo(s);
+      side.innerHTML = ProductSpecifications(s) + ProductPreview(s);
+      previewStart();
       if(animate && !reduce){
         requestAnimationFrame(() => visual.classList.remove('is-changing'));
       }
@@ -248,8 +318,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if(reduce || paused || document.hidden) return;
     timer = setInterval(() => go(index + 1, false), 7000);
   }
-  function pause(){ paused = true; stop(); }
-  function resume(){ paused = false; start(); }
+  function pause(){ paused = true; stop(); clearTimeout(resumeTimer); }
+  function resume(){
+    /* never restart the auto-advance while the full-video modal is open */
+    if(modal && !modal.hidden) return;
+    paused = false; start();
+  }
   function pauseSoon(){
     pause();
     clearTimeout(resumeTimer);
@@ -291,8 +365,12 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('visibilitychange', () => {
     if(document.hidden){
       stop();
+      previewStop();
       if(demoVideo && !demoVideo.paused) demoVideo.pause();
-    } else start();
+    } else {
+      start();
+      previewStart();
+    }
   });
 
   /* Warm the next slide's image while idle, without loading all media at once */

@@ -356,7 +356,7 @@ const HERO_PRODUCTS = [
     headline:'Volta Zero 240W',
     description:'A straight 240W USB-C cable for the devices that never leave your desk.',
     specs:[['240W','Power delivery'],['USB-C','Straight connector'],['0.5 / 1.5 m','Length options']],
-    poster:IMG.zero
+    poster:'assets/img/hero/zero-presentation.webp'
   }
 ];
 
