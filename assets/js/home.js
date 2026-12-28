@@ -7,9 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     el.innerHTML = starSVG.repeat(parseInt(el.getAttribute('data-stars'),10) || 5);
   });
 
-  /* complementary products */
-  const bundles = document.getElementById('bundles');
-  if(bundles) bundles.innerHTML = ['voltago','gan-140','carry-case'].map(id => productCardHTML(productBy(id))).join('');
+  /* complementary products are rendered dynamically by setup.js */
 
   /* FAQs */
   const faqs = document.getElementById('faqs');

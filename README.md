@@ -79,6 +79,10 @@ Every hero slide has a silent product showcase with outlined feature highlights.
 
 `CUSTOMER_STORIES` in `data.js` is the single source of truth. Each entry supports `name`, `product`, `thumbnail`, `alt`, `video`, `summary`, `verifiedPurchase` and `featured`. Adding a verified `video` source switches that card and the shared modal to full muted autoplay playback with a sound toggle, standard controls, close/replay and Escape/click-outside close automatically; `verifiedPurchase:true` adds a verified indicator only when confirmed.
 
+### Complete the setup — complementary product discovery
+
+`assets/css/setup.css` and `assets/js/setup.js` replace the three static `.pcard` items in `#bundles` with a catalogue-wide, dynamically rendered product grid. `SETUP_RELEVANCE` in `setup.js` orders the full `PRODUCTS` array by verified complementary role (setup completers and accessories, then compatible cables/tips, then chargers/power — never by price), appending any unlisted catalogue item so no product is omitted or duplicated. Six cards render initially; **View More** appears only when `PRODUCTS.length > 6` and reveals the remaining cards with a reduced-motion-safe stagger. Cards show the verified product image in a consistent 1:1 frame, name, concise option/spec line, rating and review count where available, current price, previous price and computed savings only when a genuine discount exists, and an Add to Cart button with plus icon, brief duplicate-add lock, "Added" feedback and shared toast. Products with price-changing pack options (Volta MAX Lite) present compact selected-variant chips that update the price and the cart item's options/unit. Grid: 3 columns desktop, 2 tablet/mobile, 1 below 340px. PDP "You may also like" and all other sections remain unchanged.
+
 ### Section order and Special Holiday Offer
 
 `index.html` now follows: announcement bar, header/navigation, hero, **Special Holiday Offer**, then the remaining homepage sections. The offer section is not inside the hero and does not replace it.
