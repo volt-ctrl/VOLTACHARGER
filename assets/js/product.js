@@ -160,14 +160,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if(sections.includes('story') && vData){
     sectionHTML.push(`<section class="pdp-section" aria-labelledby="story-title">
       <div class="c"><div class="pdp-head"><span class="pdp-eyebrow">Built for more</span>
-        <h2 id="story-title">Power for every part of your day.</h2></div>
+        <h2 id="story-title">Power for every part of your <em>day.</em></h2></div>
         ${PDPComponents.ProductStorySection(ctx, vData)}
       </div></section>`);
   }
   if(sections.includes('estimates') && vData){
-    sectionHTML.push(`<section class="pdp-section pdp-tint" aria-labelledby="estimates-title">
+    sectionHTML.push(`<section class="pdp-section pdp-dark" aria-labelledby="estimates-title">
       <div class="c"><div class="pdp-head"><span class="pdp-eyebrow">Charging performance</span>
-        <h2 id="estimates-title">What 27,000mAh can do.</h2></div>
+        <h2 id="estimates-title">What <em>27,000mAh</em> can do.</h2></div>
         ${PDPComponents.ProductChargingEstimates(ctx, vData)}
       </div></section>`);
   }
@@ -211,14 +211,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if(sections.includes('comparison') && vData){
     sectionHTML.push(`<section class="pdp-section" aria-labelledby="comparison-title">
       <div class="c"><div class="pdp-head"><span class="pdp-eyebrow">The difference</span>
-        <h2 id="comparison-title">VoltaGo MAX vs a standard power bank.</h2></div>
+        <h2 id="comparison-title">VoltaGo MAX vs a <em>standard power bank.</em></h2></div>
         ${PDPComponents.ProductComparison(ctx, vData)}
       </div></section>`);
   }
   if(sections.includes('trust') && vData){
     sectionHTML.push(`<section class="pdp-section pdp-tint" aria-labelledby="trust-title">
       <div class="c"><div class="pdp-head"><span class="pdp-eyebrow">Peace of mind</span>
-        <h2 id="trust-title">Backed by Volta.</h2></div>
+        <h2 id="trust-title">Backed by <em>Volta.</em></h2></div>
         ${PDPComponents.ProductTrust(ctx, vData)}
       </div></section>`);
   }
