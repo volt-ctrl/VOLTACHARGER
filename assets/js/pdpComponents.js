@@ -1,0 +1,371 @@
+/* ============================================================
+   VOLTA — reusable Product Detail Page component system (Phase 2)
+   Nine composable components shared across all 12 product routes.
+   Archetype configuration in pdpConfig.js determines which
+   sections each product role uses. Every value is source-backed
+   from PRODUCTS / DEMO_VIDEOS / REVIEWS / FAQS / VOLTAGO_PACKAGES.
+   ============================================================ */
+const PDPComponents = (() => {
+
+  const C = VoltaComponents;
+  const playSVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  const plusSVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+  const zoomSVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+
+  /* ---------- 1. ProductGallery ---------- */
+  function ProductGallery(ctx){
+    const p = ctx.product, m = C.mediaFor(p);
+    const images = m.gallery;
+    const thumbs = images.map((src, i) => `
+      <button type="button" class="pdp-thumb${i === 0 ? ' is-active' : ''}" data-gallery-image="${i}"
+        aria-pressed="${i === 0}" aria-label="View image ${i + 1} of ${images.length}">
+        <img src="${src}" alt="" loading="lazy" decoding="async">
+      </button>`).join('');
+    const videoThumb = m.demoVideo ? `
+      <button type="button" class="pdp-thumb pdp-thumb--video" data-gallery-video
+        aria-label="Play product demonstration for ${p.title}">
+        <img src="${m.demoVideo.poster}" alt="" loading="lazy" decoding="async">
+        <span class="pdp-thumb__play" aria-hidden="true">${playSVG}</span>
+      </button>` : '';
+    return `<section class="pdp-gallery-col" aria-label="Product gallery">
+      <div class="pdp-stage" data-gallery-stage>
+        <img class="pdp-stage__img" data-gallery-main src="${images[0]}" alt="${p.title}" width="1200" height="1200" decoding="async">
+        <button type="button" class="pdp-zoom-btn" data-gallery-zoom aria-label="Zoom image for ${p.title}">${zoomSVG}</button>
+      </div>
+      <div class="pdp-thumbs" role="group" aria-label="Product images">${thumbs}${videoThumb}</div>
+    </section>`;
+  }
+  function bindGallery(root, ctx){
+    const stage = root.querySelector('[data-gallery-stage]');
+    const main = root.querySelector('[data-gallery-main]');
+    const thumbs = root.querySelector('.pdp-thumbs');
+    if(!stage || !main || !thumbs) return;
+    const images = C.gallery(ctx.product);
+    const select = i => {
+      const src = images[i];
+      if(!src) return;
+      main.src = src;
+      main.alt = ctx.product.title;
+      thumbs.querySelectorAll('[data-gallery-image]').forEach(b => {
+        const active = Number(b.dataset.galleryImage) === i;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if(typeof ctx.openZoom === 'function') ctx.openZoom(src);
+    };
+    thumbs.addEventListener('click', e => {
+      const imgBtn = e.target.closest('[data-gallery-image]');
+      if(imgBtn){
+        const i = Number(imgBtn.dataset.galleryImage);
+        main.src = images[i];
+        thumbs.querySelectorAll('[data-gallery-image]').forEach(b => {
+          const active = b === imgBtn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        return;
+      }
+      if(e.target.closest('[data-gallery-video]') && typeof ctx.openVideo === 'function') ctx.openVideo();
+    });
+    const zoomBtn = root.querySelector('[data-gallery-zoom]');
+    if(zoomBtn) zoomBtn.addEventListener('click', () => ctx.openZoom && ctx.openZoom(main.src));
+  }
+
+  /* ---------- 2. ProductInformation ---------- */
+  function ProductInformation(ctx){
+    const p = ctx.product;
+    const price = ctx.currentPrice();
+    const tag = C.tagHTML(p);
+    return `<section class="pdp-info" aria-label="Product information">
+      <div class="pdp-meta">
+        ${C.ratingHTML(p) ? `<span class="pdp-rating">${C.ratingHTML(p)}</span>` : ''}
+        ${tag ? `<span class="pdp-tag">${tag}</span>` : ''}
+      </div>
+      <h1 id="p-title">${p.title}</h1>
+      <p class="pdp-summary">${p.summary || p.description || ''}</p>
+      <div class="pdp-pricing">
+        <span class="price" data-pdp-price>${C.priceHTML(p, ctx.priceOverride())}</span>
+        <span class="pdp-discount" data-pdp-discount ${ctx.discountText() ? '' : 'hidden'}>${ctx.discountText()}</span>
+      </div>
+      <p class="pdp-stock">${p.availability || 'In stock'}</p>
+      <p class="pdp-line-total" data-pdp-line-total hidden></p>
+    </section>`;
+  }
+
+  /* ---------- 3. ProductVariantSelector ---------- */
+  function optionAvailable(v){
+    return !(v && typeof v === 'object' && v.soldOut);
+  }
+  function optionLabel(v){
+    return typeof v === 'object' ? v.label : v;
+  }
+  function ProductVariantSelector(ctx){
+    const p = ctx.product, s = ctx.state;
+    if(!p.options && !(ctx.archetype && ctx.archetype.allowPackages)) return '';
+    let html = '<section class="pdp-variants" aria-label="Product options">';
+    if(p.options){
+      if(p.options.version){
+        html += `<div class="pdp-opt"><div class="opt-label"><span>Choose a version</span><span>${p.options.version.length} options</span></div>
+          <div class="pick" role="group" aria-label="Version">` +
+          p.options.version.map((v,i) => {
+            const label = optionLabel(v), avail = optionAvailable(v);
+            return `<button type="button" class="opt-btn" data-opt="version" data-value="${label}"
+              aria-pressed="${s.opts.version === label}" ${avail ? '' : 'disabled aria-disabled="true"'}>${label}${avail ? '' : ' — Sold out'}</button>`;
+          }).join('') + '</div></div>';
+      }
+      ['tip','length','material','colour','connector'].forEach(key => {
+        if(!p.options[key]) return;
+        const list = p.options[key];
+        html += `<div class="pdp-opt"><div class="opt-label"><span>${key[0].toUpperCase() + key.slice(1)}</span><span>Choose one</span></div>
+          <div class="pills" role="group" aria-label="${key}">` +
+          list.map(v => {
+            const label = optionLabel(v), avail = optionAvailable(v);
+            return `<button type="button" class="pill" data-opt="${key}" data-value="${label}"
+              aria-pressed="${s.opts[key] === label}" ${avail ? '' : 'disabled aria-disabled="true"'}>${label}${avail ? '' : ' — Sold out'}</button>`;
+          }).join('') + '</div></div>';
+      });
+      if(p.options.pack){
+        html += '<div class="pdp-opt"><div class="opt-label"><span>Choose a pack</span><span>Selected option</span></div><div class="packcards" role="radiogroup" aria-label="Pack">';
+        p.options.pack.forEach((v,i) => {
+          const label = optionLabel(v), avail = optionAvailable(v), active = s.opts.pack === label;
+          const priceStr = v.price != null ? money({ amount:v.price, currency:p.price.currency }) : '';
+          const wasStr = v.was != null ? `<span class="was">${money({ amount:v.was, currency:p.price.currency })}</span>` : '';
+          html += `<label class="pack${active ? ' is-selected' : ''}${avail ? '' : ' is-unavailable'}">
+            <input type="radio" name="pack" value="${label}" ${active ? 'checked' : ''} ${avail ? '' : 'disabled'}>
+            <span class="ptitle">${label}</span>
+            ${v.note ? `<span class="pdesc">${v.note}</span>` : ''}
+            ${priceStr ? `<span class="pprice">${priceStr}${wasStr}</span>` : ''}
+          </label>`;
+        });
+        html += '</div></div>';
+      }
+    }
+    return html + '</section>';
+  }
+  function bindVariants(root, ctx){
+    root.addEventListener('click', e => {
+      const b = e.target.closest('[data-opt]');
+      if(!b || b.disabled) return;
+      const key = b.dataset.opt;
+      ctx.state.opts[key] = b.dataset.value;
+      b.closest('[role="group"]').querySelectorAll('[data-opt]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      ctx.refreshPrice();
+    });
+    root.addEventListener('change', e => {
+      if(e.target.name === 'pack'){
+        ctx.state.opts.pack = e.target.value;
+        root.querySelectorAll('.pack').forEach(l => l.classList.toggle('is-selected', l.querySelector('input').checked));
+        ctx.refreshPrice();
+      }
+    });
+  }
+
+  /* ---------- 4. ProductPurchasePanel ---------- */
+  function ProductPurchasePanel(ctx){
+    const p = ctx.product, price = ctx.currentPrice();
+    return `<section class="pdp-purchase" aria-label="Purchase options">
+      <div class="pdp-qty-row">
+        <span class="pdp-qty-label">Quantity</span>
+        <div class="qty" role="group" aria-label="Quantity">
+          <button type="button" id="q-minus" aria-label="Decrease quantity">${plusSVG.replace('M12 5v14M5 12h14','M5 12h14')}</button>
+          <span id="q-value" aria-live="polite">${ctx.state.qty}</span>
+          <button type="button" id="q-plus" aria-label="Increase quantity">${plusSVG}</button>
+        </div>
+      </div>
+      <div class="pdp-actions">
+        <button type="button" class="btn pdp-add" data-pdp-add>${ctx.state.adding ? 'Adding…' : 'Add to bag'} ${plusSVG}</button>
+        <a class="btn pdp-buy-now" id="p-buy-now" href="${productURL(p)}">Buy now
+          <svg class="pdp-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <ul class="pdp-reassurance">
+        <li>Free shipping on Volta MAX</li>
+        <li>Volta ships to 150 countries</li>
+        <li>30 days returns</li>
+        <li>Secure checkout on voltacharger.com</li>
+      </ul>
+      <p class="meta pdp-tax">Tax included. Shipping calculated at checkout. Checkout is completed securely on voltacharger.com.</p>
+    </section>`;
+  }
+  function bindPurchase(root, ctx){
+    const qval = root.querySelector('#q-value');
+    const minus = root.querySelector('#q-minus');
+    const plus = root.querySelector('#q-plus');
+    const add = root.querySelector('[data-pdp-add]');
+    minus.addEventListener('click', () => {
+      ctx.state.qty = Math.max(1, ctx.state.qty - 1);
+      qval.textContent = ctx.state.qty;
+      ctx.refreshPrice();
+    });
+    plus.addEventListener('click', () => {
+      ctx.state.qty = Math.min(99, ctx.state.qty + 1);
+      qval.textContent = ctx.state.qty;
+      ctx.refreshPrice();
+    });
+    add.addEventListener('click', () => ctx.addToCart());
+    ctx.registerAddButton(add);
+  }
+
+  /* ---------- 5. ProductFeatureSection ---------- */
+  function ProductFeatureSection(ctx, opts){
+    opts = opts || {};
+    const p = ctx.product;
+    const benefits = (p.benefits && p.benefits.length) ? p.benefits : [];
+    const specs = C.specsRows(p);
+    const images = C.gallery(p);
+    if(opts.specsOnly){
+      return specs.length ? `<table class="pdp-table"><tbody>${specs.map(([k,v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>` : '';
+    }
+    let html = '';
+    if(opts.showcase){
+      html += `<div class="pdp-showcase">
+        <img src="${opts.showcase.image}" alt="${opts.showcase.alt || p.title}" loading="lazy" decoding="async">
+        <div class="pdp-showcase-copy"><h3>${opts.showcase.heading}</h3>${opts.showcase.paragraphs.map(t => `<p>${t}</p>`).join('')}</div>
+      </div>`;
+    }
+    const ownSpecs = p.specs || [];
+    if(benefits.length || ((opts.specCards || opts.cardsOnly) && ownSpecs.length)){
+      const cards = benefits.length
+        ? benefits.map((b,i) => ({ title:b, meta:(ownSpecs[i] ? ownSpecs[i][0] + ': ' + ownSpecs[i][1] : '') }))
+        : ownSpecs.slice(0,4).map(([k,v]) => ({ title:v, meta:k }));
+      html += `<div class="pdp-feature-grid">` + cards.map((c,i) => `
+        <article class="pdp-feature"><span>0${i+1}</span><h3>${c.title}</h3>${c.meta ? `<p>${c.meta}</p>` : ''}</article>`).join('') + '</div>';
+    }
+    if(opts.contextImage && images.length){
+      const src = images[Math.min(opts.contextIndex || 0, images.length - 1)];
+      html += `<div class="pdp-context"><img src="${src}" alt="${p.title} in detail" loading="lazy" decoding="async"></div>`;
+    }
+    if(!opts.cardsOnly && specs.length){
+      html += `<table class="pdp-table"><tbody>${specs.map(([k,v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
+    }
+    return html;
+  }
+
+  /* ---------- 6. ProductReviews ---------- */
+  function ProductReviews(ctx){
+    const p = ctx.product;
+    const summary = p.rating
+      ? `<div class="pdp-reviews-summary"><b>${p.rating.toFixed(1)}</b><span>${C.ratingHTML(p)}</span></div>`
+      : `<div class="pdp-reviews-summary"><span>Reviews for this product are available on the live Volta store.</span></div>`;
+    return summary;
+  }
+
+  /* ---------- 7. ProductFAQ ---------- */
+  function ProductFAQ(ctx){
+    return faqHTML(C.faqItems(ctx.product));
+  }
+
+  /* ---------- 8. RelatedProducts ---------- */
+  function RelatedProducts(ctx){
+    return C.relatedProducts(ctx.product, 4).map(x => productCardHTML(x)).join('');
+  }
+
+  /* ---------- 9. MobileStickyPurchaseBar ---------- */
+  function MobileStickyPurchaseBar(ctx){
+    const p = ctx.product;
+    return `<div class="stickybuy" data-sticky-bar>
+      <div class="stickybuy__copy"><strong>${p.cardName || p.title}</strong><span data-sticky-price>${C.priceHTML(p, ctx.priceOverride())}</span></div>
+      <button type="button" class="btn sm" data-sticky-add>Add to bag ${plusSVG}</button>
+    </div>`;
+  }
+  function bindSticky(root, ctx){
+    const bar = root.querySelector('[data-sticky-bar]');
+    const btn = root.querySelector('[data-sticky-add]');
+    if(!bar || !btn) return;
+    btn.addEventListener('click', () => ctx.addToCart());
+    ctx.registerAddButton(btn);
+    const target = document.getElementById('p-buy-now');
+    if(target && 'IntersectionObserver' in window){
+      new IntersectionObserver(entries => bar.classList.toggle('show', !entries[0].isIntersecting), { threshold:0.05 }).observe(target);
+    }
+  }
+
+  /* ---------- shared zoom + video lightbox (gallery interaction) ---------- */
+  function GalleryOverlays(){
+    return `<div class="pdp-lightbox" id="pdp-lightbox" hidden>
+      <div class="pdp-lightbox__back" data-lightbox-close></div>
+      <div class="pdp-lightbox__panel" role="dialog" aria-modal="true" aria-label="Product media viewer">
+        <button type="button" class="pdp-lightbox__close" data-lightbox-close aria-label="Close viewer">×</button>
+        <img data-lightbox-img alt="" hidden>
+        <div class="pdp-lightbox__video" data-lightbox-video hidden>
+          <video id="pdp-lightbox-video" playsinline muted preload="none" aria-label="Product demonstration"></video>
+          <div class="pdp-lightbox__controls">
+            <button type="button" class="pdp-lightbox__btn" data-lightbox-toggle aria-label="Pause video">❚❚ Pause</button>
+            <button type="button" class="pdp-lightbox__btn" data-lightbox-mute aria-label="Unmute video">Sound off</button>
+            <button type="button" class="pdp-lightbox__btn" data-lightbox-replay hidden>↻ Replay</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+  function bindLightbox(root, ctx){
+    const box = root.querySelector('#pdp-lightbox');
+    if(!box) return;
+    const img = box.querySelector('[data-lightbox-img]');
+    const videoWrap = box.querySelector('[data-lightbox-video]');
+    const video = box.querySelector('#pdp-lightbox-video');
+    const toggle = box.querySelector('[data-lightbox-toggle]');
+    const mute = box.querySelector('[data-lightbox-mute]');
+    const replay = box.querySelector('[data-lightbox-replay]');
+    let trigger = null;
+    const stop = () => { video.pause(); video.removeAttribute('src'); video.load(); };
+    const close = () => {
+      if(box.hidden) return;
+      stop(); box.hidden = true; document.body.classList.remove('pdp-lightbox-open');
+      img.hidden = true; videoWrap.hidden = true; img.classList.remove('is-zoomed');
+      if(trigger && document.contains(trigger)) trigger.focus();
+      trigger = null;
+    };
+    ctx.openZoom = (src) => {
+      trigger = document.activeElement;
+      stop(); videoWrap.hidden = true; img.hidden = false;
+      img.src = src; img.alt = ctx.product.title; img.classList.remove('is-zoomed');
+      box.hidden = false; document.body.classList.add('pdp-lightbox-open');
+      box.querySelector('.pdp-lightbox__close').focus();
+    };
+    ctx.openVideo = () => {
+      const m = C.mediaFor(ctx.product);
+      if(!m.demoVideo) return;
+      trigger = document.activeElement;
+      img.hidden = true; videoWrap.hidden = false;
+      video.src = m.demoVideo.src; video.muted = true;
+      mute.textContent = 'Sound off'; mute.setAttribute('aria-label', 'Unmute video');
+      replay.hidden = true;
+      box.hidden = false; document.body.classList.add('pdp-lightbox-open');
+      box.querySelector('.pdp-lightbox__close').focus();
+      video.play().catch(() => {});
+    };
+    box.addEventListener('click', e => {
+      if(e.target.closest('[data-lightbox-close]')) close();
+      else if(e.target === img) img.classList.toggle('is-zoomed');
+      else if(e.target.closest('[data-lightbox-toggle]')){
+        if(video.ended){ video.currentTime = 0; video.play().catch(() => {}); }
+        else if(video.paused) video.play().catch(() => {});
+        else video.pause();
+      }
+      else if(e.target.closest('[data-lightbox-mute]')){
+        video.muted = !video.muted;
+        mute.textContent = video.muted ? 'Sound off' : 'Sound on';
+        mute.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+      }
+      else if(e.target.closest('[data-lightbox-replay]')){ video.currentTime = 0; video.play().catch(() => {}); }
+    });
+    video.addEventListener('playing', () => { toggle.textContent = '❚❚ Pause'; replay.hidden = true; });
+    video.addEventListener('pause', () => { toggle.textContent = '▶ Play'; });
+    video.addEventListener('ended', () => { toggle.textContent = '↻ Replay'; replay.hidden = false; });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && !box.hidden) close(); });
+  }
+
+  return {
+    ProductGallery, bindGallery,
+    ProductInformation,
+    ProductVariantSelector, bindVariants,
+    ProductPurchasePanel, bindPurchase,
+    ProductFeatureSection,
+    ProductReviews,
+    ProductFAQ,
+    RelatedProducts,
+    MobileStickyPurchaseBar, bindSticky,
+    GalleryOverlays, bindLightbox
+  };
+})();

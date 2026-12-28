@@ -54,6 +54,27 @@ const PRODUCT_MEDIA_MAP = PRODUCTS.reduce((map, p) => {
 const PRODUCT_DEMO_IDS = (typeof DEMO_VIDEOS !== 'undefined') ? Object.keys(DEMO_VIDEOS) : [];
 const PRODUCT_CURRENCIES = [...new Set(PRODUCTS.map(p => p.price.currency))];
 
+/* Verified VoltaGo MAX education content, preserved verbatim from the
+   existing PDP implementation (no new claims). Consumed by the
+   ProductFeatureSection component in the power-banks archetype. */
+const VOLTAGO_SHOWCASE = {
+  image: IMG.gallery[3],
+  alt: 'VoltaGo MAX 240W charging',
+  heading: '27,000 mAh. Up to 140W to your laptop.',
+  paragraphs:[
+    'Charge five devices at once, or give a single USB-C port up to 140W for your laptop. Qi2 magnetic wireless charging sits on the front of the power bank, with a clear LCD display for power in and out.',
+    'TSA-approved for air travel · 1.5 hours quick recharge · Emergency power station'
+  ]
+};
+const VOLTAGO_GUIDE = [
+  ['Know your ports','140W USB-C1, 45W USB-C2, 20W USB-C3 and 18W USB-A let you charge up to 5 devices at once.',IMG.voltago],
+  ['Recharge the power bank','Connect to USB-C for a 1.5-hour quick recharge. The LCD display shows charging information.',IMG.gallery[0]],
+  ['Connect your devices','Plug into a USB-C or USB-A port for up to 140W single-port or 223W multi-port output.',IMG.gallery[3]],
+  ['Use wireless charging','Align a Qi2-compatible device with the magnetic circle on the front to activate wireless charging.',IMG.gallery[2]],
+  ['Read the display','The LCD shows input and output wattage and temperature while you charge.',IMG.gallery[4]]
+];
+const PDP_PAYMENT_METHODS = ['American Express','Apple Pay','Google Pay','Klarna','Mastercard','PayPal','Shop Pay','Visa'];
+
 /* Conflicts and gaps that need explicit review decisions. Documented,
    not silently resolved — no prices, handles or specs are invented here. */
 const PRODUCT_DATA_ISSUES = [
