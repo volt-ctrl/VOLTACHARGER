@@ -84,15 +84,13 @@ const VoltaGoPage = (() => {
                   <span>Explore the technology inside VoltaGo MAX, from its Panasonic battery cells and intelligent circuitry to its Qi2 magnetic charging system.</span>
                 </div>
                 <div class="vg-exploded-controls" role="group" aria-label="Exploded-view animation controls">
-                  <button type="button" class="vg-exploded-control vg-exploded-control--primary"
-                    data-vg-exploded-start>Explore Inside</button>
-                  <button type="button" class="vg-exploded-control" data-vg-exploded-toggle hidden disabled>Pause</button>
-                  <button type="button" class="vg-exploded-control" data-vg-exploded-replay hidden disabled>Replay</button>
+                  <button type="button" class="vg-exploded-control" data-vg-exploded-toggle>Play</button>
+                  <button type="button" class="vg-exploded-control" data-vg-exploded-replay>Replay</button>
                   <button type="button" class="vg-exploded-control" data-vg-exploded-reset>Reset</button>
                   <button type="button" class="vg-exploded-control vg-exploded-control--back"
                     data-vg-exploded-close>← Back to gallery</button>
                 </div>
-                <span class="visually-hidden" data-vg-exploded-status aria-live="polite">Ready to explore the inside of VoltaGo MAX.</span>
+                <span class="visually-hidden" data-vg-exploded-status aria-live="polite">Ready to view the inside of VoltaGo MAX.</span>
               </div>
               <span class="vg-stage__sheen" aria-hidden="true"></span>
               <span class="vg-qi2-pulse" aria-hidden="true"></span>
@@ -378,7 +376,6 @@ const VoltaGoPage = (() => {
     const explodedPlaceholder = document.querySelector('[data-vg-exploded-placeholder]');
     const explodedSprite = document.querySelector('[data-vg-exploded-sprite]');
     const explodedArt = document.querySelector('[data-vg-exploded-art]');
-    const explodedStart = document.querySelector('[data-vg-exploded-start]');
     const explodedToggle = document.querySelector('[data-vg-exploded-toggle]');
     const explodedReplay = document.querySelector('[data-vg-exploded-replay]');
     const explodedReplayArt = document.querySelector('[data-vg-exploded-replay-art]');
@@ -418,20 +415,19 @@ const VoltaGoPage = (() => {
       t.setAttribute('aria-pressed', String(active));
     });
     const setExplodedControls = () => {
-      const started = explodedState !== 'idle';
-      if(explodedStart) explodedStart.hidden = started;
       if(explodedToggle){
-        explodedToggle.hidden = !started;
-        explodedToggle.disabled = !started;
-        explodedToggle.textContent = explodedState === 'playing' ? 'Pause' : 'Play';
+        explodedToggle.disabled = explodedState === 'loading';
+        explodedToggle.textContent = explodedState === 'playing' ? 'Pause'
+          : explodedState === 'loading' ? 'Loading…' : 'Play';
         explodedToggle.setAttribute('aria-label', explodedState === 'playing'
-          ? 'Pause exploded-view animation' : 'Play exploded-view animation');
+          ? 'Pause exploded-view animation' : explodedState === 'loading'
+            ? 'Exploded-view animation loading' : 'Play exploded-view animation');
       }
       if(explodedReplay){
-        explodedReplay.hidden = !started;
-        explodedReplay.disabled = !started;
+        explodedReplay.disabled = explodedState === 'loading';
       }
-      if(explodedHint) explodedHint.textContent = started ? 'Tap to replay' : 'Select Explore Inside';
+      if(explodedHint) explodedHint.textContent = explodedState === 'playing'
+        ? 'Tap to replay' : explodedState === 'loading' ? 'Loading animation…' : 'Tap to play';
       if(explodedArt) explodedArt.setAttribute('aria-label',
         explodedState === 'playing' ? 'Replay the VoltaGo MAX exploded-view animation'
           : 'Play the VoltaGo MAX exploded-view animation');
@@ -445,15 +441,19 @@ const VoltaGoPage = (() => {
       setExplodedControls();
       if(explodedStatus) explodedStatus.textContent = announce
         ? 'Animation reset. VoltaGo MAX is assembled.'
-        : 'Ready to explore the inside of VoltaGo MAX.';
+        : 'Ready to play the exploded-view animation.';
     };
     const playExploded = async () => {
       if(!explodedSprite || !explodedView || explodedView.hidden) return;
       const request = ++explodedPlayRequest;
+      explodedState = 'loading';
+      setExplodedControls();
       if(explodedStatus) explodedStatus.textContent = 'Preparing the exploded-view animation.';
       const ready = await loadExplodedFrames();
       if(request !== explodedPlayRequest || explodedView.hidden) return;
       if(!ready){
+        explodedState = 'idle';
+        setExplodedControls();
         if(explodedStatus) explodedStatus.textContent = 'The animation could not load. Please try again.';
         return;
       }
@@ -500,7 +500,7 @@ const VoltaGoPage = (() => {
         explodedView.hidden = false;
         stage?.classList.add('is-exploded-active');
         resetExploded(false);
-        loadExplodedFrames();
+        playExploded();
         return;
       }
       lastImageThumb = btn;
@@ -517,7 +517,6 @@ const VoltaGoPage = (() => {
         requestAnimationFrame(() => main.classList.remove('is-changing'));
       }, reduce ? 0 : 110);
     }));
-    explodedStart?.addEventListener('click', playExploded);
     explodedReplay?.addEventListener('click', playExploded);
     explodedReplayArt?.addEventListener('click', playExploded);
     explodedToggle?.addEventListener('click', () => {
@@ -534,14 +533,6 @@ const VoltaGoPage = (() => {
     });
     explodedReset?.addEventListener('click', () => resetExploded());
     explodedClose?.addEventListener('click', () => closeExploded());
-    explodedSprite?.addEventListener('animationend', e => {
-      if(e.target !== explodedSprite || explodedState !== 'playing') return;
-      explodedSprite.style.backgroundPosition = '100% 0';
-      explodedSprite.classList.remove('is-playing');
-      explodedState = 'complete';
-      setExplodedControls();
-      if(explodedStatus) explodedStatus.textContent = 'Exploded view complete. Internal components are visible.';
-    });
     document.querySelector('[data-vg-zoom]')?.addEventListener('click', () => ctx.openZoom && ctx.openZoom(main.src));
 
     /* Pointer-driven metallic reflection on the hero product image.

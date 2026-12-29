@@ -61,12 +61,13 @@
 .vg-exploded-sprite{display:block;justify-self:center;width:100%;height:auto;max-width:100%;
   position:relative;z-index:1;aspect-ratio:1;background-repeat:no-repeat;background-position:0 0;background-size:1200% 100%;
   filter:drop-shadow(0 10px 14px rgba(17,17,17,.08))}
-.vg-exploded-sprite.is-playing{animation:vgExplodedDisassemble 2.88s steps(11,end) forwards}
+.vg-exploded-sprite.is-playing{animation:vgExplodedDisassemble 2.88s steps(11,end) infinite}
 .vg-stage:not(.is-in-view) .vg-exploded-sprite.is-playing{animation-play-state:paused}
 .vg-exploded-sprite.is-paused{animation-play-state:paused}
 .vg-exploded-sprite.is-reduced-end{background-position:100% 0!important}
 @keyframes vgExplodedDisassemble{
   from{background-position:0 0}
+  92%{background-position:100% 0}
   to{background-position:100% 0}
 }
 .vg-exploded-art::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
@@ -87,14 +88,12 @@
   font:600 9px/1 var(--font,Montserrat,Arial,sans-serif);white-space:nowrap;cursor:pointer;
   transition:transform var(--t-fast) var(--ease),background var(--t-base) var(--ease),
     border-color var(--t-base) var(--ease),color var(--t-base) var(--ease),opacity var(--t-base) var(--ease)}
-.vg-exploded-control--primary{border-color:var(--vg-ink);background:var(--vg-ink);color:#fff}
 .vg-exploded-control--back{margin-left:auto;background:transparent}
 .vg-exploded-control:disabled{opacity:.42;cursor:not-allowed}
 .vg-exploded-control[hidden]{display:none!important}
 .vg-exploded-control:focus-visible,.vg-exploded-art:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 @media(hover:hover){
   .vg-exploded-control:not(:disabled):hover{transform:translateY(-1px);border-color:var(--vg-ink)}
-  .vg-exploded-control--primary:not(:disabled):hover{background:var(--or-deep);border-color:var(--or-deep)}
 }
 .vg-demo-strip{position:relative;display:block;width:100%;height:120px;margin-top:12px;padding:0;
   border:1px solid var(--vg-line);border-radius:var(--r-card);overflow:hidden;cursor:pointer;background:#0b0b0c}
