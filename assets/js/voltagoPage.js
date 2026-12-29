@@ -16,8 +16,10 @@ const VoltaGoPage = (() => {
       mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
       laptop:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>',
       phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+      tablet:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/>',
       console:'<rect x="2" y="7" width="20" height="10" rx="4"/><path d="M7 12h4M9 10v4M16 11h.01M18 13h.01"/>',
-      earbuds:'<circle cx="8" cy="10" r="3"/><circle cx="16" cy="10" r="3"/><path d="M8 13v7M16 13v7"/>'
+      earbuds:'<circle cx="8" cy="10" r="3"/><circle cx="16" cy="10" r="3"/><path d="M8 13v7M16 13v7"/>',
+      watch:'<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 2h6l1 4M9 22h6l1-4"/>'
     };
     return `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${paths[name] || paths.shield}</svg>`;
   };
@@ -50,12 +52,18 @@ const VoltaGoPage = (() => {
     const thumbs = [
       { src:IMG.voltago, label:'VoltaGo MAX product view' },
       { poster:'assets/video/voltago-1304418.jpg', video:true, label:'Play product demonstration' },
-      { src:C.holiday.image, label:'Holiday offer bundle' },
+      /* Offer slide: exact supplied Christmas campaign artwork, kept uncropped */
+      { src:'assets/img/campaign/voltago-christmas-1774.webp', label:'Holiday Deal Christmas campaign banner',
+        alt:'Holiday Deal: buy VoltaGo MAX, get a FREE carry case', campaign:true },
+      /* The product-bundle visual stays its own gallery image, distinct from the campaign banner */
+      { src:C.holiday.image, label:'VoltaGo MAX product bundle',
+        alt:'VoltaGo MAX with a free carry case and Volta MAX Cable' },
       { src:'assets/img/voltago/qi2-indicator.webp', label:'Qi2 magnetic charging' },
       { src:'assets/img/voltago/dark-lcd.webp', label:'Live power display' },
       { src:'assets/img/voltago/travel-pocket.webp', label:'Travel ready' }
-    ].map((t,i) => `<button type="button" class="vg-thumb${i === 0 ? ' is-active' : ''}"
+    ].map((t,i) => `<button type="button" class="vg-thumb${t.campaign ? ' vg-thumb--campaign' : ''}${i === 0 ? ' is-active' : ''}"
         data-vg-thumb="${i}" ${t.src ? `data-src="${t.src}"` : ''} ${t.video ? 'data-vg-video="true"' : ''}
+        ${t.campaign ? 'data-vg-campaign="true"' : ''} ${t.alt ? `data-alt="${t.alt}"` : ''}
         aria-pressed="${i === 0}" aria-label="${t.label}">
         <img src="${t.poster || t.src}" alt="" loading="lazy" decoding="async">
         ${t.video ? '<span class="vg-thumb__play" aria-hidden="true">▶</span>' : ''}
@@ -84,9 +92,6 @@ const VoltaGoPage = (() => {
         </div>
         <div class="vg-purchase">
           <span class="vg-badge">${C.badge}</span>
-          <div class="vg-rating-line"><span class="vg-stars" aria-label="${C.rating} out of 5 stars">${stars(C.rating)}</span>
-            <b>${C.rating} (${C.reviewCount.toLocaleString('en-US')} reviews)</b><span class="vg-sep" aria-hidden="true">|</span>
-            <span>${C.customerCount} customers</span></div>
           <h1>${C.title}</h1>
           <p class="vg-summary">${C.summary}</p>
           <div class="vg-spec-strip">${C.heroSpecs.map(([v,k]) => `<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>
@@ -116,13 +121,32 @@ const VoltaGoPage = (() => {
             <button type="button" class="vg-add" data-vg-add><span data-add-label>Add to Cart</span></button>
             <a class="vg-buy" id="p-buy-now" href="${productURL(p)}">Buy Now</a>
           </div>
+          <div class="vg-offer-assurance" aria-label="Current offer benefits">
+            <span>${C.offer.carryCase}</span><span>${C.offer.shipping}</span>
+            <span>${C.offer.guarantee}</span><span>${C.offer.warranty}</span>
+            <small class="vg-offer-assurance-note">${C.offer.completeKitWarranty}</small>
+          </div>
         </div>
       </div>
     </div>`;
 
     /* ---------- TRUST STRIP ---------- */
-    const trustHTML = `<div class="vg-trust-strip"><div class="c vg-trust-grid">${C.trust.map(([ic,title,sub]) =>
-      `<div class="vg-trust-item">${icon(ic)}<div><b>${title}</b><span>${sub}</span></div></div>`).join('')}</div></div>`;
+    const trustHTML = `<section class="vg-trust-strip" aria-label="VoltaGo MAX customer and editorial proof">
+      <div class="c">
+        <div class="vg-proof-heading"><span class="pdp-eyebrow">Proof points</span><h2>Built with a community. <em>Reviewed beyond it.</em></h2></div>
+        <div class="vg-trust-grid">
+          <div class="vg-proof-item"><b>${C.proof.crowdfunding}</b><span>raised on Kickstarter</span></div>
+          <div class="vg-proof-item"><b>${C.proof.backers}</b><span>Kickstarter backers</span></div>
+          <div class="vg-proof-item"><b>${C.proof.customers}</b><span>Volta customers</span></div>
+          <a class="vg-proof-item" href="${C.reviews.trustpilotUrl}" target="_blank" rel="noopener noreferrer">
+            <b>${C.proof.trustpilot}</b><span>Trustpilot rating ↗</span></a>
+          <a class="vg-proof-editorial" href="${C.sourceUrl}" target="_blank" rel="noopener noreferrer">
+            <img src="assets/img/voltago/notebookcheck.webp" alt="Notebookcheck" loading="lazy" decoding="async">
+            <span>${C.proof.notebookcheck}</span><small>Notebookcheck mention · via Volta offer page ↗</small></a>
+        </div>
+        <p class="vg-shipping-note">${C.offer.shippingNote} <a href="https://www.voltacharger.com/policies/shipping-policy" target="_blank" rel="noopener noreferrer">Shipping policy ↗</a></p>
+      </div>
+    </section>`;
 
     /* ---------- SECTIONS ---------- */
     const campaignHTML = `<section class="vg-campaign"><div class="c vg-campaign-grid">
@@ -136,16 +160,17 @@ const VoltaGoPage = (() => {
 
     const benefitsHTML = `<section class="pdp-section" aria-labelledby="vg-benefits-title"><div class="c">
       <div class="vg-head"><span class="pdp-eyebrow">The Advantage</span><h2 id="vg-benefits-title">Why <em>VoltaGo MAX?</em></h2></div>
-      <div class="vg-benefits-grid">${C.benefits.map(([title,text],i) => `
-        <article class="vg-benefit-card"><span class="vg-benefit-num">0${i+1}</span>
-          <h3>${title}</h3><p>${text}</p></article>`).join('')}</div>
+      <div class="vg-benefits-grid">${C.benefits.map((f,i) => `
+        <article class="vg-benefit-card vg-benefit-card--${f.layout}">
+          <span class="vg-benefit-num">0${i+1}</span><b class="vg-benefit-value">${f.value}</b>
+          <h3>${f.title}</h3><p>${f.text}</p></article>`).join('')}</div>
     </div></section>`;
 
     const performanceHTML = `<section class="pdp-section pdp-tint" aria-labelledby="vg-perf-title"><div class="c vg-perf-grid">
       <div class="vg-perf-copy"><span class="pdp-eyebrow">Real Performance</span>
         <h2 id="vg-perf-title">How much can the <em>VoltaGo MAX</em> charge?</h2>
         <p>A 27,000mAh battery keeps your essentials powered for longer — from a laptop workday to days of phone, console and earbuds use.</p>
-        <p class="meta">Published charging estimates; actual results vary by device and usage.</p></div>
+        <p class="meta">${C.estimatesNote}</p></div>
       <div class="vg-estimates">${C.estimates.map(([device,value,ic]) => `
         <div class="vg-estimate">${icon(ic)}<b>${value}</b><span>${device}</span></div>`).join('')}</div>
     </div></section>`;
@@ -153,11 +178,15 @@ const VoltaGoPage = (() => {
     const technologyHTML = `<section class="pdp-section" aria-labelledby="vg-tech-title"><div class="c">
       <div class="vg-head"><span class="pdp-eyebrow">Key Technology</span><h2 id="vg-tech-title">Engineered for <em>effortless power.</em></h2></div>
       <div class="vg-tech-grid">
-        <article class="vg-tech-lead"><div class="vg-tech-lead__media"><img src="${C.technology.lead.image}" alt="${C.technology.lead.title}" loading="lazy" decoding="async"><span class="vg-charging-current" aria-hidden="true"></span></div>
-          <div class="vg-tech-lead__copy"><h3>${C.technology.lead.title}</h3><p>${C.technology.lead.text}</p></div></article>
-        <div class="vg-tech-panels">${C.technology.panels.map(([title,text],i) => `
-          <article class="vg-tech-panel"><span class="vg-tech-num">0${i+1}</span><div><h3>${title}</h3><p>${text}</p></div></article>`).join('')}</div>
-      </div>
+         <article class="vg-tech-lead"><div class="vg-tech-lead__media"><img src="${C.technology.lead.image}" alt="${C.technology.lead.alt}" loading="lazy" decoding="async"><span class="vg-charging-current" aria-hidden="true"></span></div>
+           <div class="vg-tech-lead__copy"><h3>${C.technology.lead.title}</h3><p>${C.technology.lead.text}</p></div></article>
+         <div class="vg-tech-panels">${C.technology.panels.map(([title,text],i) => `
+           <article class="vg-tech-panel"><span class="vg-tech-num">0${i+1}</span><div><h3>${title}</h3><p>${text}</p></div></article>`).join('')}</div>
+         <div class="vg-tech-certification">
+           <img src="${C.technology.certificationsImage}" alt="${C.technology.certificationsAlt}" loading="lazy" decoding="async">
+           <p><b>Compliance marks listed by Volta</b><span>Qi2 / WPC · CE · FCC · RoHS · ISO 9001 / 14001 manufacturing standards</span></p>
+         </div>
+       </div>
     </div></section>`;
 
     const portsHTML = `<section class="pdp-section pdp-tint" aria-labelledby="vg-ports-title"><div class="c vg-ports-grid">
@@ -179,7 +208,12 @@ const VoltaGoPage = (() => {
         <thead><tr>${C.comparison.columns.map((h,i) => `<th scope="col"${i === 1 ? ' class="is-volta"' : ''}>${h}</th>`).join('')}</tr></thead>
         <tbody>${C.comparison.rows.map(([f,v,r]) =>
           `<tr><th scope="row">${f}</th><td class="is-volta">${v}</td><td>${r}</td></tr>`).join('')}</tbody>
-      </table></div>
+      </table><p class="vg-compare-source">${C.comparison.sourceNote}</p></div>
+      <div class="vg-consolidation">
+        <div><span class="pdp-eyebrow">Less to pack</span><h3>One power bank, instead of six separate charging accessories.</h3>
+          <p>These are the standalone items Volta compares on its offer page — shown here without a separate-price total.</p></div>
+        <ul>${C.comparison.accessories.map(item => `<li>${item}</li>`).join('')}</ul>
+      </div>
     </div></section>`;
 
     /* Structured specifications immediately after the comparison */
@@ -208,30 +242,12 @@ const VoltaGoPage = (() => {
         </button>`).join('')}</div>
       <div class="c vg-reviews-glass" aria-labelledby="vg-reviews-title">
         <div class="vg-reviews-head"><span class="pdp-eyebrow">Customer Reviews</span>
-          <h2 id="vg-reviews-title">Loved by <em>350,000+ users.</em></h2>
-          <p>Verified rating and real customer feedback from the Volta store.</p></div>
-        <div class="vg-reviews-stats">
-          <div class="vg-review-score"><b>${C.reviews.rating.toFixed(1)}</b>
-            <span class="vg-stars" aria-label="${C.reviews.rating} out of 5 stars">${stars(C.reviews.rating)}</span>
-            <span>${C.reviews.count.toLocaleString('en-US')} verified reviews</span></div>
-          <div class="vg-distribution">${C.reviews.distribution.map(([star,pct]) =>
-            `<div><span>${star} ★</span><div class="vg-bar"><i style="width:${typeof pct === 'number' ? pct : 1}%"></i></div><b>${typeof pct === 'number' ? pct + '%' : pct}</b></div>`).join('')}</div>
-          <figure class="vg-featured-review"><blockquote>“${C.stories.featured.quote}”</blockquote>
-            <figcaption><b>${C.stories.featured.author}</b><span>✓ ${C.stories.featured.role}</span></figcaption></figure>
-        </div>
-        <div class="tm-viewport" id="testimonial-carousel" tabindex="0"
-          aria-roledescription="carousel" aria-label="Customer testimonials">
-          <div class="tm-track" id="testimonial-track"></div>
-        </div>
-        <div class="tm-controls">
-          <button class="tm-arrow" data-dir="-1" aria-label="Previous testimonial">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="18" height="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12L19 12"/><path d="M11 6C11 6 5 10.42 5 12C5 13.58 11 18 11 18"/></svg>
-          </button>
-          <div class="tm-dots" id="testimonial-dots" role="group" aria-label="Choose testimonial"></div>
-          <button class="tm-arrow" data-dir="1" aria-label="Next testimonial">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="18" height="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 12L5 12"/><path d="M13 6l6 6-6 6"/></svg>
-          </button>
-        </div>
+          <h2 id="vg-reviews-title">Customer words. <em>Product-specific proof.</em></h2>
+          <p>Verified VoltaGo MAX buyer comments, as published on Volta’s offer page.</p></div>
+        <div class="vg-verified-quotes">${C.stories.reviews.map(r => `
+          <figure><blockquote>“${r.quote}”</blockquote>
+            <figcaption><b>${r.author}</b><span>✓ ${r.role}</span></figcaption></figure>`).join('')}</div>
+        <a class="vg-source-link" href="${C.sourceUrl}" target="_blank" rel="noopener noreferrer">Buyer comments shown on Volta’s official offer page ↗</a>
       </div>
     </section>`;
 
@@ -261,7 +277,8 @@ const VoltaGoPage = (() => {
         aria-label="Play ${C.expertVideos.featured.title} by ${C.expertVideos.featured.reviewer}">
         <img src="${C.expertVideos.featured.poster}" alt="${C.expertVideos.featured.title}" loading="lazy" decoding="async">
         <span class="vg-video-scrim" aria-hidden="true"></span><span class="vg-video-play" aria-hidden="true">▶</span>
-        <span class="vg-video-copy"><b>${C.expertVideos.featured.title}</b><span>${C.expertVideos.featured.reviewer} · Video review</span></span>
+          <span class="vg-video-copy"><b>${C.expertVideos.featured.title}</b>
+            <span>“${C.expertVideos.featured.quote}”</span><span>${C.expertVideos.featured.reviewer} · Video review</span></span>
       </button>
     </div></section>`;
 
@@ -270,9 +287,11 @@ const VoltaGoPage = (() => {
         <div class="vg-details-accordion">
           ${faqHTML([
             { q:'Why VoltaGo MAX?', a:C.heroFeatures.join('. ') + '.', source:C.source },
-            { q:"What's in the Box?", a:state.selectedBundle ? state.selectedBundle.contents + '. Every bundle includes a free carry-on case.' : 'VoltaGo MAX and carry-on case.', source:C.source },
+            { q:"What's in the Box?", a:state.selectedBundle ? state.selectedBundle.contents + '.' : 'VoltaGo MAX and free protective carry case.', source:C.source },
             { q:'Materials and Construction', a:C.details.materials, source:C.source },
-            { q:'Safety & Certifications', a:'TSA-approved 99Wh carry-on capacity, Qi2-certified 15W magnetic pad, overcharge protection, temperature regulation and short-circuit protection.', source:C.source },
+            { q:'Safety & Certifications', a:'Volta states the 99Wh capacity is suitable for TSA/FAA carry-on travel and lists Qi2/WPC, CE, FCC and RoHS for the product, along with ISO 9001/14001 manufacturing standards. Built-in protection includes thermal management, overcharge and short-circuit protection.', source:C.source },
+            { q:'Shipping & customs', a:C.offer.shippingNote, source:C.source },
+            { q:'Warranty coverage', a:`${C.offer.warranty} ${C.offer.completeKitWarranty}`, source:C.source },
             { q:'Directions for Use', a:'Plug into a USB-C charger for a 1.5-hour quick recharge. Connect devices to USB-C1/C2/C3, USB-A or place a Qi2-compatible device on the magnetic pad. Pass-through charging is supported.', source:C.source },
             { q:'Benefits', a:'140W USB-C PD 3.1 laptop charging, 223W combined output, 15W Qi2 magnetic wireless charging, charge up to 5 devices at once, live LCD power display.', source:C.source }
           ])}
@@ -327,9 +346,11 @@ const VoltaGoPage = (() => {
       if(btn.dataset.vgVideo){ ctx.openVideo && ctx.openVideo(); return; }
       thumbs.forEach(t => { const active = t === btn; t.classList.toggle('is-active', active); t.setAttribute('aria-pressed', String(active)); });
       main.classList.add('is-changing');
+      const isCampaign = btn.dataset.vgCampaign === 'true';
       setTimeout(() => {
         main.src = btn.dataset.src;
-        main.alt = p.title;
+        main.alt = btn.dataset.alt || p.title;
+        main.classList.toggle('is-campaign', isCampaign);
         requestAnimationFrame(() => main.classList.remove('is-changing'));
       }, reduce ? 0 : 110);
     }));

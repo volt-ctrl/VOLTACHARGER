@@ -330,6 +330,7 @@ const HOLIDAY_BUNDLES = {
 const HERO_PRODUCTS = [
   {
     id:'voltago', category:'Power Bank',
+    url:'product.html?id=voltago',
     headline:'VoltaGo MAX — 27,000 mAh',
     description:'High-capacity, airline-safe power with a clear LCD display, 140W USB-C laptop speed and Qi2 magnetic wireless charging.',
     specs:[['27,000mAh','Capacity'],['140W','USB-C laptop speed'],['5 devices','Charge at once']],
@@ -415,8 +416,8 @@ const VOLTAGO_FAQS = [
   },
   {
     q:'What comes with each package?',
-    a:'Every package includes 1 free carry-on case. The Solo includes the VoltaGo MAX; the Travel Pack adds the Volta MAX Cable; the Power Bundle adds the 140W Giga GaN Charger and Volta MAX Cable.',
-    source:'Live PDP'
+    a:'Volta’s current offer states that every order includes a free protective carry case. The bundle contents shown above are listed on this product page.',
+    source:'Official VoltaGo MAX offer page'
   },
   {
     q:'How long does charging take?',
@@ -425,13 +426,13 @@ const VOLTAGO_FAQS = [
   },
   {
     q:'What are the available delivery options?',
-    a:'Volta ships to 150 countries. Free shipping applies to Volta MAX orders; the Travel Pack and Power Bundle include expedited free shipping.',
-    source:'DS 2.0 + live PDP'
+    a:'The current offer includes free tracked shipping. Volta lists local shipping with no customs for the US, UK, EU, Australia and Canada. For other destinations, check shipping and customs terms at checkout.',
+    source:'Official VoltaGo MAX offer page'
   },
   {
     q:'What is the return or warranty policy?',
-    a:'You have 30 days to return your order. Detailed warranty terms are confirmed on the live Volta product page.',
-    source:'Live PDP'
+    a:'The current offer states a 30-day money-back guarantee and a 12-month limited warranty. Volta lists an 18-month warranty specifically for the Complete Travel Kit; check the current offer terms for eligibility.',
+    source:'Official VoltaGo MAX offer page'
   },
   {
     q:'Does it support pass-through charging?',
@@ -445,8 +446,8 @@ const VOLTAGO_FAQS = [
   },
   {
     q:'Does the VoltaGo Max come with a warranty?',
-    a:'Yes, the VoltaGo Max includes a 18-month limited warranty covering manufacturing defects.',
-    source:'Live PDP'
+    a:'The current offer lists a 12-month limited warranty. Volta lists 18 months specifically for the Complete Travel Kit; the product-page bundles should not be assumed to be that kit.',
+    source:'Official VoltaGo MAX offer page'
   }
 ];
 

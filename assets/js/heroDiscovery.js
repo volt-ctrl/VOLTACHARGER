@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <span class="hd-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>${s.category}</span>
       <h1 class="hd-title">${s.headline}</h1>
       <p class="hd-desc">${s.description}</p>
-      <a class="hd-cta" href="${productURL(s.product)}">Shop now
+      <a class="hd-cta" href="${s.url || productURL(s.product)}">Shop now
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
       </a>`;
   }
