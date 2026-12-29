@@ -74,6 +74,7 @@ const VoltaGoPage = (() => {
               </button>
             </div>
             <button type="button" class="vg-demo-strip" data-vg-demo aria-label="Open full product demonstration video">
+              <img class="vg-demo-poster-bg" src="${C.demoVideo.poster}" alt="" aria-hidden="true" loading="lazy">
               <video class="vg-demo-video" data-vg-preview muted loop playsinline preload="metadata"
                 poster="${C.demoVideo.poster}" src="${C.demoVideo.src}" aria-hidden="true" tabindex="-1"></video>
               <span class="vg-demo-strip__scrim" aria-hidden="true"></span>
@@ -96,8 +97,8 @@ const VoltaGoPage = (() => {
           <div class="vg-bundles" role="radiogroup" aria-label="Choose your bundle">${C.bundles.map((b,i) => `
             <div class="vg-bundle${b.recommended ? ' is-recommended' : ''}${i === 0 ? ' is-selected' : ''}"
               role="radio" tabindex="${i === 0 ? 0 : -1}" aria-checked="${i === 0}" data-vg-bundle="${b.id}">
-              <div class="vg-bundle__head"><b>${b.name}</b>
-                ${b.badge ? `<span class="vg-bundle__tag">${b.badge}</span>` : ''}
+              <div class="vg-bundle__head"><div class="vg-bundle__title"><b>${b.name}</b>
+                ${b.badge ? `<span class="vg-bundle__tag">${b.badge}</span>` : ''}</div>
                 <span class="vg-bundle__check" aria-hidden="true"></span></div>
               <p class="vg-bundle__contents">${b.contents}</p>
               <div class="vg-bundle__price"><b>${money({ amount:b.price, currency:C.pricing.currency })}</b>
@@ -152,7 +153,7 @@ const VoltaGoPage = (() => {
     const technologyHTML = `<section class="pdp-section" aria-labelledby="vg-tech-title"><div class="c">
       <div class="vg-head"><span class="pdp-eyebrow">Key Technology</span><h2 id="vg-tech-title">Engineered for <em>effortless power.</em></h2></div>
       <div class="vg-tech-grid">
-        <article class="vg-tech-lead"><div class="vg-tech-lead__media"><img src="${C.technology.lead.image}" alt="${C.technology.lead.title}" loading="lazy" decoding="async"></div>
+        <article class="vg-tech-lead"><div class="vg-tech-lead__media"><img src="${C.technology.lead.image}" alt="${C.technology.lead.title}" loading="lazy" decoding="async"><span class="vg-charging-current" aria-hidden="true"></span></div>
           <div class="vg-tech-lead__copy"><h3>${C.technology.lead.title}</h3><p>${C.technology.lead.text}</p></div></article>
         <div class="vg-tech-panels">${C.technology.panels.map(([title,text],i) => `
           <article class="vg-tech-panel"><span class="vg-tech-num">0${i+1}</span><div><h3>${title}</h3><p>${text}</p></div></article>`).join('')}</div>
@@ -205,8 +206,6 @@ const VoltaGoPage = (() => {
           <span class="vg-feedback-play" aria-hidden="true">▶</span>
           <span class="vg-feedback-label">${f.label}</span>
         </button>`).join('')}</div>
-      <div class="c vg-feedback-note">Placeholder portraits are illustrative Unsplash photographs, not Volta customers or verified buyers.
-        <a href="${C.realCustomerVideoUrl}" target="_blank" rel="noopener noreferrer">See a real customer video review on voltacharger.com ↗</a></div>
       <div class="c vg-reviews-glass" aria-labelledby="vg-reviews-title">
         <div class="vg-reviews-head"><span class="pdp-eyebrow">Customer Reviews</span>
           <h2 id="vg-reviews-title">Loved by <em>350,000+ users.</em></h2>
@@ -299,17 +298,15 @@ const VoltaGoPage = (() => {
     heroHost.outerHTML = heroHTML;
     const existingCrumb = document.querySelector('.vg-hero')?.previousElementSibling;
     if(existingCrumb && existingCrumb.classList.contains('crumb')) existingCrumb.remove();
-    host.innerHTML = [trustHTML, campaignHTML, benefitsHTML, performanceHTML, technologyHTML,
-      portsHTML, comparisonHTML, specsHTML, guideHTML, expertHTML, customersHTML, detailsHTML, faqHTMLBlock].join('');
+    const blocks = [trustHTML, campaignHTML, benefitsHTML, performanceHTML,
+      '<div class="e-current vg-current" aria-hidden="true"></div>',
+      technologyHTML, portsHTML, comparisonHTML, specsHTML, guideHTML, expertHTML,
+      customersHTML, detailsHTML, faqHTMLBlock];
+    host.innerHTML = blocks.map(h => h.startsWith('<section')
+      ? h.replace('<section ', '<section data-pdp-reveal ') : h).join('');
 
     const closing = document.getElementById('pdp-closing');
-    closing.innerHTML = `<div class="vg-holiday"><img src="${C.holiday.image}" alt="${C.holiday.alt}" loading="lazy" decoding="async">
-      <div><span>${C.holiday.eyebrow}</span><h2>${C.holiday.heading}</h2></div>
-      <a class="vg-holiday-cta" href="${C.holiday.url}" target="_blank" rel="noopener noreferrer">${C.holiday.cta} →</a></div>
-      <div class="vg-newsletter"><div>${icon('mail')}<div><h2>${C.newsletter.heading}</h2><p>${C.newsletter.text}</p></div></div>
-      <form data-vg-newsletter novalidate><label class="visually-hidden" for="vg-nl-email">E-mail</label>
-        <input id="vg-nl-email" type="email" placeholder="Enter your email" required>
-        <button type="submit">Subscribe →</button><span class="vg-nl-msg" role="status" aria-live="polite"></span></form></div>`;
+    closing.innerHTML = `<div class="c">${VoltaComponents.campaignBanner('product')}</div>`;
 
     /* Remove the static testimonial/FAQ markup so testimonials.js binds to the
        single carousel instance inside the charcoal glass reviews band. */
@@ -406,12 +403,48 @@ const VoltaGoPage = (() => {
       addBtn.addEventListener('click', () => ctx.addToCart());
     }
 
-    const form = document.querySelector('[data-vg-newsletter]');
-    if(form) form.addEventListener('submit', e => {
-      e.preventDefault();
-      const input = form.querySelector('input'), msg = form.querySelector('.vg-nl-msg');
-      msg.textContent = input.checkValidity() ? 'Thanks for subscribing.' : 'Please enter a valid e-mail address.';
-    });
+    /* Align Watch Product Demo frame vertically with the bundle selection area */
+    const demoStrip = document.querySelector('[data-vg-demo]');
+    const bundlesBlock = document.querySelector('.vg-bundles');
+    const stage = document.querySelector('.vg-stage');
+    const alignDemoWithBundles = () => {
+      if(!demoStrip || !bundlesBlock || !stage) return;
+      if(window.innerWidth <= 1023){
+        demoStrip.style.removeProperty('height');
+        demoStrip.style.removeProperty('margin-top');
+        return;
+      }
+      const b = bundlesBlock.getBoundingClientRect();
+      const t = stage.getBoundingClientRect();
+      demoStrip.style.height = Math.round(b.height) + 'px';
+      demoStrip.style.marginTop = Math.max(12, Math.round(b.top - t.bottom)) + 'px';
+    };
+    alignDemoWithBundles();
+    requestAnimationFrame(() => requestAnimationFrame(alignDemoWithBundles));
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(alignDemoWithBundles);
+    if('ResizeObserver' in window){
+      const purchase = document.querySelector('.vg-purchase');
+      if(purchase) new ResizeObserver(alignDemoWithBundles).observe(purchase);
+      if(bundlesBlock) new ResizeObserver(alignDemoWithBundles).observe(bundlesBlock);
+    }
+    window.addEventListener('resize', alignDemoWithBundles);
+    window.addEventListener('load', alignDemoWithBundles);
+
+    /* Gentle viewport reveals mirroring the homepage motion language */
+    const revealTargets = document.querySelectorAll('[data-pdp-reveal]');
+    if(reduce || !('IntersectionObserver' in window)){
+      revealTargets.forEach(el => el.classList.add('is-visible'));
+    } else {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold:0.08, rootMargin:'0px 0px -24px 0px' });
+      revealTargets.forEach(el => revealObserver.observe(el));
+    }
   }
 
   return { init };

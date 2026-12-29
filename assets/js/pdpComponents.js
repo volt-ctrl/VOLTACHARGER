@@ -341,11 +341,20 @@ const PDPComponents = (() => {
         <button type="button" class="pdp-lightbox__close" data-lightbox-close aria-label="Close viewer">×</button>
         <img data-lightbox-img alt="" hidden>
         <div class="pdp-lightbox__video" data-lightbox-video hidden>
-          <video id="pdp-lightbox-video" playsinline muted controls preload="none" aria-label="Product demonstration"></video>
+          <div class="pdp-lightbox__frame" data-lightbox-frame>
+            <video id="pdp-lightbox-video" playsinline muted preload="none" aria-label="Product demonstration"></video>
+            <div class="pdp-lightbox__loading" data-lightbox-loading role="status" aria-live="polite">Loading video…</div>
+            <div class="pdp-lightbox__error" data-lightbox-error hidden role="alert"><p>This video could not be loaded.</p>
+              <button type="button" class="pdp-lightbox__btn" data-lightbox-retry>Try again</button></div>
+            <button type="button" class="pdp-lightbox__replay" data-lightbox-replay hidden>↻ Replay</button>
+          </div>
           <div class="pdp-lightbox__controls">
-            <button type="button" class="pdp-lightbox__btn" data-lightbox-toggle aria-label="Pause video">❚❚ Pause</button>
+            <button type="button" class="pdp-lightbox__btn" data-lightbox-toggle aria-label="Pause video">❚❚</button>
             <button type="button" class="pdp-lightbox__btn" data-lightbox-mute aria-label="Unmute video">Sound off</button>
-            <button type="button" class="pdp-lightbox__btn" data-lightbox-replay hidden>↻ Replay</button>
+            <input type="range" class="pdp-lightbox__seek" data-lightbox-seek min="0" max="100" step="0.1" value="0" aria-label="Seek video">
+            <span class="pdp-lightbox__time" data-lightbox-time>0:00 / 0:00</span>
+            <input type="range" class="pdp-lightbox__volume" data-lightbox-volume min="0" max="1" step="0.05" value="1" aria-label="Volume">
+            <button type="button" class="pdp-lightbox__btn" data-lightbox-fullscreen aria-label="Enter fullscreen">⛶</button>
           </div>
         </div>
       </div>
@@ -356,12 +365,34 @@ const PDPComponents = (() => {
     if(!box) return;
     const img = box.querySelector('[data-lightbox-img]');
     const videoWrap = box.querySelector('[data-lightbox-video]');
+    const frame = box.querySelector('[data-lightbox-frame]');
     const video = box.querySelector('#pdp-lightbox-video');
     const toggle = box.querySelector('[data-lightbox-toggle]');
     const mute = box.querySelector('[data-lightbox-mute]');
+    const seek = box.querySelector('[data-lightbox-seek]');
+    const volume = box.querySelector('[data-lightbox-volume]');
+    const timeEl = box.querySelector('[data-lightbox-time]');
+    const fullscreen = box.querySelector('[data-lightbox-fullscreen]');
+    const loading = box.querySelector('[data-lightbox-loading]');
+    const errorBox = box.querySelector('[data-lightbox-error]');
     const replay = box.querySelector('[data-lightbox-replay]');
     let trigger = null;
-    const stop = () => { video.pause(); video.removeAttribute('src'); video.load(); };
+    let seeking = false;
+    const fmt = s => {
+      if(!isFinite(s)) return '0:00';
+      const m = Math.floor(s / 60), r = Math.floor(s % 60);
+      return m + ':' + String(r).padStart(2,'0');
+    };
+    const stop = () => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      loading.hidden = false;
+      errorBox.hidden = true;
+      replay.hidden = true;
+      seek.value = 0;
+      timeEl.textContent = '0:00 / 0:00';
+    };
     const close = () => {
       if(box.hidden) return;
       stop(); box.hidden = true; document.body.classList.remove('pdp-lightbox-open');
@@ -380,16 +411,19 @@ const PDPComponents = (() => {
     ctx.openMedia = (media) => {
       if(!media || !media.src) return;
       if(ctx.onModalOpen) ctx.onModalOpen();
+      /* Only one video plays at a time */
+      document.querySelectorAll('video').forEach(v => { if(v !== video && !v.paused) v.pause(); });
       trigger = document.activeElement;
       img.hidden = true; videoWrap.hidden = false;
       video.poster = media.poster || '';
       video.setAttribute('aria-label', media.title || ctx.product.title + ' video');
-      video.src = media.src; video.muted = true;
+      video.src = media.src; video.muted = true; video.volume = 1;
+      volume.value = '1';
       mute.textContent = 'Sound off'; mute.setAttribute('aria-label', 'Unmute video');
-      replay.hidden = true;
+      loading.hidden = false; errorBox.hidden = true; replay.hidden = true;
       box.hidden = false; document.body.classList.add('pdp-lightbox-open');
       box.querySelector('.pdp-lightbox__close').focus();
-      video.play().catch(() => {});
+      video.play().catch(() => { toggle.textContent = '▶ Play'; });
     };
     ctx.openVideo = () => {
       const m = C.mediaFor(ctx.product);
@@ -405,15 +439,55 @@ const PDPComponents = (() => {
       }
       else if(e.target.closest('[data-lightbox-mute]')){
         video.muted = !video.muted;
+        if(!video.muted && video.volume === 0){ video.volume = 1; volume.value = '1'; }
         mute.textContent = video.muted ? 'Sound off' : 'Sound on';
         mute.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
       }
+      else if(e.target.closest('[data-lightbox-retry]')) ctx.openMedia({ src:video.getAttribute('data-retry-src') || video.src, poster:video.poster });
       else if(e.target.closest('[data-lightbox-replay]')){ video.currentTime = 0; video.play().catch(() => {}); }
+      else if(e.target.closest('[data-lightbox-fullscreen]')){
+        if(document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        else if(frame.requestFullscreen) frame.requestFullscreen().catch(() => {});
+      }
     });
-    video.addEventListener('playing', () => { toggle.textContent = '❚❚ Pause'; replay.hidden = true; });
-    video.addEventListener('pause', () => { toggle.textContent = '▶ Play'; });
-    video.addEventListener('ended', () => { toggle.textContent = '↻ Replay'; replay.hidden = false; });
-    document.addEventListener('keydown', e => { if(e.key === 'Escape' && !box.hidden) close(); });
+    seek.addEventListener('input', () => {
+      if(video.duration){
+        seeking = true;
+        video.currentTime = (Number(seek.value) / 100) * video.duration;
+      }
+    });
+    seek.addEventListener('change', () => { seeking = false; });
+    video.addEventListener('seeked', () => { seeking = false; });
+    box.addEventListener('input', e => {
+      if(e.target === volume){
+        video.volume = Number(volume.value);
+        video.muted = video.volume === 0;
+        mute.textContent = video.muted ? 'Sound off' : 'Sound on';
+        mute.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+      }
+    });
+    video.addEventListener('loadedmetadata', () => {
+      loading.hidden = true;
+      timeEl.textContent = fmt(0) + ' / ' + fmt(video.duration);
+    });
+    video.addEventListener('canplay', () => { loading.hidden = true; errorBox.hidden = true; });
+    video.addEventListener('timeupdate', () => {
+      if(!seeking && video.duration) seek.value = String((video.currentTime / video.duration) * 100);
+      timeEl.textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration);
+    });
+    video.addEventListener('playing', () => { toggle.textContent = '❚❚'; replay.hidden = true; });
+    video.addEventListener('pause', () => { toggle.textContent = '▶'; });
+    video.addEventListener('ended', () => { toggle.textContent = '↻'; replay.hidden = false; });
+    video.addEventListener('error', () => {
+      if(box.hidden || !video.getAttribute('src')) return;
+      loading.hidden = true; errorBox.hidden = false; toggle.textContent = '▶';
+    });
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape' && !box.hidden) close();
+      if(!box.hidden && e.key === ' ' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT'){
+        e.preventDefault(); toggle.click();
+      }
+    });
   }
 
   /* ---------- PDF-aligned reusable editorial components ---------- */

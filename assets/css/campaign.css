@@ -1,0 +1,12 @@
+/* ============================================================
+   VOLTA — shared Christmas campaign artwork placement
+   Reuses the exact supplied artwork on the homepage top ad and
+   the VoltaGo MAX bottom campaign banner. No CTA is added to
+   the artwork itself; it scales proportionally without cropping.
+   ============================================================ */
+.xmas-campaign{width:100%;background:#FBF1E6;overflow:hidden}
+.xmas-campaign picture,.xmas-campaign img{display:block;width:100%;height:auto}
+.xmas-campaign img{object-fit:contain}
+.xmas-campaign--ad{border-bottom:1px solid rgba(17,17,17,.08)}
+.xmas-campaign--product{max-width:1440px;margin:0 auto clamp(24px,3vw,44px);
+  border-radius:var(--r-sheet,32px);box-shadow:0 18px 48px rgba(17,17,17,.08)}

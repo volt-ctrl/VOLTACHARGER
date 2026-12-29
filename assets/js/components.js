@@ -111,8 +111,21 @@ const VoltaComponents = (() => {
     };
   }
 
+  /* Shared Christmas campaign artwork — used on the homepage ad and the
+     VoltaGo MAX bottom banner. Exact supplied creative, no overlaid CTA. */
+  function campaignBanner(variant){
+    return `<div class="xmas-campaign xmas-campaign--${variant || 'ad'}"
+      role="img" aria-label="Holiday Deal: Buy VoltaGo MAX and get a free carry case">
+      <picture>
+        <source media="(max-width:700px)" srcset="assets/img/campaign/voltago-christmas-1000.webp">
+        <img src="assets/img/campaign/voltago-christmas-1774.webp" width="1774" height="887"
+          alt="Volta Holiday Deal: Buy VoltaGo MAX, get a free carry case" loading="lazy" decoding="async">
+      </picture>
+    </div>`;
+  }
+
   return {
-    currencyOf, price, priceHTML, discountPercent, ratingHTML, tagHTML,
+    currencyOf, price, priceHTML, discountPercent, ratingHTML, tagHTML, campaignBanner,
     gallery, optionsSummary, specsRows, boxContents, faqItems,
     relatedProducts, purchaseOptions, mediaFor
   };
