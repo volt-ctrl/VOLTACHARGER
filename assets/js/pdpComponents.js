@@ -16,6 +16,13 @@ const PDPComponents = (() => {
   function ProductGallery(ctx){
     const p = ctx.product, m = C.mediaFor(p);
     const images = (ctx.gallery && ctx.gallery.length) ? ctx.gallery : m.gallery;
+    const o = ctx.galleryOverlay;
+    const overlay = (o && o.benefits && o.benefits.length)
+      ? `<div class="pdp-gallery-overlay" aria-hidden="true">` + o.benefits.map(([v,k]) =>
+          `<div><b>${v}</b><span>${k}</span></div>`).join('') + '</div>' : '';
+    const action = (o && o.action)
+      ? `<button type="button" class="pdp-gallery-action" data-gallery-action="${o.action.type}"
+          ${o.action.target ? `data-target="${o.action.target}"` : ''}>${o.action.label}</button>` : '';
     const thumbs = images.map((src, i) => `
       <button type="button" class="pdp-thumb${i === 0 ? ' is-active' : ''}" data-gallery-image="${i}"
         aria-pressed="${i === 0}" aria-label="View image ${i + 1} of ${images.length}">
@@ -30,9 +37,11 @@ const PDPComponents = (() => {
     return `<section class="pdp-gallery-col" aria-label="Product gallery">
       <div class="pdp-stage" data-gallery-stage>
         <img class="pdp-stage__img" data-gallery-main src="${images[0]}" alt="${p.title}" width="1200" height="1200" decoding="async">
+        ${overlay}
         <button type="button" class="pdp-zoom-btn" data-gallery-zoom aria-label="Zoom image for ${p.title}">${zoomSVG}</button>
       </div>
       <div class="pdp-thumbs" role="group" aria-label="Product images">${thumbs}${videoThumb}</div>
+      ${action}
     </section>`;
   }
   function bindGallery(root, ctx){
@@ -400,6 +409,135 @@ const PDPComponents = (() => {
     document.addEventListener('keydown', e => { if(e.key === 'Escape' && !box.hidden) close(); });
   }
 
+  /* ---------- PDF-aligned reusable editorial components ---------- */
+  /* Gallery overlay and secondary action are rendered inside ProductGallery. */
+  function ProductGalleryOverlay(){ return ''; }
+  function bindGalleryOverlay(root, ctx){
+    const btn = root.querySelector('[data-gallery-action]');
+    if(!btn) return;
+    btn.addEventListener('click', () => {
+      if(btn.dataset.galleryAction === 'video' && ctx.openVideo) ctx.openVideo();
+      else if(btn.dataset.target){
+        const el = document.querySelector(btn.dataset.target);
+        if(el) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }
+    });
+  }
+  function ProductFeatureChecklist(ctx, data){
+    if(!data || !data.whyPoints) return '';
+    return `<div class="pdp-why-grid">` + data.whyPoints.map(([title,text]) =>
+      `<article class="pdp-why-item"><h3>${title}</h3><p>${text}</p></article>`).join('') + '</div>' +
+      (data.inlineFaq && data.inlineFaq.length ? `<div class="pdp-why-faq">${faqHTML(data.inlineFaq)}</div>` : '');
+  }
+  function ProductPromoBand(ctx, data){
+    if(!data) return '';
+    return `<div class="pdp-promo-band"><div><span class="pdp-promo-kicker">${data.eyebrow}</span>
+      <h2>${data.heading}</h2><p>${data.text}</p></div>
+      <a class="pdp-promo-cta" href="${data.target}">${data.cta} <span aria-hidden="true">→</span></a></div>`;
+  }
+  function ProductStatSplit(ctx, data){
+    if(!data) return '';
+    return `<div class="pdp-stat-split">
+      <div class="pdp-stat-split__copy"><span class="pdp-eyebrow">${data.eyebrow}</span>
+        <h2>${data.heading}</h2><p>${data.text}</p>
+        <div class="pdp-big-stats">${data.stats.map(([v,k]) =>
+          `<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>
+        <a class="pdp-inline-cta" href="${data.target}">${data.cta} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="pdp-stat-split__media"><img src="${data.image}" alt="${data.alt || ''}" loading="lazy" decoding="async"></div>
+    </div>`;
+  }
+  function ProductStatBand(ctx, data){
+    if(!data) return '';
+    return `<div class="pdp-stat-band"><div class="pdp-stat-band__grid">${data.stats.map(([v,k]) =>
+      `<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>
+      ${data.checks && data.checks.length ? `<ul class="pdp-stat-checks">${data.checks.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
+    </div>`;
+  }
+  function ProductTabsAndVideo(ctx, data){
+    if(!data || !data.tabs) return '';
+    const story = (ctx.productData && ctx.productData.story) || [];
+    const demo = C.mediaFor(ctx.product).demoVideo;
+    return `<div class="pdp-tabs" data-pdp-tabs>
+      <div class="pdp-tabs__bar" role="tablist" aria-label="Product highlights">${data.tabs.map(([label,i],k) =>
+        `<button type="button" role="tab" class="pdp-tab${k === 0 ? ' is-active' : ''}"
+          data-tab="${k}" aria-selected="${k === 0}" aria-controls="pdp-tab-panel">${label}</button>`).join('')}</div>
+      <div class="pdp-tabs__panel" id="pdp-tab-panel" role="tabpanel">${story[0] ? `
+        <div class="pdp-tab-media"><img src="${story[0].image}" alt="${story[0].alt || story[0].title}" loading="lazy" decoding="async"></div>
+        <div class="pdp-tab-copy"><h3>${story[0].title}</h3><p>${story[0].text}</p></div>` : ''}</div>
+      ${demo ? `<button type="button" class="pdp-video-card" data-open-demo aria-label="Play product demonstration for ${ctx.product.title}">
+        <img src="${demo.poster}" alt="" loading="lazy" decoding="async">
+        <span class="pdp-video-card__scrim" aria-hidden="true"></span>
+        <span class="pdp-video-card__label">Official product video</span>
+        <span class="pdp-video-card__play" aria-hidden="true">${playSVG}</span>
+      </button>` : ''}
+    </div>`;
+  }
+  function bindTabsAndVideo(root, ctx){
+    const wrap = root.querySelector('[data-pdp-tabs]');
+    if(!wrap) return;
+    const story = (ctx.productData && ctx.productData.story) || [];
+    const tabs = [...wrap.querySelectorAll('[data-tab]')];
+    const panel = wrap.querySelector('#pdp-tab-panel');
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      const idx = Number(tab.dataset.tab);
+      const item = story[ctx.tabMap ? ctx.tabMap[idx] : idx];
+      if(!item) return;
+      tabs.forEach(t => { const active = t === tab; t.classList.toggle('is-active', active); t.setAttribute('aria-selected', String(active)); });
+      panel.innerHTML = `<div class="pdp-tab-media"><img src="${item.image}" alt="${item.alt || item.title}" loading="lazy" decoding="async"></div>
+        <div class="pdp-tab-copy"><h3>${item.title}</h3><p>${item.text}</p></div>`;
+    }));
+    const vid = wrap.querySelector('[data-open-demo]');
+    if(vid) vid.addEventListener('click', () => ctx.openVideo && ctx.openVideo());
+  }
+  function ProductEditorialBanner(ctx, data){
+    if(!data) return '';
+    return `<div class="pdp-editorial-banner">
+      <div class="pdp-editorial-banner__copy"><span class="pdp-eyebrow">${data.eyebrow}</span>
+        <h2>${data.heading}</h2><p>${data.text}</p>
+        <a class="pdp-promo-cta" href="${data.target}">${data.cta} <span aria-hidden="true">→</span></a></div>
+      <div class="pdp-editorial-banner__media"><img src="${data.image}" alt="${data.alt || ''}" loading="lazy" decoding="async"></div>
+    </div>`;
+  }
+  function ProductBackerQuote(ctx, data){
+    if(!data) return '';
+    return `<div class="pdp-backer-quote">
+      <div class="pdp-backer-quote__media"><img src="${data.image}" alt="${data.alt || ''}" loading="lazy" decoding="async"></div>
+      <div class="pdp-backer-quote__copy"><span class="pdp-eyebrow">${data.eyebrow}</span>
+        <div class="pdp-backer-stat"><b>${data.stat}</b><span>${data.statLabel}</span></div>
+        <blockquote>“${data.quote}”</blockquote>
+        <p class="meta">Source: ${data.attribution}</p>
+      </div>
+    </div>`;
+  }
+  function ProductTwoColumnFAQ(ctx, items){
+    if(!items || !items.length) return '';
+    return `<div class="pdp-faq-two"><div class="pdp-faq-two__head"><span class="pdp-eyebrow">Good to know</span>
+      <h2>Any last <em>questions?</em></h2></div>
+      <div class="pdp-faq-two__list">${faqHTML(items)}</div></div>`;
+  }
+  function ProductDetailedReviews(ctx, data){
+    const p = ctx.product;
+    const reviewCards = (data && data.reviews) ? data.reviews : [];
+    return `<div class="pdp-detailed-reviews">
+      <div class="pdp-detailed-reviews__head"><span class="pdp-eyebrow">Real experiences</span>
+        <h2>Verified customer <em>reviews.</em></h2></div>
+      ${p.rating ? `<div class="pdp-rating-summary"><b>${p.rating.toFixed(1)}</b>
+        <div>${stars(p.rating)}<span>${p.reviews ? p.reviews + ' verified reviews' : 'Verified rating'}</span></div></div>` : ''}
+      ${reviewCards.length ? `<div class="pdp-review-list">` + reviewCards.map(r => `
+        <article class="pdp-review-card">
+          <div class="pdp-review-card__top"><span class="pdp-review-avatar" aria-hidden="true">${r.name.split(' ').map(x => x[0]).slice(0,2).join('')}</span>
+            <div><b>${r.name}</b><span class="pdp-review-verified">Verified store review · Volta MAX Cable</span></div>
+            <span class="pdp-review-stars" aria-label="${r.rating} out of 5 stars">${stars(r.rating)}</span>
+          </div>
+          <h3>${r.text}</h3>
+          <p class="meta">${r.date}</p>
+        </article>`).join('') + '</div>' : ''}
+      <a class="pdp-inline-cta" href="${(data && data.moreUrl) || STORE + '/pages/happy-customers'}" target="_blank" rel="noopener noreferrer">
+        Read more verified reviews on voltacharger.com <span aria-hidden="true">↗</span></a>
+    </div>`;
+  }
+
   return {
     ProductGallery, bindGallery,
     ProductInformation,
@@ -407,6 +545,9 @@ const PDPComponents = (() => {
     ProductPurchasePanel, bindPurchase,
     ProductFeatureSection,
     ProductStorySection, ProductChargingEstimates, ProductComparison, ProductTrust,
+    ProductGalleryOverlay, bindGalleryOverlay, ProductFeatureChecklist, ProductPromoBand,
+    ProductStatSplit, ProductStatBand, ProductTabsAndVideo, bindTabsAndVideo,
+    ProductEditorialBanner, ProductBackerQuote, ProductTwoColumnFAQ, ProductDetailedReviews,
     ProductReviews,
     ProductFAQ,
     RelatedProducts,

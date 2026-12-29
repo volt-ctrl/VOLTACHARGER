@@ -58,8 +58,8 @@ const PRODUCT_CURRENCIES = [...new Set(PRODUCTS.map(p => p.price.currency))];
    existing PDP implementation (no new claims). Consumed by the
    ProductFeatureSection component in the power-banks archetype. */
 const VOLTAGO_SHOWCASE = {
-  image: IMG.gallery[3],
-  alt: 'VoltaGo MAX 240W charging',
+  image: 'assets/img/needs/voltago-in-use-optimized.webp',
+  alt: 'VoltaGo MAX powering a laptop, phone, earbuds and smartwatch',
   heading: '27,000 mAh. Up to 140W to your laptop.',
   paragraphs:[
     'Charge five devices at once, or give a single USB-C port up to 140W for your laptop. Qi2 magnetic wireless charging sits on the front of the power bank, with a clear LCD display for power in and out.',
@@ -68,10 +68,10 @@ const VOLTAGO_SHOWCASE = {
 };
 const VOLTAGO_GUIDE = [
   ['Know your ports','140W USB-C1, 45W USB-C2, 20W USB-C3 and 18W USB-A let you charge up to 5 devices at once.',IMG.voltago],
-  ['Recharge the power bank','Connect to USB-C for a 1.5-hour quick recharge. The LCD display shows charging information.',IMG.gallery[0]],
-  ['Connect your devices','Plug into a USB-C or USB-A port for up to 140W single-port or 223W multi-port output.',IMG.gallery[3]],
-  ['Use wireless charging','Align a Qi2-compatible device with the magnetic circle on the front to activate wireless charging.',IMG.gallery[2]],
-  ['Read the display','The LCD shows input and output wattage and temperature while you charge.',IMG.gallery[4]]
+  ['Recharge the power bank','Connect to USB-C for a 1.5-hour quick recharge. The LCD display shows charging information.','assets/img/voltago/dark-lcd.webp'],
+  ['Connect your devices','Plug into a USB-C or USB-A port for up to 140W single-port or 223W multi-port output.','assets/img/needs/voltago-in-use-optimized.webp'],
+  ['Use wireless charging','Align a Qi2-compatible device with the magnetic circle on the front to activate wireless charging.','assets/img/voltago/qi2-indicator.webp'],
+  ['Read the display','The LCD shows input and output wattage and temperature while you charge.','assets/img/voltago/dark-lcd.webp']
 ];
 const PDP_PAYMENT_METHODS = ['American Express','Apple Pay','Google Pay','Klarna','Mastercard','PayPal','Shop Pay','Visa'];
 
@@ -118,7 +118,7 @@ const VOLTAGO_DATA = {
   story:[
     { title:'140W USB-C laptop charging',
       text:'USB-C1 delivers up to 140W using USB PD 3.1 — enough for laptop fast charging from a single port.',
-      image:IMG.gallery[3], alt:'VoltaGo MAX delivering 140W USB-C laptop charging' },
+      image:'assets/img/needs/voltago-in-use-optimized.webp', alt:'VoltaGo MAX powering a laptop and other devices' },
     { title:'Up to 223W combined output',
       text:'Across all ports the VoltaGo MAX delivers up to 223W combined, adapting to each connected device.',
       image:'assets/img/voltago/223w-output.webp', alt:'VoltaGo MAX showing 140W single-port and 223W multi-port output' },
@@ -183,7 +183,77 @@ const VOLTAGO_DATA = {
       ['Live power display','Integrated LCD with real-time power and port status']
     ]
   },
-  relatedIds:['max-cable','gan-140','carry-case','tips-only']
+  relatedIds:['max-cable','gan-140','carry-case','tips-only'],
+
+  /* Six-page PDF structural mapping -> VoltaGo MAX experience.
+     Layout/hierarchy follows the supplied reference; every string below
+     is verified VoltaGo content and every control is functional. */
+  pdfSequence:[
+    'hero','why','promo','statSplit','statBand','tabsVideo','comparison',
+    'editorial','backers','faq','detailedReviews','related','footer'
+  ],
+  whyPoints:[
+    ['Five devices at once','140W USB-C1, 45W USB-C2, 20W USB-C3, 18W USB-A and a 15W Qi2 wireless pad.'],
+    ['140W laptop fast charging','USB PD 3.1 delivers up to 140W from a single USB-C port.'],
+    ['Travel-ready 99Wh','27,000mAh is TSA-approved for carry-on luggage.'],
+    ['Built to last','Over 850 charge cycles in a military-grade build.']
+  ],
+  promo:{
+    eyebrow:'Bundle & save',
+    heading:'Power your whole <em>setup.</em>',
+    text:'Save up to ₦251,751 with the Power Bundle — VoltaGo MAX, 140W Giga GaN Charger and Volta MAX Cable, plus a free carry-on case.',
+    cta:'Choose your bundle', target:'#choose-package'
+  },
+  statSplit:{
+    eyebrow:'Made to move',
+    heading:'Power that lasts.',
+    text:'27,000mAh (99Wh) is rated at the maximum capacity airlines allow in carry-on luggage, with enough power to take a phone from empty to full more than five times over.',
+    stats:[['27,000mAh','Battery capacity'],['99Wh','Airline-safe carry-on']],
+    image:'assets/img/needs/voltago-in-use-optimized.webp',
+    alt:'VoltaGo MAX powering a laptop, phone, earbuds and smartwatch',
+    cta:'Explore specifications', target:'#specs-title'
+  },
+  statBand:{
+    eyebrow:'Charging performance',
+    heading:'Built for <em>every device.</em>',
+    stats:[
+      ['140W','USB-C PD 3.1 laptop charging'],
+      ['223W','Combined output'],
+      ['15W','Qi2 magnetic wireless'],
+      ['5','Devices at once']
+    ],
+    checks:[
+      'TSA-approved / FAA flight-ready carry-on',
+      'Qi2-certified 15W magnetic pad',
+      'Over 850 charge cycles',
+      'Overcharge, temperature and short-circuit protection'
+    ]
+  },
+  tabsVideo:{
+    eyebrow:'In detail',
+    heading:'Power, <em>up close.</em>',
+    tabs:[
+      ['140W Laptop',0],['223W Output',1],['15W Qi2',2],['Five Devices',3],
+      ['Live Display',4],['1.5h Recharge',5],['Pass-Through',6],['Airline-Safe',7]
+    ]
+  },
+  editorial:{
+    eyebrow:'Travel ready',
+    heading:'Productivity, <em>wherever you go.</em>',
+    text:'Slim, flight-approved design with a durable aluminum casing, integrated LCD display and smart power distribution.',
+    image:'assets/img/voltago/travel-pocket.webp',
+    alt:'VoltaGo MAX carried in a travel backpack pocket',
+    cta:'Choose your bundle', target:'#choose-package'
+  },
+  backers:{
+    eyebrow:'Community',
+    stat:'1,560+',
+    statLabel:'Kickstarter backers',
+    quote:'27,000 mAh / 99 Wh capacity. Enough charge to take a phone from empty to full more than five times over, or keep a laptop running through a full day away from a wall outlet.',
+    attribution:'Volta product page',
+    image:'assets/img/voltago/dark-lcd.webp',
+    alt:'VoltaGo MAX LCD power display'
+  }
 };
 
 /* Conflicts and gaps that need explicit review decisions. Documented,
