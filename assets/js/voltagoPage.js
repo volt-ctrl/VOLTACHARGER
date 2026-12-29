@@ -193,7 +193,7 @@ const VoltaGoPage = (() => {
         <div class="vg-estimate">${icon(ic)}<b>${value}</b><span>${device}</span></div>`).join('')}</div>
     </div></section>`;
 
-    const technologyHTML = `<section class="pdp-section" aria-labelledby="vg-tech-title"><div class="c">
+    const technologyHTML = `<section class="pdp-section vg-engineering" aria-labelledby="vg-tech-title"><div class="c">
       <div class="vg-head"><span class="pdp-eyebrow">Key Technology</span><h2 id="vg-tech-title">Engineered for <em>effortless power.</em></h2></div>
       <div class="vg-tech-grid">
          <article class="vg-tech-lead"><div class="vg-tech-lead__media"><img src="${C.technology.lead.image}" alt="${C.technology.lead.alt}" loading="lazy" decoding="async"><span class="vg-charging-current" aria-hidden="true"></span></div>
@@ -272,7 +272,7 @@ const VoltaGoPage = (() => {
     </section>`;
 
     /* 6. Product guide videos + 7. Expert review videos — distinct libraries */
-    const guideHTML = `<section class="pdp-section" aria-labelledby="vg-guide-title"><div class="c">
+    const guideHTML = `<section class="pdp-section vg-video-section" aria-labelledby="vg-guide-title"><div class="c">
       <div class="vg-video-head"><span class="pdp-eyebrow">Product Guides</span>
         <h2 id="vg-guide-title">${C.guideVideos.heading}</h2><p>${C.guideVideos.sub}</p></div>
       <div class="vg-guide-layout">
@@ -290,7 +290,7 @@ const VoltaGoPage = (() => {
       </div>
     </div></section>`;
 
-    const expertHTML = `<section class="pdp-section pdp-tint" aria-labelledby="vg-expert-title"><div class="c">
+    const expertHTML = `<section class="pdp-section pdp-tint vg-video-section" aria-labelledby="vg-expert-title"><div class="c">
       <div class="vg-video-head"><span class="pdp-eyebrow">Independent Reviews</span>
         <h2 id="vg-expert-title">${C.expertVideos.heading}</h2><p>${C.expertVideos.sub}</p></div>
       <div class="vg-expert-frame" data-vg-expert>

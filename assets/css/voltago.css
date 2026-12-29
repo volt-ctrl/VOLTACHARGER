@@ -2,13 +2,15 @@
    VOLTA — VoltaGo MAX complete art-directed page composition
    Uses the homepage design system (tokens.css, hero-discovery.css,
    setup.css, stories.css) and translates the supplied master's
-   section layouts into Volta's warm cream / white / charcoal idioms.
+   section layouts into Volta's white / charcoal / neutral-grey idioms.
    Scoped to .pdp-page.pdp-pdf.
    ============================================================ */
-.pdp-page.pdp-pdf{--vg-bg:#F8F3F1;--vg-warm:#F8F6F3;--vg-media:#F3F0EC;
+.pdp-page.pdp-pdf{--cream:#fff;--pdp-bg:#fff;--pdp-warm:#f5f6f7;--pdp-media:#f2f4f5;
+  --vg-warm:#f5f6f7;--vg-media:#f2f4f5;
   --vg-ink:#111111;--vg-muted:#555555;--vg-line:rgba(17,17,17,.09);
   --vg-or:var(--or);--vg-or-deep:var(--or-deep);}
 .pdp-page.pdp-pdf .c{width:min(100% - var(--g)*2,1440px)}
+.pdp-page.pdp-pdf .pdp-section{background:#fff}
 .pdp-page.pdp-pdf .crumb{padding-top:18px;padding-bottom:14px;color:var(--vg-muted)}
 .pdp-page.pdp-pdf .pdp-eyebrow{display:block;font:600 10.5px/1 var(--font,Montserrat,Arial,sans-serif);
   letter-spacing:.14em;text-transform:uppercase;color:var(--vg-or-deep)}
@@ -50,7 +52,7 @@
 .vg-zoom-btn[hidden]{display:none!important}
 .vg-exploded-view{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;gap:9px;
   padding:clamp(10px,2vw,18px);overflow:hidden;
-  background:radial-gradient(ellipse at 50% 36%,rgba(255,255,255,.82),transparent 66%),#f3f0ec}
+  background:radial-gradient(ellipse at 50% 36%,rgba(255,255,255,.9),transparent 66%),#f2f4f5}
 .vg-exploded-view[hidden]{display:none!important}
 .vg-exploded-art{position:relative;display:grid;place-items:center;flex:1 1 auto;min-height:0;
   width:100%;padding:0;border:0;border-radius:var(--r-card);overflow:hidden;
@@ -202,20 +204,25 @@
 .vg-shipping-note a{color:var(--vg-ink);font-weight:600;text-underline-offset:3px}
 
 /* ---------- 5. CAMPAIGN SPLIT ---------- */
-.vg-campaign{background:var(--vg-bg);padding-block:clamp(60px,7vw,108px)}
+.vg-campaign{background:var(--brand-black);color:#fff;padding-block:clamp(60px,7vw,108px)}
+.pdp-page.pdp-pdf .vg-campaign h2{color:#fff}
+.pdp-page.pdp-pdf .vg-campaign .pdp-eyebrow,
+.pdp-page.pdp-pdf .vg-engineering .pdp-eyebrow,
+.pdp-page.pdp-pdf .vg-video-section .pdp-eyebrow,
+.pdp-page.pdp-pdf .vg-customers .pdp-eyebrow{color:#c3c6cb}
 .vg-campaign-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
 .vg-campaign-copy{display:flex;flex-direction:column;gap:16px}
-.vg-campaign-copy p{font-size:15px;line-height:1.65;color:var(--vg-muted);max-width:44ch}
+.vg-campaign-copy p{font-size:15px;line-height:1.65;color:var(--txt-inv-2);max-width:44ch}
 .vg-play-cta{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
-  padding:0;border:0;background:transparent;color:var(--vg-ink);cursor:pointer;
+  padding:0;border:0;background:transparent;color:#fff;cursor:pointer;
   font:700 13px/1 var(--font,Montserrat,Arial,sans-serif)}
 .vg-play-cta>span{width:34px;height:34px;border-radius:var(--r-round);display:grid;place-items:center;
-  border:1px solid rgba(17,17,17,.2);background:var(--vg-ink);color:#fff;font-size:11px}
+  border:1px solid var(--vg-or);background:var(--vg-or);color:#fff;font-size:11px}
 .vg-play-cta:hover>span{border-color:var(--vg-or);background:var(--vg-or)}
-.vg-play-cta em{font-style:normal;font-weight:500;color:var(--vg-muted)}
+.vg-play-cta em{font-style:normal;font-weight:500;color:var(--txt-inv-2)}
 .vg-campaign-media{position:relative}
 .vg-campaign-media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-sheet)}
-.vg-campaign-media p{max-width:46ch;margin:14px 0 0 auto;text-align:right;font-size:12px;color:var(--vg-muted)}
+.vg-campaign-media p{max-width:46ch;margin:14px 0 0 auto;text-align:right;font-size:12px;color:var(--txt-inv-2)}
 
 /* ---------- 6. BENEFITS (content-led, no decorative imagery) ---------- */
 .pdp-page.pdp-pdf .pdp-section{padding-block:clamp(64px,7.5vw,112px)}
@@ -248,22 +255,25 @@
 .vg-estimate span{font-size:11.5px;color:var(--vg-muted)}
 
 /* ---------- 8. KEY TECHNOLOGY (asymmetrical) ---------- */
+.pdp-page.pdp-pdf .pdp-section.vg-engineering{background:var(--brand-black);color:#fff}
+.pdp-page.pdp-pdf .vg-engineering h2{color:#fff}
 .vg-tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .vg-tech-lead{display:flex;flex-direction:column;border-radius:var(--r-card);overflow:hidden;
-  background:var(--vg-warm);border:1px solid var(--vg-line)}
+  background:#fff;border:1px solid rgba(255,255,255,.12)}
 .vg-tech-lead__media{aspect-ratio:4/3;background:var(--vg-media);overflow:hidden}
 .vg-tech-lead__media img{width:100%;height:100%;object-fit:contain;padding:5%}
 .vg-tech-lead__copy{padding:22px 24px 26px}
-.vg-tech-lead__copy h3{font:700 clamp(22px,2.2vw,30px)/1.15 var(--font,Montserrat,Arial,sans-serif);letter-spacing:-.03em}
+.vg-tech-lead__copy h3{font:700 clamp(22px,2.2vw,30px)/1.15 var(--font,Montserrat,Arial,sans-serif);
+  letter-spacing:-.03em;color:var(--vg-ink)}
 .vg-tech-lead__copy p{margin-top:8px;font-size:14px;color:var(--vg-muted)}
 .vg-tech-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .vg-tech-panel{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;
-  padding:18px 16px;border-radius:var(--r-card);background:var(--vg-warm);border:1px solid var(--vg-line)}
+  padding:18px 16px;border-radius:var(--r-card);background:#f5f6f7;border:1px solid rgba(255,255,255,.12)}
 .vg-tech-num{font:700 12px/1 var(--font,Montserrat,Arial,sans-serif);color:var(--vg-muted)}
 .vg-tech-panel h3{font-size:15px;font-weight:700;color:var(--vg-ink)}
 .vg-tech-panel p{margin-top:5px;font-size:12.5px;line-height:1.45;color:var(--vg-muted)}
 .vg-tech-certification{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
-  align-items:center;gap:22px;padding:18px 22px;border:1px solid var(--vg-line);border-radius:var(--r-card);background:#fff}
+  align-items:center;gap:22px;padding:18px 22px;border:1px solid rgba(255,255,255,.12);border-radius:var(--r-card);background:#fff}
 .vg-tech-certification img{width:100%;max-height:180px;object-fit:contain}
 .vg-tech-certification p{display:flex;flex-direction:column;gap:7px;font-size:12px;line-height:1.5;color:var(--vg-muted)}
 .vg-tech-certification p b{font-size:13px;color:var(--vg-ink)}
@@ -329,6 +339,10 @@
 
 /* ---------- PRODUCT GUIDE VIDEOS + EXPERT REVIEWS ---------- */
 /* ---------- PRODUCT GUIDE VIDEOS + EXPERT REVIEWS ---------- */
+.pdp-page.pdp-pdf .pdp-section.vg-video-section{background:var(--brand-black);color:#fff;
+  border-block:1px solid var(--glass-line-dark)}
+.pdp-page.pdp-pdf .vg-video-section h2{color:#fff}
+.vg-video-section .vg-video-head p{color:var(--txt-inv-2)}
 .vg-video-head{display:flex;flex-direction:column;gap:12px;max-width:58ch;margin-bottom:clamp(28px,3.5vw,44px)}
 .vg-video-head h2{font-size:clamp(30px,3.8vw,50px)}
 .vg-video-head p{font-size:15px;line-height:1.6;color:var(--vg-muted)}
@@ -524,8 +538,8 @@
 .pdp-page.pdp-pdf [data-pdp-reveal].is-in-view .vg-ports-media::after{opacity:.6;animation:eFlow 9s linear infinite}
 /* Selected dark section gets one slow ambient light gradient */
 .vg-customers::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
-  background:radial-gradient(55% 50% at 50% 35%,rgba(245,166,91,.09),transparent 70%),
-    radial-gradient(45% 40% at 12% 85%,rgba(235,80,23,.05),transparent 70%);
+  background:radial-gradient(55% 50% at 50% 35%,rgba(255,255,255,.065),transparent 70%),
+    radial-gradient(45% 40% at 12% 85%,rgba(255,255,255,.025),transparent 70%);
   transition:opacity 1s var(--ease)}
 .vg-customers.is-in-view::before{opacity:1;animation:vgAmbient 24s var(--ease) infinite alternate}
 @keyframes vgAmbient{from{transform:translate3d(-2%,0,0)}to{transform:translate3d(3%,-2%,0)}}
