@@ -21,10 +21,16 @@
 .hd-demo-modal__close:hover{border-color:var(--modal-accent,#f15a24);background:var(--modal-accent,#f15a24)}
 .hd-demo-modal__close:focus-visible,.hd-demo-btn:focus-visible,.hd-demo-modal__replay:focus-visible,
 .hd-demo-modal__progress:focus-visible,.hd-demo-modal__volume:focus-visible{outline:3px solid var(--modal-focus,#37c8d6);outline-offset:3px}
-.hd-demo-modal__stage{position:relative;display:grid;place-items:center;min-height:260px;
+.hd-demo-modal__stage{position:relative;display:grid;place-items:center;
+  min-height:min(260px,calc(100svh - 190px));
   max-height:min(70svh,740px);background:var(--modal-stage,#0b0b0c);overflow:hidden}
-.hd-demo-modal__stage video{display:block;width:auto;height:auto;max-width:100%;max-height:min(70svh,740px);
-  aspect-ratio:9/16;object-fit:contain;background:var(--modal-stage,#0b0b0c)}
+/* Blurred poster fills the stage frame around the full, uncropped demo video. */
+.hd-demo-modal__stage::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--demo-poster) center/cover no-repeat;
+  filter:blur(22px) brightness(.5);transform:scale(1.12);opacity:.7}
+.hd-demo-modal__stage video{position:relative;z-index:1;display:block;width:auto;height:auto;
+  max-width:100%;max-height:min(70svh,740px,calc(100svh - 190px));
+  aspect-ratio:9/16;object-fit:contain;background:transparent}
 .hd-demo-modal__loading{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:14px;background:var(--modal-stage,#0b0b0c);color:#b4b6bc;
   font:500 12px/1.4 var(--font,Montserrat,Arial,sans-serif)}

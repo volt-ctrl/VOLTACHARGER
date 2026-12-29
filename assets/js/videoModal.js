@@ -70,6 +70,7 @@ window.VoltaVideoModal = (() => {
     let trigger = null;
     let currentMedia = null;
     let seeking = false;
+    let openScrollY = 0;
 
     const setPlaybackLabel = state => {
       if(state === 'playing'){
@@ -120,6 +121,7 @@ window.VoltaVideoModal = (() => {
       loading.hidden = true;
       error.hidden = true;
       replay.hidden = true;
+      modal.style.removeProperty('--demo-poster');
       currentMedia = null;
     };
     const close = (restoreFocus = true) => {
@@ -130,8 +132,16 @@ window.VoltaVideoModal = (() => {
       stop();
       modal.hidden = true;
       document.body.classList.remove('hd-demo-open');
-      if(restoreFocus && trigger && document.contains(trigger)) trigger.focus();
+      /* Returning focus must not scroll the page: the underlying product display
+         has to stay exactly where it was when the demo was opened. */
+      if(restoreFocus && trigger && document.contains(trigger)){
+        try{ trigger.focus({ preventScroll:true }); }
+        catch { trigger.focus(); }
+      }
       trigger = null;
+      if(window.scrollY !== openScrollY){
+        window.scrollTo({ top:openScrollY, behavior:'instant' });
+      }
       if(typeof onClose === 'function') onClose({ restoreFocus });
     };
     const open = (media, opener = document.activeElement) => {
@@ -145,6 +155,7 @@ window.VoltaVideoModal = (() => {
       document.querySelectorAll('video').forEach(other => {
         if(other !== video && !other.paused) other.pause();
       });
+      if(modal.hidden) openScrollY = window.scrollY;
       trigger = opener;
       currentMedia = media;
       title.textContent = media.title || 'Product demo';
@@ -152,8 +163,16 @@ window.VoltaVideoModal = (() => {
       video.setAttribute('aria-label', media.title
         ? `${media.title} demonstration`
         : 'Product demonstration');
-      if(media.poster) video.poster = media.poster;
-      else video.removeAttribute('poster');
+      if(media.poster){
+        video.poster = media.poster;
+        /* Resolve against the document: a custom property used inside a
+           stylesheet resolves relative URLs from the stylesheet's directory. */
+        const posterURL = new URL(media.poster, document.baseURI).href;
+        modal.style.setProperty('--demo-poster', `url("${posterURL}")`);
+      } else {
+        video.removeAttribute('poster');
+        modal.style.removeProperty('--demo-poster');
+      }
       video.muted = media.muted !== false;
       video.volume = Number.isFinite(media.volume) ? media.volume : 1;
       volume.value = String(video.volume);

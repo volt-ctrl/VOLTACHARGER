@@ -362,7 +362,10 @@ const PDPComponents = (() => {
       img.removeAttribute('src');
       img.classList.remove('is-zoomed');
       if(ctx.onModalClose) ctx.onModalClose();
-      if(imageTrigger && document.contains(imageTrigger)) imageTrigger.focus();
+      if(imageTrigger && document.contains(imageTrigger)){
+        try{ imageTrigger.focus({ preventScroll:true }); }
+        catch { imageTrigger.focus(); }
+      }
       imageTrigger = null;
     };
     ctx.openZoom = (src, opener = document.activeElement) => {

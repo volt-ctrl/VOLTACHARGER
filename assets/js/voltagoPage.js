@@ -547,22 +547,36 @@ const VoltaGoPage = (() => {
     const expertFrame = document.querySelector('[data-vg-expert]');
     const expertSound = document.querySelector('[data-vg-expert-sound]');
     const expertMedia = C.expertVideos.featured;
-    let previewVisible = false, expertVisible = false, expertSoundEnabled = false;
+    let expertVisible = false, expertSoundEnabled = false;
     const pauseInlinePreviews = except => {
       [preview, expertVideo].forEach(v => { if(v && v !== except && !v.paused) v.pause(); });
     };
 
-    /* Looping silent product demo preview beneath the hero */
-    const previewPlay = () => {
+    /* Full official demo loops silently in the hero display beneath the product
+       image. A live visibility check makes resume-on-close reliable even when
+       the observer has not fired again after the modal was dismissed. */
+    const demoStrip = document.querySelector('.vg-demo-strip');
+    const previewInView = () => {
+      if(!preview) return false;
+      const r = preview.getBoundingClientRect();
+      return r.bottom > 0 && r.top < (window.innerHeight || document.documentElement.clientHeight);
+    };
+    const previewPlay = (restart = false) => {
       if(!preview || reduce || document.hidden || document.body.classList.contains('pdp-lightbox-open')
-        || document.body.classList.contains('hd-demo-open')) return;
+        || document.body.classList.contains('hd-demo-open') || !previewInView()) return;
       pauseInlinePreviews(preview);
-      preview.play().catch(() => preview.classList.add('is-blocked'));
+      preview.loop = true;
+      preview.muted = true;
+      if(restart && preview.readyState > 0){ try{ preview.currentTime = 0; } catch {} }
+      const playback = preview.play();
+      if(playback && typeof playback.then === 'function'){
+        playback.then(() => demoStrip?.classList.remove('is-blocked'))
+          .catch(() => demoStrip?.classList.add('is-blocked'));
+      }
     };
     if(preview && 'IntersectionObserver' in window){
       new IntersectionObserver(entries => {
-        previewVisible = entries[0].isIntersecting;
-        if(previewVisible) previewPlay(); else preview.pause();
+        if(entries[0].isIntersecting) previewPlay(); else preview.pause();
       }, { threshold:0.25 }).observe(preview);
     }
 
@@ -757,8 +771,8 @@ const VoltaGoPage = (() => {
       });
     }
     document.addEventListener('visibilitychange', () => {
-      if(document.hidden){ expertPause(); }
-      else if(expertVisible) expertPlay();
+      if(document.hidden){ expertPause(); if(preview) preview.pause(); }
+      else { previewPlay(); if(expertVisible) expertPlay(); }
     });
 
     ctx.onModalOpen = () => {
@@ -774,7 +788,9 @@ const VoltaGoPage = (() => {
     };
     ctx.onModalClose = () => {
       guideModalOpen = false;
-      if(previewVisible) previewPlay();
+      /* With the page back in place, restart the complete looping demo in the
+         hero display's video frame. */
+      previewPlay(true);
       if(expertVisible) expertPlay();
     };
     document.querySelectorAll('[data-vg-demo]').forEach(b => b.addEventListener('click', () => {
