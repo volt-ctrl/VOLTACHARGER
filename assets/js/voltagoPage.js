@@ -273,13 +273,21 @@ const VoltaGoPage = (() => {
     const expertHTML = `<section class="pdp-section pdp-tint" aria-labelledby="vg-expert-title"><div class="c">
       <div class="vg-video-head"><span class="pdp-eyebrow">Independent Reviews</span>
         <h2 id="vg-expert-title">${C.expertVideos.heading}</h2><p>${C.expertVideos.sub}</p></div>
-      <button type="button" class="vg-expert-featured" data-vg-play="expert"
-        aria-label="Play ${C.expertVideos.featured.title} by ${C.expertVideos.featured.reviewer}">
-        <img src="${C.expertVideos.featured.poster}" alt="${C.expertVideos.featured.title}" loading="lazy" decoding="async">
-        <span class="vg-video-scrim" aria-hidden="true"></span><span class="vg-video-play" aria-hidden="true">▶</span>
-          <span class="vg-video-copy"><b>${C.expertVideos.featured.title}</b>
-            <span>“${C.expertVideos.featured.quote}”</span><span>${C.expertVideos.featured.reviewer} · Video review</span></span>
-      </button>
+      <div class="vg-expert-frame" data-vg-expert>
+        <button type="button" class="vg-expert-featured" data-vg-play="expert"
+          aria-label="Play ${C.expertVideos.featured.title} by ${C.expertVideos.featured.reviewer}">
+          <img src="${C.expertVideos.featured.poster}" alt="${C.expertVideos.featured.title}" loading="lazy" decoding="async">
+          <video class="vg-expert-video" data-vg-expert-video autoplay muted loop playsinline preload="none"
+            poster="${C.expertVideos.featured.poster}" aria-hidden="true" tabindex="-1"></video>
+          <span class="vg-video-scrim" aria-hidden="true"></span><span class="vg-video-play" aria-hidden="true">▶</span>
+            <span class="vg-video-copy"><b>${C.expertVideos.featured.title}</b>
+              <span>“${C.expertVideos.featured.quote}”</span><span>${C.expertVideos.featured.reviewer} · Video review</span></span>
+        </button>
+        <button type="button" class="vg-expert-sound" data-vg-expert-sound
+          aria-label="Turn sound on" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>
+          <span>Sound off</span></button>
+      </div>
     </div></section>`;
 
     const detailsHTML = `<section class="pdp-section pdp-tint" aria-labelledby="vg-details-title"><div class="c vg-details-grid">
@@ -356,11 +364,22 @@ const VoltaGoPage = (() => {
     }));
     document.querySelector('[data-vg-zoom]')?.addEventListener('click', () => ctx.openZoom && ctx.openZoom(main.src));
 
-    /* Looping silent product demo preview beneath the hero */
+    /* Inline previews: only one may play at a time, and never while the
+       full-video modal is open. Both are silent by default. */
     const preview = document.querySelector('[data-vg-preview]');
-    let previewVisible = false;
+    const expertVideo = document.querySelector('[data-vg-expert-video]');
+    const expertFrame = document.querySelector('[data-vg-expert]');
+    const expertSound = document.querySelector('[data-vg-expert-sound]');
+    const expertMedia = C.expertVideos.featured;
+    let previewVisible = false, expertVisible = false, expertSoundEnabled = false;
+    const pauseInlinePreviews = except => {
+      [preview, expertVideo].forEach(v => { if(v && v !== except && !v.paused) v.pause(); });
+    };
+
+    /* Looping silent product demo preview beneath the hero */
     const previewPlay = () => {
-      if(!preview || reduce || document.body.classList.contains('pdp-lightbox-open')) return;
+      if(!preview || reduce || document.hidden || document.body.classList.contains('pdp-lightbox-open')) return;
+      pauseInlinePreviews(preview);
       preview.play().catch(() => preview.classList.add('is-blocked'));
     };
     if(preview && 'IntersectionObserver' in window){
@@ -369,8 +388,49 @@ const VoltaGoPage = (() => {
         if(previewVisible) previewPlay(); else preview.pause();
       }, { threshold:0.25 }).observe(preview);
     }
-    ctx.onModalOpen = () => { if(preview) preview.pause(); };
-    ctx.onModalClose = () => { if(previewVisible) previewPlay(); };
+
+    /* Featured expert review: muted looping preview that only loads and plays
+       while this section is on screen. Source is set lazily so the autoplay
+       attribute cannot start it before it is visible. */
+    const expertPlay = () => {
+      if(!expertVideo || reduce || document.hidden || document.body.classList.contains('pdp-lightbox-open')) return;
+      pauseInlinePreviews(expertVideo);
+      if(!expertVideo.getAttribute('src')) expertVideo.src = expertMedia.src;
+      expertVideo.muted = !expertSoundEnabled;
+      expertVideo.play().catch(() => {}); /* poster stays visible if autoplay is blocked */
+    };
+    const expertPause = () => { if(expertVideo && !expertVideo.paused) expertVideo.pause(); };
+    if(expertVideo && expertFrame){
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(entries => {
+          expertVisible = entries[0].isIntersecting;
+          if(expertVisible) expertPlay(); else expertPause();
+        }, { threshold:0.25 }).observe(expertFrame);
+      } else {
+        expertVisible = true;
+        expertPlay();
+      }
+    }
+    if(expertSound && expertVideo){
+      expertSound.addEventListener('click', () => {
+        expertSoundEnabled = !expertSoundEnabled;
+        expertVideo.muted = !expertSoundEnabled;
+        expertSound.setAttribute('aria-pressed', String(expertSoundEnabled));
+        expertSound.setAttribute('aria-label', expertSoundEnabled ? 'Turn sound off' : 'Turn sound on');
+        expertSound.querySelector('span').textContent = expertSoundEnabled ? 'Sound on' : 'Sound off';
+        if(expertSoundEnabled){
+          if(!expertVideo.getAttribute('src')) expertVideo.src = expertMedia.src;
+          expertVideo.play().catch(() => {}); /* user gesture permits playback */
+        }
+      });
+    }
+    document.addEventListener('visibilitychange', () => {
+      if(document.hidden){ expertPause(); }
+      else if(expertVisible) expertPlay();
+    });
+
+    ctx.onModalOpen = () => { if(preview) preview.pause(); expertPause(); };
+    ctx.onModalClose = () => { if(previewVisible) previewPlay(); if(expertVisible) expertPlay(); };
     document.querySelectorAll('[data-vg-demo]').forEach(b => b.addEventListener('click', () => {
       if(ctx.openMedia) ctx.openMedia({ src:C.demoVideo.src, poster:C.demoVideo.poster, title:p.title + ' demonstration' });
       else ctx.openVideo && ctx.openVideo();
