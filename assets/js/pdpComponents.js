@@ -273,7 +273,7 @@ const PDPComponents = (() => {
     const list = (ctx.relatedOverride && ctx.relatedOverride.length)
       ? ctx.relatedOverride.map(id => productBy(id)).filter(Boolean).slice(0,4)
       : C.relatedProducts(ctx.product, 4);
-    return list.map(x => productCardHTML(x)).join('');
+    return list.map(x => productCardHTML(x, { related:true })).join('');
   }
 
   /* ---------- additional reusable storytelling components ---------- */

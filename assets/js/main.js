@@ -33,18 +33,20 @@ function arrowBtn(label, href, extraClass){
 function productCardHTML(p, opts){
   opts = opts || {};
   const href = opts.href || ('product.html?id=' + p.id);
-  return `<article class="pcard">
+  const related = opts.related === true;
+  return `<article class="pcard${related ? ' pcard--related' : ''}">
     <div style="position:relative">
       <a class="pcard-media" href="${href}" aria-label="View ${p.title}">
         <img src="${p.image}" alt="${p.title}" width="1080" height="1080" loading="lazy">
       </a>
-      <button class="quickadd" data-add="${p.id}" aria-label="Add ${p.title} to bag">${icon('plus')}</button>
+      ${related ? '' : `<button class="quickadd" data-add="${p.id}" aria-label="Add ${p.title} to bag">${icon('plus')}</button>`}
     </div>
     ${p.tag ? '<span class="pcard-tag">'+p.tag+'</span>' : ''}
     <h3><a href="${href}">${p.title}</a></h3>
     ${ratingHTML(p)}
     <span class="price">${priceHTML(p.price)}</span>
     <span class="avail">${p.availability || 'In stock'}</span>
+    ${related ? `<button type="button" class="pcard-add" data-add="${p.id}" aria-label="Add ${p.title} to bag">${icon('bag')}<span>Add to Cart</span></button>` : ''}
   </article>`;
 }
 
