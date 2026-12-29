@@ -63,7 +63,7 @@ const VoltaGoPage = (() => {
         ${t.video ? '<span class="vg-thumb__play" aria-hidden="true">▶</span>' : ''}
       </button>`).join('');
 
-    const heroHTML = `<div class="c">
+    const heroHTML = `<div class="vg-hero-wrap">
       <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="collection.html">Shop</a><span>/</span><span>${C.title}</span></nav>
       <div class="vg-hero">
         <div class="vg-gallery">

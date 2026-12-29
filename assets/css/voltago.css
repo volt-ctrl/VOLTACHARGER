@@ -10,7 +10,7 @@
   --vg-ink:#111111;--vg-muted:#555555;--vg-line:rgba(17,17,17,.09);
   --vg-divider-accent:rgba(245,166,91,.25);
   --vg-or:var(--or);--vg-or-deep:var(--or-deep);}
-.pdp-page.pdp-pdf .c{width:min(100% - var(--g)*2,1440px)}
+.pdp-page.pdp-pdf .c{width:min(100% - var(--g)*2,var(--w))}
 .pdp-page.pdp-pdf .pdp-section{background:#fff}
 .pdp-page.pdp-pdf .crumb{padding-top:18px;padding-bottom:14px;color:var(--vg-muted)}
 .pdp-page.pdp-pdf .pdp-eyebrow{display:block;font:600 10.5px/1 var(--font,Montserrat,Arial,sans-serif);
@@ -18,7 +18,7 @@
 .pdp-page.pdp-pdf h2{font:600 clamp(34px,4.4vw,56px)/1.04 var(--font,Montserrat,Arial,sans-serif);
   letter-spacing:-.048em;color:var(--vg-ink)}
 .pdp-page.pdp-pdf h2 em{color:var(--vg-or);font:italic 400 1em/1 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
-.pdp-page.pdp-pdf .vg-head{display:flex;flex-direction:column;gap:12px;margin-bottom:clamp(28px,3.5vw,44px)}
+.pdp-page.pdp-pdf .vg-head{display:flex;flex-direction:column;gap:var(--space-3);margin-bottom:var(--section-gap)}
 
 /* ---------- 3. HERO: 48% gallery / 52% purchase ---------- */
 .vg-hero{display:grid;grid-template-columns:minmax(0,48fr) minmax(0,52fr);
@@ -173,7 +173,7 @@
 .vg-offer-assurance span::before{content:"✓";margin-right:7px;color:var(--vg-ink);font-weight:700}
 .vg-offer-assurance-note{grid-column:1/-1;padding-top:5px;border-top:1px solid var(--vg-line);
   font-size:10.5px;line-height:1.4}
-.vg-add,.vg-buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;
+.vg-add,.vg-buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--button-height);
   border-radius:var(--r-pill);font:700 13px/1 var(--font,Montserrat,Arial,sans-serif);
   letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;
   transition:background var(--t-base) var(--ease),border-color var(--t-base) var(--ease),color var(--t-base) var(--ease)}
@@ -206,13 +206,13 @@
 .vg-shipping-note a{color:var(--vg-ink);font-weight:600;text-underline-offset:3px}
 
 /* ---------- 5. CAMPAIGN SPLIT ---------- */
-.vg-campaign{background:var(--brand-black);color:#fff;padding-block:clamp(60px,7vw,108px)}
+.vg-campaign{background:var(--brand-black);color:#fff;padding-block:var(--section-space)}
 .pdp-page.pdp-pdf .vg-campaign h2{color:#fff}
 .pdp-page.pdp-pdf .vg-campaign .pdp-eyebrow,
 .pdp-page.pdp-pdf .vg-engineering .pdp-eyebrow,
 .pdp-page.pdp-pdf .vg-video-section .pdp-eyebrow,
 .pdp-page.pdp-pdf .vg-customers .pdp-eyebrow{color:#c3c6cb}
-.vg-campaign-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.vg-campaign-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--section-gap);align-items:center}
 .vg-campaign-copy{display:flex;flex-direction:column;gap:16px}
 .vg-campaign-copy p{font-size:15px;line-height:1.65;color:var(--txt-inv-2);max-width:44ch}
 .vg-play-cta{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
@@ -227,7 +227,7 @@
 .vg-campaign-media p{max-width:46ch;margin:14px 0 0 auto;text-align:right;font-size:12px;color:var(--txt-inv-2)}
 
 /* ---------- 6. BENEFITS (content-led, no decorative imagery) ---------- */
-.pdp-page.pdp-pdf .pdp-section{padding-block:clamp(64px,7.5vw,112px)}
+.pdp-page.pdp-pdf .pdp-section{padding-block:var(--section-space)}
 .vg-benefits-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
 .vg-benefit-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
   min-height:188px;padding:22px;border:1px solid var(--vg-line);border-radius:var(--r-card);
@@ -346,7 +346,7 @@
   border-block:1px solid var(--vg-divider-accent)}
 .pdp-page.pdp-pdf .vg-video-section h2{color:#fff}
 .vg-video-section .vg-video-head p{color:var(--txt-inv-2)}
-.vg-video-head{display:flex;flex-direction:column;gap:12px;max-width:58ch;margin-bottom:clamp(28px,3.5vw,44px)}
+.vg-video-head{display:flex;flex-direction:column;gap:var(--space-3);max-width:58ch;margin-bottom:var(--section-gap)}
 .vg-video-head h2{font-size:clamp(30px,3.8vw,50px)}
 .vg-video-head p{font-size:15px;line-height:1.6;color:var(--vg-muted)}
 .vg-guide-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;align-items:stretch}
@@ -386,15 +386,15 @@
 .vg-expert-sound[aria-pressed="true"]{background:var(--or);border-color:var(--or)}
 
 /* ---------- 11 & 12. CUSTOMER STORIES + REVIEWS — CHARCOAL GLASSMORPHISM ---------- */
-.vg-customers{position:relative;padding-block:clamp(72px,9vw,132px);color:#fff;
+.vg-customers{position:relative;padding-block:var(--section-space);color:#fff;
   background:radial-gradient(65% 55% at 50% 42%,rgba(255,255,255,.045),transparent 70%),var(--brand-black);
   border-block:1px solid var(--glass-line-dark)}
 .vg-customers>.c{position:relative;z-index:1}
 .pdp-page.pdp-pdf .vg-customers h2{color:#fff}
-.vg-customers-head{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(32px,4vw,56px);max-width:62ch}
+.vg-customers-head{display:flex;flex-direction:column;gap:var(--space-3);margin-bottom:var(--section-gap);max-width:62ch}
 .vg-customers-head p{margin-top:4px;font-size:15px;line-height:1.65;color:var(--txt-inv-2);max-width:52ch}
 /* Uniform customer feedback video cards — identical dimensions & cropping */
-.vg-feedback-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.vg-feedback-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
 .vg-feedback-card{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;
   border:1px solid rgba(255,255,255,.11);border-radius:var(--r-card);overflow:hidden;
   background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
@@ -415,7 +415,7 @@
 /* Charcoal glassmorphism reviews — homepage .tm-section / .tm-card language */
 .vg-reviews-glass{margin-top:clamp(52px,7vw,96px);padding-top:clamp(44px,5vw,72px);
   border-top:1px solid rgba(255,255,255,.12)}
-.vg-reviews-head{display:flex;flex-direction:column;gap:12px;max-width:56ch;margin-bottom:clamp(28px,3.5vw,44px)}
+.vg-reviews-head{display:flex;flex-direction:column;gap:var(--space-3);max-width:56ch;margin-bottom:var(--section-gap)}
 .vg-reviews-head p{font-size:14.5px;line-height:1.6;color:var(--txt-inv-2)}
 .vg-trustpilot-link{display:inline-flex;align-items:center;gap:14px;margin-bottom:20px;padding:15px 20px;
   border:1px solid rgba(255,255,255,.16);border-radius:var(--r-pill);color:#fff;text-decoration:none;

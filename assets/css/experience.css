@@ -6,7 +6,7 @@
 .experience-section{
   --ex-orange:#eb5017; --ex-cyan:#37c8d6; --ex-aqua:rgba(55,200,214,.22); --ex-amber:#F5A65B;
   position:relative;overflow:hidden;background:#FAF7F4;color:#111111;
-  padding:clamp(56px,7vw,110px) 0}
+  padding:var(--section-space) 0}
 .experience-section::before{
   content:'';position:absolute;top:0;left:0;right:0;height:1px;
   background:linear-gradient(90deg,transparent,var(--ex-cyan) 20%,var(--ex-orange) 50%,var(--ex-cyan) 80%,transparent);
@@ -21,7 +21,7 @@
 @keyframes dotMove{from{left:0}to{left:calc(20% * 4)}}
 @keyframes badgePulse{0%,100%{opacity:.6}50%{opacity:1}}
 
-.experience-head{margin-bottom:clamp(24px,3vw,36px)}
+.experience-head{margin-bottom:var(--section-gap)}
 .experience-head h2{font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:var(--ls-h2);color:#151515;margin-bottom:8px}
 .experience-head h2 span{color:var(--ex-orange)}
 .experience-subtitle{max-width:52ch;font-size:var(--fs-lead);color:#58585E;line-height:1.6}

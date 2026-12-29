@@ -27,7 +27,7 @@
 .ho-head .lead{font-size:var(--fs-lead);color:#6E6E73;margin-top:10px;max-width:52ch}
 
 /* two bundles — featured left, cable pack right */
-.ho-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:stretch}
+.ho-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:var(--grid-gap);align-items:stretch}
 .ho-card{position:relative;display:flex;flex-direction:column;min-width:0;
   padding:20px;border-radius:var(--r-card);overflow:hidden;
   background:rgba(255,255,255,.55);border:1px solid rgba(17,17,17,.08);
@@ -57,7 +57,7 @@
   letter-spacing:-.03em;color:#111111}
 .ho-desc{font-size:12.5px;line-height:1.45;color:#6E6E73}
 .ho-option-label{font-size:12px;color:#6E6E73}
-.ho-select{appearance:none;width:100%;min-height:40px;padding:0 34px 0 14px;
+.ho-select{appearance:none;width:100%;min-height:var(--control-height);padding:0 34px 0 14px;
   border:1px solid rgba(17,17,17,.10);border-radius:var(--r-pill);background:#FFFFFF;
   color:#111111;font-size:12px;font-weight:600;cursor:pointer;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");

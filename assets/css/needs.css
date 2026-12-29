@@ -1,20 +1,16 @@
 /* Volta everyday charging image gallery */
 .needs-section{
-  padding:clamp(72px,8vw,120px) 0;
+  padding:var(--section-space) 0;
   background:#F8F6F3;
   color:#151515;
 }
-.needs-container{
-  width:min(100%,1600px);
-  margin-inline:auto;
-  padding-inline:5vw;
-}
+.needs-container{width:min(100% - var(--g)*2,var(--w));margin-inline:auto}
 .needs-header{
   display:flex;
   align-items:flex-end;
   justify-content:space-between;
   gap:32px;
-  margin-bottom:clamp(28px,3.2vw,48px);
+  margin-bottom:var(--section-gap);
 }
 .needs-heading{min-width:0}
 .needs-eyebrow{
@@ -43,7 +39,7 @@
   display:grid;
   grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));
   grid-template-rows:repeat(2,minmax(220px,1fr));
-  gap:18px;
+  gap:var(--grid-gap);
 }
 .needs-image{
   position:relative;
@@ -51,7 +47,7 @@
   min-height:0;
   margin:0;
   overflow:hidden;
-  border-radius:18px;
+  border-radius:var(--r-card);
   background:#EAE7E2;
   aspect-ratio:1.08;
 }
@@ -83,15 +79,13 @@
   .needs-image:not(.needs-image--feature){aspect-ratio:1.15}
 }
 @media(max-width:640px){
-  .needs-section{padding:64px 0 72px}
-  .needs-container{padding-inline:20px}
+  .needs-section{padding:var(--section-space) 0}
   .needs-header{display:block;margin-bottom:24px}
   .needs-eyebrow{margin-bottom:10px}
   .needs-heading h2{font-size:clamp(36px,9vw,50px)}
   .needs-intro{margin-top:12px;font-size:15px}
-  .needs-grid{grid-template-columns:1fr;gap:12px}
+  .needs-grid{grid-template-columns:1fr;gap:var(--space-3)}
   .needs-image--feature{grid-column:auto;aspect-ratio:1.12}
   .needs-image:not(.needs-image--feature){aspect-ratio:1.28}
-  .needs-image{border-radius:16px}
 }
 @media(prefers-reduced-motion:reduce){.needs-image img{transition:none}}

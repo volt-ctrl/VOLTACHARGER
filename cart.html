@@ -12,18 +12,18 @@
 <body>
 <div id="site-header"></div>
 <main id="main">
- <div class="c" style="padding-bottom:clamp(48px,6vw,92px)">
+  <div class="c cart-page">
   <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Your bag</span></nav>
-  <h1 style="margin-bottom:32px">Your bag.</h1>
+   <h1>Your bag.</h1>
 
   <div class="cart-layout" id="cart-layout">
     <section aria-label="Bag items">
       <div id="cart-lines"></div>
-      <p class="meta" style="margin-top:20px">Prices are shown in the currency of their verified source. The final total is calculated by Shopify at checkout.</p>
+       <p class="meta cart-meta">Prices are shown in the currency of their verified source. The final total is calculated by Shopify at checkout.</p>
     </section>
 
     <aside class="summary" aria-label="Order summary">
-      <h2 style="font-size:24px;margin-bottom:20px">Order summary</h2>
+       <h2 class="summary-title">Order summary</h2>
       <dl id="summary-lines"></dl>
       <div class="total"><span>Subtotal</span><span id="summary-total"></span></div>
       <p class="note">Tax included. Shipping calculated at checkout.</p>
@@ -33,10 +33,10 @@
   </div>
  </div>
 
-  <section class="sheet-wrap light" style="margin-top:56px" aria-labelledby="cross-title">
+   <section class="sheet-wrap light cart-cross" aria-labelledby="cross-title">
     <div class="sheet">
       <div class="c">
-        <div class="section-head" style="margin-bottom:32px"><h2 id="cross-title">Complete your setup.</h2></div>
+         <div class="section-head cart-cross-head"><h2 id="cross-title">Complete your setup.</h2></div>
         <div class="grid-3" id="cross-sell"></div>
       </div>
     </div>

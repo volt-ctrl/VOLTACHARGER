@@ -9,11 +9,11 @@
   --su-or-deep:#d2430f;
   --su-ink:#151515;
   --su-muted:#625f5b;
-  padding:clamp(64px,7.5vw,112px) 0;
+  padding:var(--section-space) 0;
   background:#F8F6F3;color:var(--su-ink);
   border-top:1px solid rgba(17,17,17,.06)
 }
-.setup-head{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(28px,3.4vw,44px)}
+.setup-head{display:flex;flex-direction:column;gap:var(--space-3);margin-bottom:var(--section-gap)}
 .setup-head::before{content:"";width:52px;height:3px;border-radius:2px;background:var(--su-or)}
 .setup-head h2{margin:0;color:var(--su-ink);
   font:700 clamp(34px,4.4vw,56px)/1.04 var(--font,Montserrat,Arial,sans-serif);letter-spacing:-.048em}
@@ -21,7 +21,7 @@
   font:400 clamp(15px,1.2vw,17px)/1.55 var(--font,Montserrat,Arial,sans-serif)}
 
 .setup-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(14px,1.8vw,22px);align-items:stretch}
+  gap:var(--grid-gap);align-items:stretch}
 .setup-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;
   background:#FFFFFF;border:1px solid rgba(17,17,17,.06);border-radius:20px;
   transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}

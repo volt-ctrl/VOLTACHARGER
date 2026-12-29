@@ -6,21 +6,17 @@
   --built-orange:#F15A24;
   position:relative;
   overflow:hidden;
-  padding:clamp(72px,8vw,128px) 0 clamp(80px,9vw,140px);
+  padding:var(--section-space) 0;
   color:#F7F5F2;
   background:#080808;
 }
-.built-container{
-  width:min(100%,1600px);
-  margin-inline:auto;
-  padding-inline:5vw;
-}
+.built-container{width:min(100% - var(--g)*2,var(--w));margin-inline:auto}
 .built-header{
   display:grid;
   grid-template-columns:minmax(0,1.55fr) minmax(260px,.65fr);
   align-items:center;
-  column-gap:clamp(36px,5vw,84px);
-  margin-bottom:clamp(38px,4vw,62px);
+  column-gap:var(--section-gap);
+  margin-bottom:var(--section-gap);
 }
 .built-kicker{
   display:flex;
@@ -30,7 +26,7 @@
   color:var(--built-orange);
   font:600 12px/1.2 ui-monospace,"SFMono-Regular",Menlo,Monaco,Consolas,monospace;
   letter-spacing:.27em;
-  white-space:nowrap;
+  text-wrap:balance;
 }
 .built-kicker span{
   display:inline-block;
@@ -65,7 +61,7 @@
   display:grid;
   grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));
   grid-template-rows:repeat(2,minmax(230px,1fr));
-  gap:20px;
+  gap:var(--grid-gap);
   align-items:stretch;
 }
 .built-card{
@@ -180,8 +176,8 @@
 .built-card:focus-visible{outline:3px solid var(--built-orange);outline-offset:4px}
 
 @media(max-width:1100px){
-  .built-heading h2{font-size:clamp(54px,7vw,78px)}
-  .built-header{grid-template-columns:minmax(0,1.35fr) minmax(240px,.7fr);column-gap:36px}
+  .built-heading h2{font-size:clamp(48px,6.6vw,72px)}
+  .built-header{grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);column-gap:var(--space-5)}
   .built-grid{grid-template-rows:repeat(2,minmax(205px,1fr));gap:16px}
   .built-card{border-radius:18px}
 }
@@ -191,8 +187,7 @@
   .built-card:not(.built-card--feature){aspect-ratio:1.18}
 }
 @media(max-width:760px){
-  .built-section{padding:68px 0 78px}
-  .built-container{padding-inline:20px}
+  .built-section{padding:var(--section-space) 0}
   .built-header{grid-template-columns:1fr;gap:16px;margin-bottom:28px}
   .built-kicker{margin-bottom:14px;letter-spacing:.22em}
   .built-heading h2{font-size:clamp(48px,10vw,72px);white-space:normal}
@@ -204,7 +199,6 @@
   .built-card__copy{bottom:20px}
 }
 @media(max-width:420px){
-  .built-container{padding-inline:16px}
   .built-heading h2{font-size:clamp(43px,11vw,56px)}
   .built-card{aspect-ratio:1.28}
   .built-card--feature{aspect-ratio:.98}
