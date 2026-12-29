@@ -382,7 +382,55 @@ const VOLTAGO_COMP = {
     image:'assets/img/holiday/powerbank-bundle.webp',
     alt:'VoltaGo MAX + Volta MAX Cable holiday bundle'
   },
-  newsletter:{ heading:'Stay in the Loop', text:'Be the first to know about new products, offers and updates from Volta.' }
+  newsletter:{ heading:'Stay in the Loop', text:'Be the first to know about new products, offers and updates from Volta.' },
+  /* Three distinct verified video experiences from official Volta sources */
+  demoVideo:{
+    src:'assets/video/voltago-1304418.mp4',
+    poster:'assets/video/voltago-1304418.jpg',
+    duration:'1:24'
+  },
+  guideVideos:{
+    heading:'Get to Know Your <em>VoltaGo MAX</em>',
+    sub:'Everything you need to understand, set up and get the most from your power bank.',
+    featured:{
+      title:'VOLTAGO MAX — Charge Everything Everywhere',
+      desc:'An introduction to 27,000mAh capacity, 223W total output, multiple ports and Qi2 wireless charging.',
+      poster:'assets/video/voltago-guide-intro.webp',
+      src:'https://www.voltacharger.com/cdn/shop/videos/c/vp/1373233b1f3e464bbb5936f1577d3f22/1373233b1f3e464bbb5936f1577d3f22.HD-1080p-7.2Mbps-48262150.mp4?v=0',
+      source:'Volta product page'
+    },
+    supporting:[{
+      title:'VoltaGo MAX Product Demonstration',
+      desc:'See the power bank, magnetic pad and LCD display in action.',
+      poster:'assets/video/voltago-1304418.jpg',
+      src:'assets/video/voltago-1304418.mp4',
+      duration:'1:24',
+      source:'Official Volta demo'
+    }]
+  },
+  expertVideos:{
+    heading:'What the <em>Experts</em> Are Saying',
+    sub:'Independent perspectives from creators who have tested VoltaGo MAX.',
+    featured:{
+      title:'The Most Future Rich Powerbank',
+      reviewer:'Joshua Vergara',
+      poster:'assets/video/voltago-expert-joshua.webp',
+      src:'https://www.voltacharger.com/cdn/shop/videos/c/vp/88467413c8214190b9e28852a8e60715/88467413c8214190b9e28852a8e60715.HD-720p-1.6Mbps-48118914.mp4?v=0',
+      source:'Volta product page'
+    }
+  },
+  /* Genuine customer photograph/video review thumbnails plus clearly
+     labelled Unsplash portrait placeholders for forthcoming video stories. */
+  feedbackVideos:[
+    { src:'assets/img/voltago/reviews/customer-3.webp', type:'video', real:true,
+      label:'Customer video review', url:STORE + '/products/voltago-max-powerbank' },
+    { src:'assets/img/stories/story-curly-640.webp', type:'placeholder',
+      label:'Video testimonial coming soon', credit:'Nolan Manning / Unsplash' },
+    { src:'assets/img/stories/story-cafe-640.webp', type:'placeholder',
+      label:'Video testimonial coming soon', credit:'İlker Kurtel / Unsplash' },
+    { src:'assets/img/stories/story-outdoor-640.webp', type:'placeholder',
+      label:'Video testimonial coming soon', credit:'Slav Romanov / Unsplash' }
+  ]
 };
 
 /* Conflicts and gaps that need explicit review decisions. Documented,

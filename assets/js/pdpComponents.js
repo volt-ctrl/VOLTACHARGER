@@ -341,7 +341,7 @@ const PDPComponents = (() => {
         <button type="button" class="pdp-lightbox__close" data-lightbox-close aria-label="Close viewer">×</button>
         <img data-lightbox-img alt="" hidden>
         <div class="pdp-lightbox__video" data-lightbox-video hidden>
-          <video id="pdp-lightbox-video" playsinline muted preload="none" aria-label="Product demonstration"></video>
+          <video id="pdp-lightbox-video" playsinline muted controls preload="none" aria-label="Product demonstration"></video>
           <div class="pdp-lightbox__controls">
             <button type="button" class="pdp-lightbox__btn" data-lightbox-toggle aria-label="Pause video">❚❚ Pause</button>
             <button type="button" class="pdp-lightbox__btn" data-lightbox-mute aria-label="Unmute video">Sound off</button>
@@ -366,6 +366,7 @@ const PDPComponents = (() => {
       if(box.hidden) return;
       stop(); box.hidden = true; document.body.classList.remove('pdp-lightbox-open');
       img.hidden = true; videoWrap.hidden = true; img.classList.remove('is-zoomed');
+      if(ctx.onModalClose) ctx.onModalClose();
       if(trigger && document.contains(trigger)) trigger.focus();
       trigger = null;
     };
@@ -376,17 +377,23 @@ const PDPComponents = (() => {
       box.hidden = false; document.body.classList.add('pdp-lightbox-open');
       box.querySelector('.pdp-lightbox__close').focus();
     };
-    ctx.openVideo = () => {
-      const m = C.mediaFor(ctx.product);
-      if(!m.demoVideo) return;
+    ctx.openMedia = (media) => {
+      if(!media || !media.src) return;
+      if(ctx.onModalOpen) ctx.onModalOpen();
       trigger = document.activeElement;
       img.hidden = true; videoWrap.hidden = false;
-      video.src = m.demoVideo.src; video.muted = true;
+      video.poster = media.poster || '';
+      video.setAttribute('aria-label', media.title || ctx.product.title + ' video');
+      video.src = media.src; video.muted = true;
       mute.textContent = 'Sound off'; mute.setAttribute('aria-label', 'Unmute video');
       replay.hidden = true;
       box.hidden = false; document.body.classList.add('pdp-lightbox-open');
       box.querySelector('.pdp-lightbox__close').focus();
       video.play().catch(() => {});
+    };
+    ctx.openVideo = () => {
+      const m = C.mediaFor(ctx.product);
+      if(m.demoVideo) ctx.openMedia({ src:m.demoVideo.src, poster:m.demoVideo.poster });
     };
     box.addEventListener('click', e => {
       if(e.target.closest('[data-lightbox-close]')) close();
