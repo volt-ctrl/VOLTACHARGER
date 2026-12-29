@@ -112,168 +112,66 @@ document.addEventListener('DOMContentLoaded', () => {
     }).join('');
   }
 
-  /* ---------- on-demand product demo player ---------- */
-  const modal = document.getElementById('hd-demo-modal');
-  const demoVideo = document.getElementById('hd-demo-video');
-  const demoTitle = document.getElementById('hd-demo-title');
-  const demoLoading = document.getElementById('hd-demo-loading');
-  const demoError = document.getElementById('hd-demo-error');
-  const demoBtnToggle = modal && modal.querySelector('[data-demo-toggle]');
-  const demoBtnMute = modal && modal.querySelector('[data-demo-mute]');
-  const demoReplay = modal && modal.querySelector('[data-demo-replay]');
-  const demoBar = document.getElementById('hd-demo-bar');
-  let demoTrigger = null;
-  let currentDemoId = null;
-
-  /* ---------- silent on-slide preview playback ----------
-     Only the active slide's preview is loaded and playing; it is paused
-     whenever the modal opens, the tab is hidden, or the slide changes.
-     Autoplay failure or a load error simply leaves the product image
-     visible underneath the video. */
+  /* ---------- shared homepage / product demo player ---------- */
   function previewNode(){ return side.querySelector('[data-preview-video]'); }
   function previewStop(){
-    const v = previewNode();
-    if(v && !v.paused) v.pause();
+    const video = previewNode();
+    if(video && !video.paused) video.pause();
   }
   function previewStart(){
-    const v = previewNode();
-    if(!v) return;
-    const s = slides[index];
-    if(!s || !s.video || reduce || (modal && !modal.hidden)) return;
-    if(v.dataset.loaded !== s.id){
-      v.dataset.loaded = s.id;
-      v.src = s.video.src;
+    const video = previewNode();
+    if(!video) return;
+    const slide = slides[index];
+    if(!slide || !slide.video || reduce || (modal && !modal.hidden)) return;
+    if(video.dataset.loaded !== slide.id){
+      video.dataset.loaded = slide.id;
+      video.src = slide.video.src;
     }
-    /* play() itself starts the deferred (preload="none") fetch; a rejection
-       simply means autoplay was blocked and the product image stays visible. */
-    v.play().catch(() => {});
+    video.play().catch(() => {});
   }
   if(side){
-    side.addEventListener('playing', e => {
-      if(e.target.matches && e.target.matches('[data-preview-video]')){
-        const p = e.target.closest('.hd-preview');
-        if(p) p.classList.add('is-live');
+    side.addEventListener('playing', event => {
+      if(event.target.matches && event.target.matches('[data-preview-video]')){
+        const preview = event.target.closest('.hd-preview');
+        if(preview) preview.classList.add('is-live');
       }
     }, true);
-    side.addEventListener('error', e => {
-      if(e.target.matches && e.target.matches('[data-preview-video]')){
-        const p = e.target.closest('.hd-preview');
-        if(p) p.classList.remove('is-live');
+    side.addEventListener('error', event => {
+      if(event.target.matches && event.target.matches('[data-preview-video]')){
+        const preview = event.target.closest('.hd-preview');
+        if(preview) preview.classList.remove('is-live');
       }
     }, true);
   }
 
-  function demoStop(){
-    if(!demoVideo) return;
-    demoVideo.pause();
-    demoVideo.removeAttribute('src');
-    demoVideo.load();
-    if(demoLoading) demoLoading.hidden = false;
-    if(demoError) demoError.hidden = true;
-    if(demoReplay) demoReplay.hidden = true;
-    if(demoBar) demoBar.style.width = '0%';
-    currentDemoId = null;
-  }
-  function demoClose(restoreFocus){
-    if(!modal || modal.hidden) return;
-    demoStop();
-    modal.hidden = true;
-    document.body.classList.remove('hd-demo-open');
-    if(restoreFocus && demoTrigger && document.contains(demoTrigger)) demoTrigger.focus();
-    demoTrigger = null;
-    resume();
-  }
-  function demoLoad(){
-    if(!demoVideo || !currentDemoId) return;
-    const s = slides.find(x => x.id === currentDemoId);
-    if(!s || !s.video) return;
-    demoLoading.hidden = false;
-    demoError.hidden = true;
-    demoReplay.hidden = true;
-    demoVideo.addEventListener('canplay', () => {
-      demoLoading.hidden = true;
-      demoVideo.play().catch(() => {
-        demoBtnToggle.textContent = '▶ Play';
-        demoBtnToggle.setAttribute('aria-label', 'Play video');
-      });
-    }, { once:true });
-    demoVideo.src = s.video.src;
-    demoVideo.load();
-  }
+  let currentDemoId = null;
+  const videoPlayer = VoltaVideoModal.mount({
+    idPrefix:'hd-demo',
+    onClose: ({ restoreFocus } = {}) => {
+      currentDemoId = null;
+      resume();
+      if(restoreFocus) previewStart();
+    }
+  });
+  const modal = videoPlayer.element;
+  const demoVideo = videoPlayer.video;
+
+  function demoClose(restoreFocus = true){ videoPlayer.close(restoreFocus); }
   function demoOpen(id, trigger){
     const s = slides.find(x => x.id === id);
-    if(!modal || !demoVideo || !s || !s.video) return;
-    demoStop();
+    if(!s || !s.video) return;
     previewStop();
     pause();
-    demoTrigger = trigger;
     currentDemoId = id;
-    demoTitle.textContent = s.headline;
-    demoVideo.setAttribute('aria-label', s.headline + ' official product demonstration');
-    demoVideo.muted = true;
-    demoBtnMute.textContent = 'Sound off';
-    demoBtnMute.setAttribute('aria-label', 'Unmute video');
-    demoBtnToggle.textContent = '❚❚ Pause';
-    demoBtnToggle.setAttribute('aria-label', 'Pause video');
-    modal.hidden = false;
-    document.body.classList.add('hd-demo-open');
-    demoLoad();
-    modal.querySelector('.hd-demo-modal__close').focus();
+    videoPlayer.open({
+      src:s.video.src, poster:s.video.poster, title:s.headline,
+      kicker:'OFFICIAL PRODUCT DEMONSTRATION', autoplay:true, muted:true
+    }, trigger);
   }
-  if(modal && demoVideo){
-    demoVideo.addEventListener('canplay', () => { demoLoading.hidden = true; demoError.hidden = true; });
-    demoVideo.addEventListener('playing', () => {
-      demoLoading.hidden = true;
-      demoReplay.hidden = true;
-      demoBtnToggle.textContent = '❚❚ Pause';
-      demoBtnToggle.setAttribute('aria-label', 'Pause video');
-    });
-    demoVideo.addEventListener('pause', () => {
-      if(!demoVideo.ended){
-        demoBtnToggle.textContent = '▶ Play';
-        demoBtnToggle.setAttribute('aria-label', 'Play video');
-      }
-    });
-    demoVideo.addEventListener('ended', () => {
-      demoReplay.hidden = false;
-      demoBtnToggle.textContent = '↻ Replay';
-      demoBtnToggle.setAttribute('aria-label', 'Replay video');
-    });
-    demoVideo.addEventListener('error', () => {
-      demoLoading.hidden = true;
-      demoError.hidden = false;
-      demoBtnToggle.textContent = '▶ Play';
-      demoBtnToggle.setAttribute('aria-label', 'Play video');
-    });
-    demoVideo.addEventListener('timeupdate', () => {
-      if(demoVideo.duration) demoBar.style.width = (demoVideo.currentTime / demoVideo.duration * 100) + '%';
-    });
-    stage.addEventListener('click', e => {
-      const btn = e.target.closest('[data-demo-open]');
-      if(btn) demoOpen(btn.dataset.demoOpen, btn);
-    });
-    modal.addEventListener('click', e => {
-      if(e.target.closest('[data-demo-close]')){ demoClose(true); previewStart(); }
-      else if(e.target.closest('[data-demo-toggle]')){
-        if(demoVideo.ended || !demoVideo.getAttribute('src')) demoLoad();
-        else if(demoVideo.paused) demoVideo.play().catch(() => {});
-        else demoVideo.pause();
-      }
-      else if(e.target.closest('[data-demo-mute]')){
-        demoVideo.muted = !demoVideo.muted;
-        demoBtnMute.textContent = demoVideo.muted ? 'Sound off' : 'Sound on';
-        demoBtnMute.setAttribute('aria-label', demoVideo.muted ? 'Unmute video' : 'Mute video');
-      }
-      else if(e.target.closest('[data-demo-retry]')) demoLoad();
-      else if(e.target.closest('[data-demo-replay]')){
-        demoVideo.currentTime = 0;
-        demoVideo.play().catch(() => {});
-      }
-    });
-    document.addEventListener('keydown', e => {
-      if(e.key === 'Escape' && !modal.hidden){ demoClose(true); previewStart(); }
-    });
-  }
+  stage.addEventListener('click', e => {
+    const btn = e.target.closest('[data-demo-open]');
+    if(btn) demoOpen(btn.dataset.demoOpen, btn);
+  });
 
   /* ---------- controller ---------- */
   let index = 0;

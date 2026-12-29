@@ -47,6 +47,9 @@
   --sh-float:0 10px 30px rgba(20,20,25,.08);
   --sh-sticky:0 8px 30px rgba(0,0,0,.2);
   --sh-control:0 3px 14px rgba(0,0,0,.16);
+  --sh-modal:0 28px 80px rgba(0,0,0,.5);
+  --modal-overlay:rgba(10,10,12,.78); --modal-surface:#151515; --modal-stage:#0b0b0c;
+  --modal-accent:#f15a24; --modal-accent-soft:rgba(241,90,36,.16); --modal-focus:#37c8d6;
 
   /* layout rhythm */
   --w:1280px; --g:clamp(16px,3.6vw,56px); --h:64px;

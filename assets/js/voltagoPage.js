@@ -490,7 +490,7 @@ const VoltaGoPage = (() => {
     };
 
     thumbs.forEach(btn => btn.addEventListener('click', () => {
-      if(btn.dataset.vgVideo){ ctx.openVideo && ctx.openVideo(); return; }
+      if(btn.dataset.vgVideo){ ctx.openVideo && ctx.openVideo(btn); return; }
       if(btn.dataset.vgExploded === 'true'){
         if(!explodedView) return;
         lastImageThumb = lastImageThumb || thumbs[0];
@@ -533,7 +533,8 @@ const VoltaGoPage = (() => {
     });
     explodedReset?.addEventListener('click', () => resetExploded());
     explodedClose?.addEventListener('click', () => closeExploded());
-    document.querySelector('[data-vg-zoom]')?.addEventListener('click', () => ctx.openZoom && ctx.openZoom(main.src));
+    const zoomBtn = document.querySelector('[data-vg-zoom]');
+    zoomBtn?.addEventListener('click', () => ctx.openZoom && ctx.openZoom(main.src, zoomBtn));
 
     /* Pointer-driven metallic reflection on the hero product image.
        CSS custom properties only — no animation loop, desktop hover only. */
@@ -559,7 +560,8 @@ const VoltaGoPage = (() => {
 
     /* Looping silent product demo preview beneath the hero */
     const previewPlay = () => {
-      if(!preview || reduce || document.hidden || document.body.classList.contains('pdp-lightbox-open')) return;
+      if(!preview || reduce || document.hidden || document.body.classList.contains('pdp-lightbox-open')
+        || document.body.classList.contains('hd-demo-open')) return;
       pauseInlinePreviews(preview);
       preview.play().catch(() => preview.classList.add('is-blocked'));
     };
@@ -574,7 +576,8 @@ const VoltaGoPage = (() => {
        while this section is on screen. Source is set lazily so the autoplay
        attribute cannot start it before it is visible. */
     const expertPlay = () => {
-      if(!expertVideo || reduce || document.hidden || document.body.classList.contains('pdp-lightbox-open')) return;
+      if(!expertVideo || reduce || document.hidden || document.body.classList.contains('pdp-lightbox-open')
+        || document.body.classList.contains('hd-demo-open')) return;
       pauseInlinePreviews(expertVideo);
       if(!expertVideo.getAttribute('src')) expertVideo.src = expertMedia.src;
       expertVideo.muted = !expertSoundEnabled;
@@ -621,13 +624,13 @@ const VoltaGoPage = (() => {
     };
     ctx.onModalClose = () => { if(previewVisible) previewPlay(); if(expertVisible) expertPlay(); };
     document.querySelectorAll('[data-vg-demo]').forEach(b => b.addEventListener('click', () => {
-      if(ctx.openMedia) ctx.openMedia({ src:C.demoVideo.src, poster:C.demoVideo.poster, title:p.title + ' demonstration' });
-      else ctx.openVideo && ctx.openVideo();
+      if(ctx.openMedia) ctx.openMedia({ src:C.demoVideo.src, poster:C.demoVideo.poster, title:p.title + ' demonstration' }, b);
+      else ctx.openVideo && ctx.openVideo(b);
     }));
     document.querySelectorAll('[data-vg-play]').forEach(btn => btn.addEventListener('click', () => {
       const media = btn.dataset.vgPlay === 'guide' ? C.guideVideos.featured
         : btn.dataset.vgPlay === 'expert' ? C.expertVideos.featured : C.demoVideo;
-      if(ctx.openMedia) ctx.openMedia({ src:media.src, poster:media.poster, title:media.title || p.title + ' demonstration' });
+      if(ctx.openMedia) ctx.openMedia({ src:media.src, poster:media.poster, title:media.title || p.title + ' demonstration' }, btn);
     }));
     document.querySelectorAll('[data-vg-coming-soon]').forEach(btn =>
       btn.addEventListener('click', () => typeof toast === 'function' && toast('Customer video coming soon.')));

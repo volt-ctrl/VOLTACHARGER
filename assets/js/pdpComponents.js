@@ -74,10 +74,11 @@ const PDPComponents = (() => {
         });
         return;
       }
-      if(e.target.closest('[data-gallery-video]') && typeof ctx.openVideo === 'function') ctx.openVideo();
+      const videoBtn = e.target.closest('[data-gallery-video]');
+      if(videoBtn && typeof ctx.openVideo === 'function') ctx.openVideo(videoBtn);
     });
     const zoomBtn = root.querySelector('[data-gallery-zoom]');
-    if(zoomBtn) zoomBtn.addEventListener('click', () => ctx.openZoom && ctx.openZoom(main.src));
+    if(zoomBtn) zoomBtn.addEventListener('click', () => ctx.openZoom && ctx.openZoom(main.src, zoomBtn));
   }
 
   /* ---------- 2. ProductInformation ---------- */
@@ -333,30 +334,13 @@ const PDPComponents = (() => {
     }
   }
 
-  /* ---------- shared zoom + video lightbox (gallery interaction) ---------- */
+  /* ---------- shared image zoom + homepage video modal ---------- */
   function GalleryOverlays(){
     return `<div class="pdp-lightbox" id="pdp-lightbox" hidden>
       <div class="pdp-lightbox__back" data-lightbox-close></div>
-      <div class="pdp-lightbox__panel" role="dialog" aria-modal="true" aria-label="Product media viewer">
-        <button type="button" class="pdp-lightbox__close" data-lightbox-close aria-label="Close viewer">×</button>
+      <div class="pdp-lightbox__panel" role="dialog" aria-modal="true" aria-label="Product image viewer">
+        <button type="button" class="pdp-lightbox__close" data-lightbox-close aria-label="Close image viewer">×</button>
         <img data-lightbox-img alt="" hidden>
-        <div class="pdp-lightbox__video" data-lightbox-video hidden>
-          <div class="pdp-lightbox__frame" data-lightbox-frame>
-            <video id="pdp-lightbox-video" playsinline muted preload="none" aria-label="Product demonstration"></video>
-            <div class="pdp-lightbox__loading" data-lightbox-loading role="status" aria-live="polite">Loading video…</div>
-            <div class="pdp-lightbox__error" data-lightbox-error hidden role="alert"><p>This video could not be loaded.</p>
-              <button type="button" class="pdp-lightbox__btn" data-lightbox-retry>Try again</button></div>
-            <button type="button" class="pdp-lightbox__replay" data-lightbox-replay hidden>↻ Replay</button>
-          </div>
-          <div class="pdp-lightbox__controls">
-            <button type="button" class="pdp-lightbox__btn" data-lightbox-toggle aria-label="Pause video">❚❚</button>
-            <button type="button" class="pdp-lightbox__btn" data-lightbox-mute aria-label="Unmute video">Sound off</button>
-            <input type="range" class="pdp-lightbox__seek" data-lightbox-seek min="0" max="100" step="0.1" value="0" aria-label="Seek video">
-            <span class="pdp-lightbox__time" data-lightbox-time>0:00 / 0:00</span>
-            <input type="range" class="pdp-lightbox__volume" data-lightbox-volume min="0" max="1" step="0.05" value="1" aria-label="Volume">
-            <button type="button" class="pdp-lightbox__btn" data-lightbox-fullscreen aria-label="Enter fullscreen">⛶</button>
-          </div>
-        </div>
       </div>
     </div>`;
   }
@@ -364,132 +348,54 @@ const PDPComponents = (() => {
     const box = root.querySelector('#pdp-lightbox');
     if(!box) return;
     const img = box.querySelector('[data-lightbox-img]');
-    const videoWrap = box.querySelector('[data-lightbox-video]');
-    const frame = box.querySelector('[data-lightbox-frame]');
-    const video = box.querySelector('#pdp-lightbox-video');
-    const toggle = box.querySelector('[data-lightbox-toggle]');
-    const mute = box.querySelector('[data-lightbox-mute]');
-    const seek = box.querySelector('[data-lightbox-seek]');
-    const volume = box.querySelector('[data-lightbox-volume]');
-    const timeEl = box.querySelector('[data-lightbox-time]');
-    const fullscreen = box.querySelector('[data-lightbox-fullscreen]');
-    const loading = box.querySelector('[data-lightbox-loading]');
-    const errorBox = box.querySelector('[data-lightbox-error]');
-    const replay = box.querySelector('[data-lightbox-replay]');
-    let trigger = null;
-    let seeking = false;
-    const fmt = s => {
-      if(!isFinite(s)) return '0:00';
-      const m = Math.floor(s / 60), r = Math.floor(s % 60);
-      return m + ':' + String(r).padStart(2,'0');
-    };
-    const stop = () => {
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
-      loading.hidden = false;
-      errorBox.hidden = true;
-      replay.hidden = true;
-      seek.value = 0;
-      timeEl.textContent = '0:00 / 0:00';
-    };
-    const close = () => {
+    let imageTrigger = null;
+    const videoModal = VoltaVideoModal.mount({
+      idPrefix:'pdp-demo',
+      onOpen:() => { if(ctx.onModalOpen) ctx.onModalOpen(); },
+      onClose:() => { if(ctx.onModalClose) ctx.onModalClose(); }
+    });
+    const closeImage = () => {
       if(box.hidden) return;
-      stop(); box.hidden = true; document.body.classList.remove('pdp-lightbox-open');
-      img.hidden = true; videoWrap.hidden = true; img.classList.remove('is-zoomed');
+      box.hidden = true;
+      document.body.classList.remove('pdp-lightbox-open');
+      img.hidden = true;
+      img.removeAttribute('src');
+      img.classList.remove('is-zoomed');
       if(ctx.onModalClose) ctx.onModalClose();
-      if(trigger && document.contains(trigger)) trigger.focus();
-      trigger = null;
+      if(imageTrigger && document.contains(imageTrigger)) imageTrigger.focus();
+      imageTrigger = null;
     };
-    ctx.openZoom = (src) => {
-      trigger = document.activeElement;
-      stop(); videoWrap.hidden = true; img.hidden = false;
-      img.src = src; img.alt = ctx.product.title; img.classList.remove('is-zoomed');
-      box.hidden = false; document.body.classList.add('pdp-lightbox-open');
-      box.querySelector('.pdp-lightbox__close').focus();
-    };
-    ctx.openMedia = (media) => {
-      if(!media || !media.src) return;
+    ctx.openZoom = (src, opener = document.activeElement) => {
+      imageTrigger = opener;
       if(ctx.onModalOpen) ctx.onModalOpen();
-      /* Only one video plays at a time */
-      document.querySelectorAll('video').forEach(v => { if(v !== video && !v.paused) v.pause(); });
-      trigger = document.activeElement;
-      img.hidden = true; videoWrap.hidden = false;
-      video.poster = media.poster || '';
-      video.setAttribute('aria-label', media.title || ctx.product.title + ' video');
-      video.src = media.src; video.muted = true; video.volume = 1;
-      volume.value = '1';
-      mute.textContent = 'Sound off'; mute.setAttribute('aria-label', 'Unmute video');
-      loading.hidden = false; errorBox.hidden = true; replay.hidden = true;
-      box.hidden = false; document.body.classList.add('pdp-lightbox-open');
+      img.src = src;
+      img.alt = ctx.product.title;
+      img.classList.remove('is-zoomed');
+      img.hidden = false;
+      box.hidden = false;
+      document.body.classList.add('pdp-lightbox-open');
       box.querySelector('.pdp-lightbox__close').focus();
-      video.play().catch(() => { toggle.textContent = '▶ Play'; });
     };
-    ctx.openVideo = () => {
-      const m = C.mediaFor(ctx.product);
-      if(m.demoVideo) ctx.openMedia({ src:m.demoVideo.src, poster:m.demoVideo.poster });
+    ctx.openMedia = (media, opener = document.activeElement) => {
+      if(!media || !media.src) return;
+      return videoModal.open({
+        ...media,
+        title:media.title || ctx.product.title + ' demonstration',
+        kicker:media.kicker || 'OFFICIAL PRODUCT DEMONSTRATION'
+      }, opener);
     };
-    box.addEventListener('click', e => {
-      if(e.target.closest('[data-lightbox-close]')) close();
-      else if(e.target === img) img.classList.toggle('is-zoomed');
-      else if(e.target.closest('[data-lightbox-toggle]')){
-        if(video.ended){ video.currentTime = 0; video.play().catch(() => {}); }
-        else if(video.paused) video.play().catch(() => {});
-        else video.pause();
-      }
-      else if(e.target.closest('[data-lightbox-mute]')){
-        video.muted = !video.muted;
-        if(!video.muted && video.volume === 0){ video.volume = 1; volume.value = '1'; }
-        mute.textContent = video.muted ? 'Sound off' : 'Sound on';
-        mute.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
-      }
-      else if(e.target.closest('[data-lightbox-retry]')) ctx.openMedia({ src:video.getAttribute('data-retry-src') || video.src, poster:video.poster });
-      else if(e.target.closest('[data-lightbox-replay]')){ video.currentTime = 0; video.play().catch(() => {}); }
-      else if(e.target.closest('[data-lightbox-fullscreen]')){
-        if(document.fullscreenElement) document.exitFullscreen().catch(() => {});
-        else if(frame.requestFullscreen) frame.requestFullscreen().catch(() => {});
-      }
+    ctx.openVideo = (opener = document.activeElement) => {
+      const media = C.mediaFor(ctx.product).demoVideo;
+      if(media) ctx.openMedia(media, opener);
+    };
+    box.addEventListener('click', event => {
+      if(event.target.closest('[data-lightbox-close]')) closeImage();
+      else if(event.target === img) img.classList.toggle('is-zoomed');
     });
-    seek.addEventListener('input', () => {
-      if(video.duration){
-        seeking = true;
-        video.currentTime = (Number(seek.value) / 100) * video.duration;
-      }
-    });
-    seek.addEventListener('change', () => { seeking = false; });
-    video.addEventListener('seeked', () => { seeking = false; });
-    box.addEventListener('input', e => {
-      if(e.target === volume){
-        video.volume = Number(volume.value);
-        video.muted = video.volume === 0;
-        mute.textContent = video.muted ? 'Sound off' : 'Sound on';
-        mute.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
-      }
-    });
-    video.addEventListener('loadedmetadata', () => {
-      loading.hidden = true;
-      timeEl.textContent = fmt(0) + ' / ' + fmt(video.duration);
-    });
-    video.addEventListener('canplay', () => { loading.hidden = true; errorBox.hidden = true; });
-    video.addEventListener('timeupdate', () => {
-      if(!seeking && video.duration) seek.value = String((video.currentTime / video.duration) * 100);
-      timeEl.textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration);
-    });
-    video.addEventListener('playing', () => { toggle.textContent = '❚❚'; replay.hidden = true; });
-    video.addEventListener('pause', () => { toggle.textContent = '▶'; });
-    video.addEventListener('ended', () => { toggle.textContent = '↻'; replay.hidden = false; });
-    video.addEventListener('error', () => {
-      if(box.hidden || !video.getAttribute('src')) return;
-      loading.hidden = true; errorBox.hidden = false; toggle.textContent = '▶';
-    });
-    document.addEventListener('keydown', e => {
-      if(e.key === 'Escape' && !box.hidden) close();
-      if(!box.hidden && e.key === ' ' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT'){
-        e.preventDefault(); toggle.click();
-      }
+    document.addEventListener('keydown', event => {
+      if(event.key === 'Escape' && !box.hidden) closeImage();
     });
   }
-
   /* ---------- PDF-aligned reusable editorial components ---------- */
   /* Gallery overlay and secondary action are rendered inside ProductGallery. */
   function ProductGalleryOverlay(){ return ''; }
@@ -497,7 +403,7 @@ const PDPComponents = (() => {
     const btn = root.querySelector('[data-gallery-action]');
     if(!btn) return;
     btn.addEventListener('click', () => {
-      if(btn.dataset.galleryAction === 'video' && ctx.openVideo) ctx.openVideo();
+      if(btn.dataset.galleryAction === 'video' && ctx.openVideo) ctx.openVideo(btn);
       else if(btn.dataset.target){
         const el = document.querySelector(btn.dataset.target);
         if(el) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
@@ -569,7 +475,7 @@ const PDPComponents = (() => {
         <div class="pdp-tab-copy"><h3>${item.title}</h3><p>${item.text}</p></div>`;
     }));
     const vid = wrap.querySelector('[data-open-demo]');
-    if(vid) vid.addEventListener('click', () => ctx.openVideo && ctx.openVideo());
+    if(vid) vid.addEventListener('click', () => ctx.openVideo && ctx.openVideo(vid));
   }
   function ProductEditorialBanner(ctx, data){
     if(!data) return '';
