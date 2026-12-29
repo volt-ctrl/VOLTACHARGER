@@ -6,6 +6,8 @@
    VOLTAGO_COMP (supplied master) and verified data.js.
    ============================================================ */
 const VoltaGoPage = (() => {
+  const galleryProductImage = (typeof HERO_IMAGES !== 'undefined' && HERO_IMAGES.voltago)
+    || IMG.voltago;
 
   const icon = (name) => {
     const paths = {
@@ -47,7 +49,7 @@ const VoltaGoPage = (() => {
 
     /* ---------- HERO ---------- */
     const thumbs = [
-      { src:IMG.voltago, label:'VoltaGo MAX product view' },
+      { src:galleryProductImage, label:'VoltaGo MAX product view' },
       { poster:'assets/video/voltago-1304418.jpg', video:true, label:'Play product demonstration' },
       /* Portrait offer artwork fits the product gallery's portrait display. */
       { src:'assets/img/campaign/voltago-holiday-portrait.png', label:'Holiday Deal Christmas campaign banner',
@@ -61,6 +63,7 @@ const VoltaGoPage = (() => {
         aria-pressed="${i === 0}" aria-label="${t.label}">
         <img src="${t.poster || t.src}" alt="" loading="lazy" decoding="async">
         ${t.video ? '<span class="vg-thumb__play" aria-hidden="true">▶</span>' : ''}
+        ${t.exploded ? '<span class="vg-thumb__tag" aria-hidden="true">Inside</span>' : ''}
       </button>`).join('');
 
     const heroHTML = `<div class="vg-hero-wrap">
@@ -70,12 +73,12 @@ const VoltaGoPage = (() => {
           <div class="vg-thumb-rail" role="group" aria-label="Product gallery">${thumbs}</div>
           <div class="vg-gallery-main">
             <div class="vg-stage is-product-view" data-vg-stage>
-              <img class="vg-main-img" data-vg-main src="${IMG.voltago}" alt="${C.title}" decoding="async">
+              <img class="vg-main-img" data-vg-main src="${galleryProductImage}" alt="${C.title}" decoding="async">
               <div class="vg-exploded-view" data-vg-exploded-view hidden role="group" aria-label="Interactive VoltaGo MAX exploded view">
                 <button type="button" class="vg-exploded-art" data-vg-exploded-art
                   data-vg-exploded-replay-art aria-label="Play the VoltaGo MAX exploded-view animation">
                   <img class="vg-exploded-placeholder" data-vg-exploded-placeholder
-                    src="${IMG.voltago}" alt="" aria-hidden="true">
+                    src="${galleryProductImage}" alt="" aria-hidden="true">
                   <span class="vg-exploded-sprite" data-vg-exploded-sprite aria-hidden="true"></span>
                   <span class="vg-exploded-art-hint" data-vg-exploded-hint aria-hidden="true">Tap to replay</span>
                 </button>
@@ -92,9 +95,6 @@ const VoltaGoPage = (() => {
                 </div>
                 <span class="visually-hidden" data-vg-exploded-status aria-live="polite">Ready to view the inside of VoltaGo MAX.</span>
               </div>
-              <span class="vg-stage__sheen" aria-hidden="true"></span>
-              <span class="vg-qi2-pulse" aria-hidden="true"></span>
-              <span class="vg-stage__glow" aria-hidden="true"></span>
               <button type="button" class="vg-zoom-btn" data-vg-zoom aria-label="Zoom product image">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>
               </button>
@@ -488,7 +488,7 @@ const VoltaGoPage = (() => {
         setGalleryThumb(lastImageThumb);
         const isCampaign = lastImageThumb.dataset.vgCampaign === 'true';
         main?.classList.toggle('is-campaign', isCampaign);
-        if(stage) stage.classList.toggle('is-product-view', lastImageThumb.dataset.src === IMG.voltago);
+        if(stage) stage.classList.toggle('is-product-view', lastImageThumb.dataset.src === galleryProductImage);
       }
       if(focusThumb && lastImageThumb) lastImageThumb.focus();
     };
@@ -516,8 +516,8 @@ const VoltaGoPage = (() => {
         main.src = btn.dataset.src;
         main.alt = btn.dataset.alt || p.title;
         main.classList.toggle('is-campaign', isCampaign);
-        /* Qi2 light sweep belongs to the main product view only */
-        if(stage) stage.classList.toggle('is-product-view', btn.dataset.src === IMG.voltago);
+        /* Reserve the product-only hover zoom for the assembled product art. */
+        if(stage) stage.classList.toggle('is-product-view', btn.dataset.src === galleryProductImage);
         requestAnimationFrame(() => main.classList.remove('is-changing'));
       }, reduce ? 0 : 110);
     }));
@@ -539,16 +539,6 @@ const VoltaGoPage = (() => {
     explodedClose?.addEventListener('click', () => closeExploded());
     const zoomBtn = document.querySelector('[data-vg-zoom]');
     zoomBtn?.addEventListener('click', () => ctx.openZoom && ctx.openZoom(main.src, zoomBtn));
-
-    /* Pointer-driven metallic reflection on the hero product image.
-       CSS custom properties only — no animation loop, desktop hover only. */
-    if(stage && !reduce && window.matchMedia('(hover:hover)').matches){
-      stage.addEventListener('pointermove', e => {
-        const r = stage.getBoundingClientRect();
-        stage.style.setProperty('--vg-px', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-        stage.style.setProperty('--vg-py', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-      });
-    }
 
     /* Inline previews: only one may play at a time, and never while the
        full-video modal is open. Both are silent by default. */
@@ -876,33 +866,6 @@ const VoltaGoPage = (() => {
       ctx.registerAddButton(addBtn);
       addBtn.addEventListener('click', () => ctx.addToCart());
     }
-
-    /* Align Watch Product Demo frame vertically with the bundle selection area */
-    const demoStrip = document.querySelector('[data-vg-demo]');
-    const bundlesBlock = document.querySelector('.vg-bundles');
-    const galleryStage = document.querySelector('.vg-stage');
-    const alignDemoWithBundles = () => {
-      if(!demoStrip || !bundlesBlock || !galleryStage) return;
-      if(window.innerWidth <= 1023){
-        demoStrip.style.removeProperty('height');
-        demoStrip.style.removeProperty('margin-top');
-        return;
-      }
-      const b = bundlesBlock.getBoundingClientRect();
-      const t = galleryStage.getBoundingClientRect();
-      demoStrip.style.height = Math.round(b.height) + 'px';
-      demoStrip.style.marginTop = Math.max(12, Math.round(b.top - t.bottom)) + 'px';
-    };
-    alignDemoWithBundles();
-    requestAnimationFrame(() => requestAnimationFrame(alignDemoWithBundles));
-    if(document.fonts && document.fonts.ready) document.fonts.ready.then(alignDemoWithBundles);
-    if('ResizeObserver' in window){
-      const purchase = document.querySelector('.vg-purchase');
-      if(purchase) new ResizeObserver(alignDemoWithBundles).observe(purchase);
-      if(bundlesBlock) new ResizeObserver(alignDemoWithBundles).observe(bundlesBlock);
-    }
-    window.addEventListener('resize', alignDemoWithBundles);
-    window.addEventListener('load', alignDemoWithBundles);
 
     /* ---------- shared electric motion layer ----------
        Reuses the homepage reveal pattern (about.js / setup.css), electric.css

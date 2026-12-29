@@ -20,40 +20,48 @@
 .pdp-page.pdp-pdf h2 em{color:var(--vg-or);font:italic 400 1em/1 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
 .pdp-page.pdp-pdf .vg-head{display:flex;flex-direction:column;gap:var(--space-3);margin-bottom:var(--section-gap)}
 
-/* ---------- 3. HERO: 48% gallery / 52% purchase ---------- */
-.vg-hero{display:grid;grid-template-columns:minmax(0,48fr) minmax(0,52fr);
+/* ---------- 3. HERO: gallery / purchase ---------- */
+.vg-hero{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
   gap:clamp(28px,3.6vw,56px);align-items:start;margin-bottom:clamp(36px,4vw,56px)}
-.vg-gallery{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;min-width:0}
-.vg-thumb-rail{display:flex;flex-direction:column;gap:10px}
-.vg-thumb{position:relative;width:74px;height:74px;flex:0 0 auto;padding:5px;border-radius:var(--r-glass);
-  border:1px solid var(--vg-line);background:var(--vg-surface, #fff);cursor:pointer;overflow:hidden;
-  transition:border-color var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease)}
-.vg-thumb img{width:100%;height:100%;object-fit:contain}
-.vg-thumb.is-active{border-color:var(--vg-ink);box-shadow:inset 0 0 0 1px var(--vg-ink)}
+.vg-gallery{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;min-width:0}
+.vg-thumb-rail{display:flex;flex-direction:column;gap:9px;min-width:0}
+.vg-thumb{position:relative;width:62px;height:62px;flex:0 0 auto;padding:4px;border-radius:10px;
+  border:1px solid rgba(17,17,17,.09);background:#fff;cursor:pointer;overflow:hidden;
+  transition:border-color .22s var(--ease),background .22s var(--ease),box-shadow .22s var(--ease)}
+.vg-thumb img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .28s var(--ease)}
+.vg-thumb.is-active{border-color:var(--vg-or);background:#fffaf7;box-shadow:inset 0 0 0 1px var(--vg-or)}
 .vg-thumb--campaign{padding:3px}
 .vg-thumb--campaign img{object-fit:contain}
-.vg-thumb:hover{border-color:rgba(17,17,17,.38)}
-.vg-thumb__play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(17,17,17,.42);color:#fff;font-size:13px}
+.vg-thumb:hover{border-color:rgba(17,17,17,.34)}
+.vg-thumb:hover img{transform:scale(1.035)}
+.vg-thumb__play{position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(17,17,17,.2);color:#fff;font-size:12px}
+.vg-thumb__tag{position:absolute;left:4px;bottom:4px;padding:3px 4px;border-radius:3px;
+  background:rgba(17,17,17,.78);color:#fff;font:700 6.5px/1 var(--font,Montserrat,Arial,sans-serif);
+  letter-spacing:.08em;text-transform:uppercase}
 .vg-gallery-main{min-width:0}
-.vg-stage{position:relative;aspect-ratio:4/5;border-radius:var(--r-sheet);overflow:hidden;
-  background:var(--vg-media);border:1px solid var(--vg-line)}
-/* Pin the image to the frame so every gallery source uses the exact same box.
-   object-fit:contain + symmetric inset keeps the full artwork visible, centred
-   and at its original ratio, whatever the slide's intrinsic dimensions. */
+.vg-stage{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;
+  background:#f7f7f5;border:1px solid rgba(17,17,17,.075)}
+/* Contain every source at its native ratio. The transparent hero art keeps the
+   assembled product crisp on a quiet neutral ground without a second image frame. */
 .vg-main-img{position:absolute;inset:0;z-index:1;width:100%;height:100%;
-  padding:5%;object-fit:contain;object-position:center;
-  transition:opacity var(--t-base) var(--ease),transform var(--t-base) var(--ease)}
-.vg-main-img.is-changing{opacity:0;transform:scale(.985)}
-.vg-zoom-btn{position:absolute;z-index:3;right:14px;top:14px;width:40px;height:40px;border-radius:var(--r-round);
-  display:grid;place-items:center;border:1px solid var(--vg-line);background:rgba(255,255,255,.94);
+  object-fit:contain;object-position:center;
+  transition:opacity .32s var(--ease),transform .42s var(--ease)}
+.vg-stage.is-product-view .vg-main-img:not(.is-changing){transform:scale(1.07)}
+.vg-main-img.is-changing{opacity:0;transform:scale(1.015)}
+@media(hover:hover){
+  .vg-thumb:hover{background:#fffdfa}
+  .vg-stage.is-product-view:not(.is-exploded-active):hover .vg-main-img:not(.is-changing){transform:scale(1.115)}
+}
+.vg-zoom-btn{position:absolute;z-index:3;right:12px;top:12px;width:38px;height:38px;border-radius:var(--r-round);
+  display:grid;place-items:center;border:1px solid rgba(17,17,17,.09);background:rgba(255,255,255,.9);
   color:var(--vg-ink);cursor:pointer;
   transition:border-color var(--t-base) var(--ease),color var(--t-base) var(--ease),transform var(--t-base) var(--ease)}
 .vg-zoom-btn svg{width:17px;height:17px}
 .vg-zoom-btn:hover{border-color:var(--vg-ink);color:var(--vg-ink);transform:scale(1.06)}
 .vg-zoom-btn[hidden]{display:none!important}
 .vg-exploded-view{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;gap:9px;
-  padding:clamp(10px,2vw,18px);overflow:hidden;
-  background:radial-gradient(ellipse at 50% 36%,rgba(255,255,255,.9),transparent 66%),#f2f4f5}
+  padding:clamp(10px,2vw,18px);overflow:hidden;background:#f7f7f5}
 .vg-exploded-view[hidden]{display:none!important}
 .vg-exploded-art{position:relative;display:grid;place-items:center;flex:1 1 auto;min-height:0;
   width:100%;padding:0;border:0;border-radius:var(--r-card);overflow:hidden;
@@ -73,10 +81,6 @@
   92%{background-position:100% 0}
   to{background-position:100% 0}
 }
-.vg-exploded-art::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
-  background:radial-gradient(ellipse at 50% 50%,rgba(245,166,91,.16),transparent 57%);
-  transition:opacity var(--t-base) var(--ease)}
-.vg-exploded-art:hover::after,.vg-exploded-art:focus-visible::after{opacity:1}
 .vg-exploded-art-hint{position:absolute;right:9px;bottom:7px;z-index:1;padding:5px 8px;
   border:1px solid rgba(17,17,17,.08);border-radius:var(--r-pill);
   background:rgba(255,255,255,.76);color:var(--vg-muted);
@@ -98,19 +102,19 @@
 @media(hover:hover){
   .vg-exploded-control:not(:disabled):hover{transform:translateY(-1px);border-color:var(--vg-ink)}
 }
-.vg-demo-strip{position:relative;display:block;width:100%;height:120px;margin-top:12px;padding:0;
-  border:1px solid var(--vg-line);border-radius:var(--r-card);overflow:hidden;cursor:pointer;background:#0b0b0c}
+.vg-demo-strip{position:relative;display:block;width:100%;height:84px;margin-top:12px;padding:0;
+  border:1px solid rgba(17,17,17,.08);border-radius:12px;overflow:hidden;cursor:pointer;background:#f7f7f5}
 .vg-demo-poster-bg,.vg-demo-video,.vg-demo-strip__scrim{position:absolute;inset:0;width:100%;height:100%}
-.vg-demo-poster-bg{object-fit:cover;filter:blur(18px);opacity:.42;transform:scale(1.12)}
-.vg-demo-video{object-fit:contain}
-.vg-demo-strip__scrim{background:linear-gradient(90deg,rgba(12,12,14,.55),transparent 60%)}
-.vg-demo-strip:hover .vg-demo-video{transform:scale(1.03);transition:transform var(--t-base) var(--ease)}
+.vg-demo-poster-bg{display:none}
+.vg-demo-video{inset-inline:auto 8px;width:120px;object-fit:contain;transition:opacity var(--t-base) var(--ease)}
+.vg-demo-strip__scrim{background:linear-gradient(90deg,#f7f7f5 0%,rgba(247,247,245,.98) 46%,rgba(247,247,245,.36) 73%,transparent 100%)}
+.vg-demo-strip:hover .vg-demo-video{transform:scale(1.025)}
 .vg-demo-strip.is-blocked .vg-demo-video{opacity:.75}
 .vg-demo-strip__label{position:absolute;left:18px;bottom:16px;display:inline-flex;align-items:center;gap:9px;
-  color:#fff;font:600 12.5px/1 var(--font,Montserrat,Arial,sans-serif)}
+  color:var(--vg-ink);font:600 12px/1 var(--font,Montserrat,Arial,sans-serif)}
 .vg-demo-strip__label span{width:26px;height:26px;border-radius:var(--r-round);display:grid;place-items:center;
-  border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);font-size:10px}
-.vg-demo-strip__label em{font-style:normal;color:var(--txt-inv-2)}
+  border:1px solid rgba(17,17,17,.24);background:rgba(255,255,255,.5);font-size:10px}
+.vg-demo-strip__label em{font-style:normal;color:var(--vg-muted);font-weight:500}
 
 .vg-purchase{display:flex;flex-direction:column;gap:14px;min-width:0}
 .vg-badge{align-self:flex-start;padding:6px 12px;border-radius:var(--r-pill);
@@ -516,35 +520,6 @@
 .pdp-page.pdp-pdf [data-pdp-reveal].is-visible .vg-tech-lead__media img,
 .pdp-page.pdp-pdf [data-pdp-reveal].is-visible .vg-ports-media img{opacity:1;transform:none}
 
-/* Product hero: ambient light, gentle float, moving metallic reflection */
-.pdp-page.pdp-pdf .vg-stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.85),transparent 72%);
-  opacity:0;transition:opacity 1s var(--ease)}
-.pdp-page.pdp-pdf .vg-stage.is-in-view::before{opacity:.7}
-.vg-stage__sheen,.vg-qi2-pulse,.vg-stage__glow{position:absolute;z-index:2;pointer-events:none}
-.vg-stage__sheen{inset:0;overflow:hidden}
-.vg-stage__sheen::after{content:"";position:absolute;top:-25%;bottom:-25%;width:45%;opacity:0;
-  background:linear-gradient(105deg,transparent,rgba(255,255,255,.42) 50%,transparent);
-  transform:translateX(-160%) skewX(-8deg)}
-.pdp-page.pdp-pdf .vg-stage.is-in-view.is-product-view .vg-stage__sheen::after{
-  animation:vgSheen 9s var(--ease) infinite}
-@keyframes vgSheen{0%{transform:translateX(-160%) skewX(-8deg);opacity:0}
-  12%{opacity:.8}55%{opacity:.8}100%{transform:translateX(320%) skewX(-8deg);opacity:0}}
-.vg-stage__glow{inset:0;opacity:0;
-  background:radial-gradient(circle at var(--vg-px,50%) var(--vg-py,50%),rgba(255,255,255,.5),transparent 42%);
-  transition:opacity var(--t-slow) var(--ease)}
-@media(hover:hover){.vg-stage.is-product-view:hover .vg-stage__glow{opacity:.55}}
-.pdp-page.pdp-pdf .vg-stage.is-product-view.is-in-view .vg-main-img{animation:vgFloat 7s var(--ease) infinite}
-@keyframes vgFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
-/* Restrained circular light pulse at the Qi2 magnetic charging area */
-.vg-qi2-pulse{left:52%;top:66%;width:20%;aspect-ratio:1;translate:-50% -50%;
-  border-radius:var(--r-round);border:1px solid rgba(235,80,23,.28);opacity:0}
-.vg-qi2-pulse::after{content:"";position:absolute;inset:-12%;border-radius:var(--r-round);
-  border:1px solid rgba(245,166,91,.20);opacity:0}
-.pdp-page.pdp-pdf .vg-stage.is-product-view.is-in-view .vg-qi2-pulse{animation:vgQi2 6s var(--ease) infinite}
-.pdp-page.pdp-pdf .vg-stage.is-product-view.is-in-view .vg-qi2-pulse::after{animation:vgQi2 6s var(--ease) 1.2s infinite}
-@keyframes vgQi2{0%{opacity:0;scale:.88}25%{opacity:.7}70%{opacity:0}100%{opacity:0;scale:1.14}}
-
 /* Fine electric current threads — only while their section is visible */
 .vg-current{opacity:.7;margin-block:clamp(36px,5vw,64px);animation:none}
 .vg-current::after{animation:none}
@@ -597,7 +572,6 @@
 .vg-bundle:active,.vg-add:active,.vg-buy:active,.vg-secondary-btn:active{transform:scale(.985)}
 .vg-campaign-media img{transition:transform var(--t-slow) var(--ease)}
 .vg-campaign-media:hover img{transform:scale(1.02)}
-.vg-stage__img{transition:opacity var(--t-base) var(--ease),transform var(--t-slow) var(--ease)}
 /* Polished modal entrance, matching the homepage demo modal */
 .pdp-page.pdp-pdf .pdp-lightbox__panel{animation:vgPanelIn .32s var(--ease) both}
 @keyframes vgPanelIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
@@ -618,6 +592,8 @@
   .vg-hero{grid-template-columns:minmax(0,1fr)}
   .vg-gallery{grid-template-columns:64px minmax(0,1fr)}
   .vg-thumb{width:64px;height:64px}
+  .vg-stage{aspect-ratio:1/1}
+  .vg-stage.is-exploded-active{aspect-ratio:4/5}
   .vg-benefits-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .vg-benefit-card--lead,.vg-benefit-card--devices,.vg-benefit-card--travel,.vg-benefit-card--cells{grid-column:span 3}
   .vg-benefit-card--compact{grid-column:span 2}
@@ -639,10 +615,16 @@
 }
 @media(max-width:620px){
   .vg-gallery{grid-template-columns:minmax(0,1fr)}
-  .vg-thumb-rail{flex-direction:row;overflow-x:auto;padding-bottom:4px}
-  .vg-thumb{flex:0 0 58px;width:58px;height:58px}
+  .vg-thumb-rail{flex-direction:row;gap:8px;overflow-x:auto;padding:2px 2px 5px;
+    scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none}
+  .vg-thumb-rail::-webkit-scrollbar{display:none}
+  .vg-thumb{flex:0 0 56px;width:56px;height:56px;scroll-snap-align:start}
   .vg-stage{aspect-ratio:1/1}
   .vg-stage.is-exploded-active{aspect-ratio:4/5}
+  .vg-demo-strip{height:76px;margin-top:10px}
+  .vg-demo-video{inset-inline-end:5px;width:104px}
+  .vg-demo-strip__label{left:12px;bottom:13px;gap:7px;font-size:11px}
+  .vg-demo-strip__label span{width:24px;height:24px}
   .vg-exploded-view{gap:6px;padding:9px}
   .vg-exploded-sprite{width:min(100%,clamp(100px,calc(70vw - 82px),435px))}
   .vg-exploded-caption{font-size:9px;line-height:1.28}
@@ -690,24 +672,22 @@
   .pdp-page.pdp-pdf [data-pdp-reveal] .vg-tech-lead__media img,
   .pdp-page.pdp-pdf [data-pdp-reveal] .vg-ports-media img{opacity:1!important;transform:none!important;transition:none!important}
   .vg-current,.vg-current::after,.vg-charging-current,.vg-bundle.is-selected::after,
-  .vg-stage__sheen::after,.vg-qi2-pulse,.vg-qi2-pulse::after,.vg-customers::before,
+  .vg-customers::before,
   .vg-estimates::after,.vg-ports-media::after,.pdp-page.pdp-pdf .pdp-lightbox__panel,
-  .pdp-page.pdp-pdf .vg-stage.is-product-view.is-in-view .vg-main-img,
   .vg-exploded-sprite.is-playing{animation:none!important}
   .vg-main-img,.vg-thumb,.vg-zoom-btn,.vg-add,.vg-buy,.vg-bundle,.vg-feedback-card>img,
-  .vg-campaign-media img,.vg-demo-video,.vg-stage__img,.vg-expert-sound,.vg-pricing,
-  .vg-port-btn,.vg-port-btn::before,.vg-port-badge,.vg-stage__glow,.vg-stage::before,
-  .vg-exploded-art::after,.vg-exploded-control,
+  .vg-campaign-media img,.vg-demo-video,.vg-expert-sound,.vg-pricing,
+  .vg-port-btn,.vg-port-btn::before,.vg-port-badge,.vg-exploded-control,
   .vg-customers::before,.vg-benefit-card,.vg-tech-panel,.vg-consolidation li,
   .vg-verified-quotes figure,.vg-estimate,.vg-spec-row,.vg-play-cta>span,
   .vg-demo-strip__label>span,.vg-video-featured,.vg-video-small,.vg-expert-featured,
   .vg-details-accordion summary,.vg-faq-cols summary{transition:none!important}
   .vg-guide-card>img,.vg-guide-card>video,.vg-guide-preview-toggle,.vg-guide-open{transition:none!important}
   .vg-main-img.is-changing{opacity:1;transform:none}
+  .vg-thumb img,.vg-stage.is-product-view .vg-main-img{transition:none!important;transform:none!important}
   .vg-feedback-card:hover>img,.vg-campaign-media:hover img,.vg-bundle:hover,.vg-bundle:active,
   .vg-add:hover,.vg-buy:hover,.vg-zoom-btn:hover,.vg-play-cta:hover>span,
   .vg-demo-strip:hover .vg-demo-strip__label>span,.vg-port-btn:hover,
   .vg-port-btn:focus-visible,.vg-port-btn.is-active,.vg-benefit-card:hover,
   .vg-tech-panel:hover,.vg-consolidation li:hover,.vg-verified-quotes figure:hover{transform:none!important}
-  .vg-stage__glow{opacity:0}
 }
