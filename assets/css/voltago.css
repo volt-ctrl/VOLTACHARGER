@@ -232,10 +232,12 @@
 
 /* ---------- 6. BENEFITS (content-led, no decorative imagery) ---------- */
 .pdp-page.pdp-pdf .pdp-section{padding-block:var(--section-space)}
+.pdp-page.pdp-pdf .pdp-section.vg-benefits-section{background:#fbf4ef}
 .vg-benefits-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
 .vg-benefit-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
   min-height:188px;padding:22px;border:1px solid var(--vg-line);border-radius:var(--r-card);
   background:#fff;overflow:hidden}
+.vg-benefits-section .vg-benefit-card{background:#fff}
 .vg-benefit-card--lead{grid-column:span 7;min-height:238px;background:var(--vg-warm)}
 .vg-benefit-card--devices{grid-column:span 5;min-height:238px;background:#fff}
 .vg-benefit-card--compact{grid-column:span 4}

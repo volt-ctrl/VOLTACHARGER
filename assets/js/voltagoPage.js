@@ -176,7 +176,7 @@ const VoltaGoPage = (() => {
         <p>${C.campaign.caption}</p></div>
     </div></section>`;
 
-    const benefitsHTML = `<section class="pdp-section" aria-labelledby="vg-benefits-title"><div class="c">
+    const benefitsHTML = `<section class="pdp-section vg-benefits-section" aria-labelledby="vg-benefits-title"><div class="c">
       <div class="vg-head"><span class="pdp-eyebrow">The Advantage</span><h2 id="vg-benefits-title">Why <em>VoltaGo MAX?</em></h2></div>
       <div class="vg-benefits-grid">${C.benefits.map((f,i) => `
         <article class="vg-benefit-card vg-benefit-card--${f.layout}">
