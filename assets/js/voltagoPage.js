@@ -272,21 +272,25 @@ const VoltaGoPage = (() => {
     </section>`;
 
     /* 6. Product guide videos + 7. Expert review videos — distinct libraries */
+    const guideCardHTML = (video, key, className) => `
+      <article class="${className} vg-guide-card" data-vg-guide-card data-guide-key="${key}">
+        <img class="vg-guide-poster" src="${video.poster}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <video class="vg-guide-preview-video" data-vg-guide-video data-src="${video.src}"
+          muted playsinline loop preload="none" poster="${video.poster}" aria-hidden="true" tabindex="-1"></video>
+        <span class="vg-video-scrim" aria-hidden="true"></span>
+        <button type="button" class="vg-guide-preview-toggle" data-vg-guide-toggle
+          aria-label="Play preview of ${video.title}" aria-pressed="false"><span aria-hidden="true">▶</span></button>
+        <button type="button" class="vg-guide-open" data-vg-guide-open
+          aria-label="Open full video for ${video.title}">Watch full video <span aria-hidden="true">↗</span></button>
+        <span class="vg-video-copy"><b>${video.title}</b><span>${video.desc}${video.duration ? ' · ' + video.duration : ''}</span></span>
+      </article>`;
     const guideHTML = `<section class="pdp-section vg-video-section" aria-labelledby="vg-guide-title"><div class="c">
       <div class="vg-video-head"><span class="pdp-eyebrow">Product Guides</span>
         <h2 id="vg-guide-title">${C.guideVideos.heading}</h2><p>${C.guideVideos.sub}</p></div>
       <div class="vg-guide-layout">
-        <button type="button" class="vg-video-featured" data-vg-play="guide" aria-label="Play ${C.guideVideos.featured.title}">
-          <img src="${C.guideVideos.featured.poster}" alt="${C.guideVideos.featured.title}" loading="lazy" decoding="async">
-          <span class="vg-video-scrim" aria-hidden="true"></span><span class="vg-video-play" aria-hidden="true">▶</span>
-          <span class="vg-video-copy"><b>${C.guideVideos.featured.title}</b><span>${C.guideVideos.featured.desc}</span></span>
-        </button>
-        <div class="vg-guide-support">${C.guideVideos.supporting.map(v => `
-          <button type="button" class="vg-video-small" data-vg-play="demo" aria-label="Play ${v.title}">
-            <img src="${v.poster}" alt="${v.title}" loading="lazy" decoding="async">
-            <span class="vg-video-scrim" aria-hidden="true"></span><span class="vg-video-play" aria-hidden="true">▶</span>
-            <span class="vg-video-copy"><b>${v.title}</b><span>${v.desc}${v.duration ? ' · ' + v.duration : ''}</span></span>
-          </button>`).join('')}</div>
+        ${guideCardHTML(C.guideVideos.featured, 'featured', 'vg-video-featured')}
+        <div class="vg-guide-support">${C.guideVideos.supporting.map((v,i) =>
+          guideCardHTML(v, 'supporting-' + i, 'vg-video-small')).join('')}</div>
       </div>
     </div></section>`;
 
@@ -595,6 +599,160 @@ const VoltaGoPage = (() => {
         expertPlay();
       }
     }
+    /* Product guide cards have their own hover/tap preview lifecycle. Keep
+       this separate from the Expert Review and Customer Feedback players. */
+    const guideCards = [...document.querySelectorAll('[data-vg-guide-card]')];
+    const guideCanHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const guideVisible = new WeakMap(guideCards.map(card => [card, true]));
+    const guideMedia = new Map([
+      ['featured', C.guideVideos.featured],
+      ...C.guideVideos.supporting.map((video,i) => ['supporting-' + i, video])
+    ]);
+    let activeGuideCard = null, guideModalOpen = false;
+
+    const guideVideo = card => card.querySelector('[data-vg-guide-video]');
+    const guideToggle = card => card.querySelector('[data-vg-guide-toggle]');
+    const guideTitle = card => card.querySelector('.vg-video-copy b')?.textContent || 'product guide';
+    const setGuideToggle = (card, playing) => {
+      const button = guideToggle(card);
+      if(!button) return;
+      button.setAttribute('aria-pressed', String(playing));
+      button.setAttribute('aria-label', card.hasAttribute('data-preview-blocked')
+        ? `Preview could not start automatically. Activate to try again: ${guideTitle(card)}`
+        : `${playing ? 'Pause' : 'Play'} preview of ${guideTitle(card)}`);
+      const icon = button.querySelector('span');
+      if(icon) icon.textContent = playing ? '❚❚' : '▶';
+    };
+    const stopGuidePreview = card => {
+      const video = guideVideo(card);
+      if(!video) return;
+      if(!video.paused) video.pause();
+      if(video.readyState > 0){
+        try{ video.currentTime = 0; } catch {}
+      }
+      card.classList.remove('is-previewing');
+      card.removeAttribute('data-preview-blocked');
+      if(activeGuideCard === card) activeGuideCard = null;
+      setGuideToggle(card, false);
+    };
+    const stopAllGuidePreviews = except => {
+      guideCards.forEach(card => { if(card !== except) stopGuidePreview(card); });
+    };
+    const updateGuidePreviewState = card => {
+      const video = guideVideo(card);
+      const playing = activeGuideCard === card && video && !video.paused && !video.ended;
+      card.classList.toggle('is-previewing', Boolean(playing));
+      setGuideToggle(card, Boolean(playing));
+    };
+    const startGuidePreview = (card, manual = false) => {
+      const video = guideVideo(card);
+      if(!video || document.hidden || guideModalOpen || !guideVisible.get(card)
+        || document.body.classList.contains('hd-demo-open')
+        || document.body.classList.contains('pdp-lightbox-open')
+        || (reduce && !manual)) return;
+      if(activeGuideCard === card && !video.paused) return;
+
+      stopAllGuidePreviews(card);
+      activeGuideCard = card;
+      card.removeAttribute('data-preview-blocked');
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      if(!video.getAttribute('src')){
+        const src = video.dataset.src;
+        if(!src) return;
+        video.src = src;
+        video.load();
+      }
+      try{
+        const playback = video.play();
+        if(playback && typeof playback.catch === 'function'){
+          playback.catch(() => {
+            if(activeGuideCard === card){
+              stopGuidePreview(card);
+              card.setAttribute('data-preview-blocked', '');
+              setGuideToggle(card, false);
+            }
+          });
+        }
+      } catch {
+        stopGuidePreview(card);
+        card.setAttribute('data-preview-blocked', '');
+        setGuideToggle(card, false);
+      }
+    };
+    const openGuideModal = (card, opener) => {
+      const media = guideMedia.get(card.dataset.guideKey);
+      if(!media || !ctx.openMedia) return;
+      stopAllGuidePreviews();
+      ctx.openMedia({
+        src:media.src, poster:media.poster,
+        title:media.title || p.title + ' product guide'
+      }, opener);
+    };
+
+    guideCards.forEach(card => {
+      const video = guideVideo(card);
+      const previewButton = guideToggle(card);
+      const openButton = card.querySelector('[data-vg-guide-open]');
+      if(!video || !previewButton) return;
+
+      ['playing','pause','ended'].forEach(type =>
+        video.addEventListener(type, () => updateGuidePreviewState(card)));
+      video.addEventListener('error', () => stopGuidePreview(card));
+      previewButton.addEventListener('click', event => {
+        event.stopPropagation();
+        if(activeGuideCard === card && !video.paused) stopGuidePreview(card);
+        else startGuidePreview(card, true);
+      });
+      openButton?.addEventListener('click', event => {
+        event.stopPropagation();
+        openGuideModal(card, openButton);
+      });
+      card.addEventListener('click', event => {
+        if(event.target.closest('button')) return;
+        openGuideModal(card, openButton);
+      });
+      if(guideCanHover){
+        card.addEventListener('pointerenter', event => {
+          if(event.pointerType !== 'touch' && !reduce) startGuidePreview(card);
+        });
+        card.addEventListener('pointerleave', event => {
+          if(event.pointerType !== 'touch') stopGuidePreview(card);
+        });
+      }
+      setGuideToggle(card, false);
+    });
+
+    if(guideCards.length && 'IntersectionObserver' in window){
+      const guideObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const card = entry.target;
+          const visible = entry.isIntersecting && entry.intersectionRatio > 0;
+          guideVisible.set(card, visible);
+          if(!visible) stopGuidePreview(card);
+          else if(guideCanHover && !reduce && card.matches(':hover')) startGuidePreview(card);
+        });
+      }, { threshold:0.01 });
+      guideCards.forEach(card => guideObserver.observe(card));
+    } else if(guideCards.length){
+      const checkGuideVisibility = () => guideCards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const visible = rect.bottom > 0 && rect.top < window.innerHeight;
+        guideVisible.set(card, visible);
+        if(!visible) stopGuidePreview(card);
+        else if(guideCanHover && !reduce && card.matches(':hover')) startGuidePreview(card);
+      });
+      window.addEventListener('scroll', checkGuideVisibility, { passive:true });
+      window.addEventListener('resize', checkGuideVisibility);
+      checkGuideVisibility();
+    }
+    document.addEventListener('visibilitychange', () => {
+      if(document.hidden) stopAllGuidePreviews();
+      else if(guideCanHover && !reduce){
+        guideCards.forEach(card => { if(card.matches(':hover')) startGuidePreview(card); });
+      }
+    });
     if(expertSound && expertVideo){
       expertSound.addEventListener('click', () => {
         expertSoundEnabled = !expertSoundEnabled;
@@ -614,6 +772,8 @@ const VoltaGoPage = (() => {
     });
 
     ctx.onModalOpen = () => {
+      guideModalOpen = true;
+      stopAllGuidePreviews();
       if(preview) preview.pause();
       expertPause();
       if(explodedSprite && explodedState === 'playing'){
@@ -622,7 +782,11 @@ const VoltaGoPage = (() => {
         setExplodedControls();
       }
     };
-    ctx.onModalClose = () => { if(previewVisible) previewPlay(); if(expertVisible) expertPlay(); };
+    ctx.onModalClose = () => {
+      guideModalOpen = false;
+      if(previewVisible) previewPlay();
+      if(expertVisible) expertPlay();
+    };
     document.querySelectorAll('[data-vg-demo]').forEach(b => b.addEventListener('click', () => {
       if(ctx.openMedia) ctx.openMedia({ src:C.demoVideo.src, poster:C.demoVideo.poster, title:p.title + ' demonstration' }, b);
       else ctx.openVideo && ctx.openVideo(b);
