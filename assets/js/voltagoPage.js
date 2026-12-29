@@ -139,11 +139,14 @@ const VoltaGoPage = (() => {
             <button type="button" class="vg-add" data-vg-add><span data-add-label>Add to Cart</span></button>
             <a class="vg-buy" id="p-buy-now" href="${productURL(p)}">Buy Now</a>
           </div>
-          <div class="vg-offer-assurance" aria-label="Current offer benefits">
-            <span>${C.offer.carryCase}</span><span>${C.offer.shipping}</span>
-            <span>${C.offer.guarantee}</span><span>${C.offer.warranty}</span>
-            <small class="vg-offer-assurance-note">${C.offer.completeKitWarranty}</small>
-          </div>
+          <ul class="vg-offer-assurance" aria-label="Current offer benefits">
+            <li>${C.offer.carryCase}</li>
+            <li>${C.offer.shipping}</li>
+            <li>${C.offer.guarantee}</li>
+            <li class="vg-offer-assurance-warranty">${C.offer.warranty}
+              <small class="vg-offer-assurance-note">${C.offer.completeKitWarranty}</small>
+            </li>
+          </ul>
         </div>
       </div>
     </div>`;

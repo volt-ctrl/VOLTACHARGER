@@ -178,11 +178,16 @@
 .vg-bundle.is-recommended{border-color:rgba(17,17,17,.22)}
 .vg-qty-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:4px;font-size:13.5px;font-weight:700}
 .vg-actions{display:grid;gap:10px}
-.vg-offer-assurance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;
-  padding-top:4px;color:var(--vg-muted);font-size:11.5px;line-height:1.4}
-.vg-offer-assurance span::before{content:"✓";margin-right:7px;color:var(--vg-ink);font-weight:700}
-.vg-offer-assurance-note{grid-column:1/-1;padding-top:5px;border-top:1px solid var(--vg-line);
-  font-size:10.5px;line-height:1.4}
+.vg-offer-assurance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;
+  margin:2px 0 0;padding:14px 0 0;border-top:1px solid var(--vg-line);
+  color:var(--vg-muted);font-size:12px;line-height:1.4;list-style:none}
+.vg-offer-assurance li{position:relative;display:grid;grid-template-columns:16px minmax(0,1fr);
+  grid-template-rows:auto auto;align-content:start;align-items:start;column-gap:8px;min-width:0}
+.vg-offer-assurance li::before{content:"✓";grid-column:1;grid-row:1;display:grid;place-items:center;
+  width:16px;height:16px;margin-top:1px;border-radius:50%;background:rgba(235,80,23,.09);
+  color:var(--vg-or-deep);font-size:9px;font-weight:700}
+.vg-offer-assurance-warranty{row-gap:4px}
+.vg-offer-assurance-note{grid-column:2;grid-row:2;color:var(--vg-muted);font-size:10.5px;line-height:1.4}
 .vg-add,.vg-buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--button-height);
   border-radius:var(--r-pill);font:700 13px/1 var(--font,Montserrat,Arial,sans-serif);
   letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;
@@ -698,7 +703,7 @@
   .vg-proof-item:first-child{padding-left:0}
   .vg-proof-editorial{grid-column:1/-1;padding-inline:0}
   .vg-proof-heading{align-items:flex-start;flex-direction:column}
-  .vg-offer-assurance{grid-template-columns:minmax(0,1fr)}
+  .vg-offer-assurance{grid-template-columns:minmax(0,1fr);gap:10px}
   .vg-estimates{grid-template-columns:repeat(2,minmax(0,1fr))}
   .vg-tech-panels{grid-template-columns:repeat(2,minmax(0,1fr))}
   .vg-tech-panel{grid-template-columns:1fr;padding:12px;gap:7px}
