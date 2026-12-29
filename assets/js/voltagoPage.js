@@ -43,8 +43,6 @@ const VoltaGoPage = (() => {
       IMG.voltago,
       C.campaign.image,
       'assets/img/voltago/qi2-indicator.webp',
-      'assets/img/voltago/dark-lcd.webp',
-      'assets/img/voltago/travel-pocket.webp',
       'assets/img/needs/voltago-in-use-optimized.webp'
     ];
 
@@ -55,12 +53,7 @@ const VoltaGoPage = (() => {
       /* Offer slide: exact supplied Christmas campaign artwork, kept uncropped */
       { src:'assets/img/campaign/voltago-christmas-1774.webp', label:'Holiday Deal Christmas campaign banner',
         alt:'Holiday Deal: buy VoltaGo MAX, get a FREE carry case', campaign:true },
-      /* The product-bundle visual stays its own gallery image, distinct from the campaign banner */
-      { src:C.holiday.image, label:'VoltaGo MAX product bundle',
-        alt:'VoltaGo MAX with a free carry case and Volta MAX Cable' },
-      { src:'assets/img/voltago/qi2-indicator.webp', label:'Qi2 magnetic charging' },
-      { src:'assets/img/voltago/dark-lcd.webp', label:'Live power display' },
-      { src:'assets/img/voltago/travel-pocket.webp', label:'Travel ready' }
+      { src:'assets/img/voltago/qi2-indicator.webp', label:'Qi2 magnetic charging' }
     ].map((t,i) => `<button type="button" class="vg-thumb${t.campaign ? ' vg-thumb--campaign' : ''}${i === 0 ? ' is-active' : ''}"
         data-vg-thumb="${i}" ${t.src ? `data-src="${t.src}"` : ''} ${t.video ? 'data-vg-video="true"' : ''}
         ${t.campaign ? 'data-vg-campaign="true"' : ''} ${t.alt ? `data-alt="${t.alt}"` : ''}
