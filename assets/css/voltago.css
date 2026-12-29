@@ -33,11 +33,13 @@
 .vg-thumb__play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(17,17,17,.42);color:#fff;font-size:13px}
 .vg-gallery-main{min-width:0}
 .vg-stage{position:relative;aspect-ratio:4/5;border-radius:var(--r-sheet);overflow:hidden;
-  background:var(--vg-media);border:1px solid var(--vg-line);display:grid;place-items:center}
-.vg-main-img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;padding:6%;
+  background:var(--vg-media);border:1px solid var(--vg-line)}
+/* Pin the image to the frame so every gallery source uses the exact same box.
+   object-fit:contain + symmetric inset keeps the full artwork visible, centred
+   and at its original ratio, whatever the slide's intrinsic dimensions. */
+.vg-main-img{position:absolute;inset:0;z-index:1;width:100%;height:100%;
+  padding:5%;object-fit:contain;object-position:center;
   transition:opacity var(--t-base) var(--ease),transform var(--t-base) var(--ease)}
-/* Wide campaign banner slide: show the complete 2:1 artwork without cropping */
-.vg-main-img.is-campaign{object-fit:contain;padding:0}
 .vg-main-img.is-changing{opacity:0;transform:scale(.985)}
 .vg-zoom-btn{position:absolute;z-index:3;right:14px;top:14px;width:40px;height:40px;border-radius:var(--r-round);
   display:grid;place-items:center;border:1px solid var(--vg-line);background:rgba(255,255,255,.94);

@@ -76,7 +76,7 @@ const VoltaGoPage = (() => {
           <div class="vg-thumb-rail" role="group" aria-label="Product gallery">${thumbs}</div>
           <div class="vg-gallery-main">
             <div class="vg-stage is-product-view" data-vg-stage>
-              <img class="vg-main-img" data-vg-main src="${IMG.voltago}" alt="${C.title}" width="1200" height="1200" decoding="async">
+              <img class="vg-main-img" data-vg-main src="${IMG.voltago}" alt="${C.title}" decoding="async">
               <span class="vg-stage__sheen" aria-hidden="true"></span>
               <span class="vg-qi2-pulse" aria-hidden="true"></span>
               <span class="vg-stage__glow" aria-hidden="true"></span>
