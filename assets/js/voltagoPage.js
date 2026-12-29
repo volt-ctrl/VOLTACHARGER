@@ -75,8 +75,11 @@ const VoltaGoPage = (() => {
         <div class="vg-gallery">
           <div class="vg-thumb-rail" role="group" aria-label="Product gallery">${thumbs}</div>
           <div class="vg-gallery-main">
-            <div class="vg-stage" data-vg-stage>
+            <div class="vg-stage is-product-view" data-vg-stage>
               <img class="vg-main-img" data-vg-main src="${IMG.voltago}" alt="${C.title}" width="1200" height="1200" decoding="async">
+              <span class="vg-stage__sheen" aria-hidden="true"></span>
+              <span class="vg-qi2-pulse" aria-hidden="true"></span>
+              <span class="vg-stage__glow" aria-hidden="true"></span>
               <button type="button" class="vg-zoom-btn" data-vg-zoom aria-label="Zoom product image">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>
               </button>
@@ -190,13 +193,15 @@ const VoltaGoPage = (() => {
     </div></section>`;
 
     const portsHTML = `<section class="pdp-section pdp-tint" aria-labelledby="vg-ports-title"><div class="c vg-ports-grid">
-      <div class="vg-ports-media"><img src="${C.ports.image}" alt="${C.ports.alt}" loading="lazy" decoding="async">
+      <div class="vg-ports-media" data-vg-ports-media><img src="${C.ports.image}" alt="${C.ports.alt}" loading="lazy" decoding="async">
+        <span class="vg-port-badge" data-vg-port-badge aria-hidden="true"></span>
         <span class="vg-ports-annot">Total output up to 223W</span></div>
       <div class="vg-ports-copy"><span class="pdp-eyebrow">Power Distribution</span>
         <h2 id="vg-ports-title">A port for <em>every device.</em></h2>
         <p>Smart power distribution adapts output across five connections while keeping up to 140W for your laptop.</p>
-        <ul class="vg-port-list">${C.ports.rows.map(([port,w,desc]) =>
-          `<li><b>${port}</b><span>${w}</span><em>${desc}</em></li>`).join('')}</ul>
+        <ul class="vg-port-list" aria-label="Select a connection to see its output">${C.ports.rows.map(([port,w,desc],i) =>
+          `<li><button type="button" class="vg-port-btn" data-vg-port="${i}" aria-pressed="false">
+            <b>${port}</b><span>${w}</span><em>${desc}</em></button></li>`).join('')}</ul>
       </div>
     </div></section>`;
 
@@ -348,6 +353,7 @@ const VoltaGoPage = (() => {
   function bind(ctx){
     const C = VOLTAGO_COMP, p = ctx.product, state = ctx.state;
     const main = document.querySelector('[data-vg-main]');
+    const stage = document.querySelector('.vg-stage');
     const thumbs = [...document.querySelectorAll('[data-vg-thumb]')];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     thumbs.forEach(btn => btn.addEventListener('click', () => {
@@ -359,10 +365,22 @@ const VoltaGoPage = (() => {
         main.src = btn.dataset.src;
         main.alt = btn.dataset.alt || p.title;
         main.classList.toggle('is-campaign', isCampaign);
+        /* Qi2 light sweep belongs to the main product view only */
+        if(stage) stage.classList.toggle('is-product-view', btn.dataset.src === IMG.voltago);
         requestAnimationFrame(() => main.classList.remove('is-changing'));
       }, reduce ? 0 : 110);
     }));
     document.querySelector('[data-vg-zoom]')?.addEventListener('click', () => ctx.openZoom && ctx.openZoom(main.src));
+
+    /* Pointer-driven metallic reflection on the hero product image.
+       CSS custom properties only — no animation loop, desktop hover only. */
+    if(stage && !reduce && window.matchMedia('(hover:hover)').matches){
+      stage.addEventListener('pointermove', e => {
+        const r = stage.getBoundingClientRect();
+        stage.style.setProperty('--vg-px', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        stage.style.setProperty('--vg-py', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      });
+    }
 
     /* Inline previews: only one may play at a time, and never while the
        full-video modal is open. Both are silent by default. */
@@ -443,6 +461,38 @@ const VoltaGoPage = (() => {
     document.querySelectorAll('[data-vg-coming-soon]').forEach(btn =>
       btn.addEventListener('click', () => typeof toast === 'function' && toast('Customer video coming soon.')));
 
+    /* Power distribution: hover/focus/click a connection to surface its output.
+       Native buttons give keyboard and touch parity; arrow keys move between ports. */
+    const portList = document.querySelector('.vg-port-list');
+    const portsMedia = document.querySelector('[data-vg-ports-media]');
+    const portBadge = document.querySelector('[data-vg-port-badge]');
+    if(portList && portsMedia && portBadge){
+      const portBtns = [...portList.querySelectorAll('[data-vg-port]')];
+      const rows = C.ports.rows;
+      let selectedPort = -1;
+      const setPort = i => {
+        portBtns.forEach((b,k) => {
+          const active = k === i;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        portsMedia.classList.toggle('is-port-active', i >= 0);
+        if(i >= 0){ const [name,watts] = rows[i]; portBadge.textContent = `${name} · ${watts}`; }
+      };
+      portBtns.forEach((b,i) => {
+        b.addEventListener('click', () => { selectedPort = i; setPort(i); });
+        b.addEventListener('mouseenter', () => setPort(i));
+        b.addEventListener('focus', () => setPort(i));
+        b.addEventListener('keydown', e => {
+          const step = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1
+            : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+          if(step){ e.preventDefault(); portBtns[(i + step + portBtns.length) % portBtns.length].focus(); }
+        });
+      });
+      portList.addEventListener('mouseleave', () => setPort(selectedPort));
+      portList.addEventListener('focusout', e => { if(!portList.contains(e.relatedTarget)) setPort(selectedPort); });
+    }
+
     const selectBundle = id => {
       state.selectedBundle = C.bundles.find(b => b.id === id) || C.bundles[0];
       state.selectedBundleId = state.selectedBundle.id;
@@ -455,9 +505,14 @@ const VoltaGoPage = (() => {
       const priceHost = document.querySelector('.vg-pricing');
       if(priceHost){
         const b = state.selectedBundle;
-        priceHost.innerHTML = `<b>${money({ amount:b.price, currency:C.pricing.currency })}</b>` +
+        const html = `<b>${money({ amount:b.price, currency:C.pricing.currency })}</b>` +
           (b.was ? `<s>${money({ amount:b.was, currency:C.pricing.currency })}</s>` : '') +
           (b.save ? `<span>Save ${money({ amount:b.save, currency:C.pricing.currency })}</span>` : '');
+        /* Short crossfade on the price itself; the reserved height avoids layout shift */
+        if(!reduce && priceHost.innerHTML !== html){
+          priceHost.classList.add('is-updating');
+          setTimeout(() => { priceHost.innerHTML = html; priceHost.classList.remove('is-updating'); }, 120);
+        } else priceHost.innerHTML = html;
       }
       ctx.refreshPrice();
     };
@@ -487,16 +542,16 @@ const VoltaGoPage = (() => {
     /* Align Watch Product Demo frame vertically with the bundle selection area */
     const demoStrip = document.querySelector('[data-vg-demo]');
     const bundlesBlock = document.querySelector('.vg-bundles');
-    const stage = document.querySelector('.vg-stage');
+    const galleryStage = document.querySelector('.vg-stage');
     const alignDemoWithBundles = () => {
-      if(!demoStrip || !bundlesBlock || !stage) return;
+      if(!demoStrip || !bundlesBlock || !galleryStage) return;
       if(window.innerWidth <= 1023){
         demoStrip.style.removeProperty('height');
         demoStrip.style.removeProperty('margin-top');
         return;
       }
       const b = bundlesBlock.getBoundingClientRect();
-      const t = stage.getBoundingClientRect();
+      const t = galleryStage.getBoundingClientRect();
       demoStrip.style.height = Math.round(b.height) + 'px';
       demoStrip.style.marginTop = Math.max(12, Math.round(b.top - t.bottom)) + 'px';
     };
@@ -511,10 +566,35 @@ const VoltaGoPage = (() => {
     window.addEventListener('resize', alignDemoWithBundles);
     window.addEventListener('load', alignDemoWithBundles);
 
-    /* Gentle viewport reveals mirroring the homepage motion language */
+    /* ---------- shared electric motion layer ----------
+       Reuses the homepage reveal pattern (about.js / setup.css), electric.css
+       keyframes and DS 2.0 easing. One observer reveals content once; a second
+       observer toggles is-in-view so continuous CSS motion never runs offscreen. */
     const revealTargets = document.querySelectorAll('[data-pdp-reveal]');
+    const motionTargets = [...revealTargets];
+    if(stage) motionTargets.push(stage);
+    const currentLine = document.querySelector('.vg-current');
+    if(currentLine) motionTargets.push(currentLine);
+
+    /* Progressive annotation / specification reveals, grouped and capped so
+       the page never animates every text element. */
+    const revealGroups = [
+      ['.vg-spec-list','.vg-spec-row'],
+      ['.vg-ports-grid','.vg-port-list li'],
+      ['.vg-tech-grid','.vg-tech-panel'],
+      ['.vg-perf-grid','.vg-estimate']
+    ];
+    revealTargets.forEach(section => revealGroups.forEach(([scope,items]) => {
+      if(!section.querySelector(scope)) return;
+      [...section.querySelectorAll(items)].forEach((el,i) => {
+        el.classList.add('vg-reveal-item');
+        el.style.setProperty('--vg-reveal-delay', Math.min(i,6) * 55 + 'ms');
+      });
+    }));
+
     if(reduce || !('IntersectionObserver' in window)){
       revealTargets.forEach(el => el.classList.add('is-visible'));
+      motionTargets.forEach(el => el.classList.add('is-in-view'));
     } else {
       const revealObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -525,6 +605,11 @@ const VoltaGoPage = (() => {
         });
       }, { threshold:0.08, rootMargin:'0px 0px -24px 0px' });
       revealTargets.forEach(el => revealObserver.observe(el));
+
+      const motionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => entry.target.classList.toggle('is-in-view', entry.isIntersecting));
+      }, { threshold:0 });
+      motionTargets.forEach(el => motionObserver.observe(el));
     }
   }
 
