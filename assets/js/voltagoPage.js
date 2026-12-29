@@ -51,10 +51,13 @@ const VoltaGoPage = (() => {
       { poster:'assets/video/voltago-1304418.jpg', video:true, label:'Play product demonstration' },
       /* Offer slide: exact supplied Christmas campaign artwork, kept uncropped */
       { src:'assets/img/campaign/voltago-christmas-1774.webp', label:'Holiday Deal Christmas campaign banner',
-        alt:'Holiday Deal: buy VoltaGo MAX, get a FREE carry case', campaign:true }
+        alt:'Holiday Deal: buy VoltaGo MAX, get a FREE carry case', campaign:true },
+      { poster:'assets/img/voltago/exploded-view.png', exploded:true,
+        label:'Inside VoltaGo MAX — explore the exploded-view animation' }
     ].map((t,i) => `<button type="button" class="vg-thumb${t.campaign ? ' vg-thumb--campaign' : ''}${i === 0 ? ' is-active' : ''}"
         data-vg-thumb="${i}" ${t.src ? `data-src="${t.src}"` : ''} ${t.video ? 'data-vg-video="true"' : ''}
-        ${t.campaign ? 'data-vg-campaign="true"' : ''} ${t.alt ? `data-alt="${t.alt}"` : ''}
+        ${t.campaign ? 'data-vg-campaign="true"' : ''} ${t.exploded ? 'data-vg-exploded="true"' : ''}
+        ${t.alt ? `data-alt="${t.alt}"` : ''}
         aria-pressed="${i === 0}" aria-label="${t.label}">
         <img src="${t.poster || t.src}" alt="" loading="lazy" decoding="async">
         ${t.video ? '<span class="vg-thumb__play" aria-hidden="true">▶</span>' : ''}
@@ -68,6 +71,29 @@ const VoltaGoPage = (() => {
           <div class="vg-gallery-main">
             <div class="vg-stage is-product-view" data-vg-stage>
               <img class="vg-main-img" data-vg-main src="${IMG.voltago}" alt="${C.title}" decoding="async">
+              <div class="vg-exploded-view" data-vg-exploded-view hidden role="group" aria-label="Interactive VoltaGo MAX exploded view">
+                <button type="button" class="vg-exploded-art" data-vg-exploded-art
+                  data-vg-exploded-replay-art aria-label="Play the VoltaGo MAX exploded-view animation">
+                  <img class="vg-exploded-placeholder" data-vg-exploded-placeholder
+                    src="${IMG.voltago}" alt="" aria-hidden="true">
+                  <span class="vg-exploded-sprite" data-vg-exploded-sprite aria-hidden="true"></span>
+                  <span class="vg-exploded-art-hint" data-vg-exploded-hint aria-hidden="true">Tap to replay</span>
+                </button>
+                <div class="vg-exploded-caption">
+                  <b>Powerful technology. Beautifully engineered.</b>
+                  <span>Explore the technology inside VoltaGo MAX, from its Panasonic battery cells and intelligent circuitry to its Qi2 magnetic charging system.</span>
+                </div>
+                <div class="vg-exploded-controls" role="group" aria-label="Exploded-view animation controls">
+                  <button type="button" class="vg-exploded-control vg-exploded-control--primary"
+                    data-vg-exploded-start>Explore Inside</button>
+                  <button type="button" class="vg-exploded-control" data-vg-exploded-toggle hidden disabled>Pause</button>
+                  <button type="button" class="vg-exploded-control" data-vg-exploded-replay hidden disabled>Replay</button>
+                  <button type="button" class="vg-exploded-control" data-vg-exploded-reset>Reset</button>
+                  <button type="button" class="vg-exploded-control vg-exploded-control--back"
+                    data-vg-exploded-close>← Back to gallery</button>
+                </div>
+                <span class="visually-hidden" data-vg-exploded-status aria-live="polite">Ready to explore the inside of VoltaGo MAX.</span>
+              </div>
               <span class="vg-stage__sheen" aria-hidden="true"></span>
               <span class="vg-qi2-pulse" aria-hidden="true"></span>
               <span class="vg-stage__glow" aria-hidden="true"></span>
@@ -347,9 +373,139 @@ const VoltaGoPage = (() => {
     const stage = document.querySelector('.vg-stage');
     const thumbs = [...document.querySelectorAll('[data-vg-thumb]')];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const zoom = document.querySelector('[data-vg-zoom]');
+    const explodedView = document.querySelector('[data-vg-exploded-view]');
+    const explodedPlaceholder = document.querySelector('[data-vg-exploded-placeholder]');
+    const explodedSprite = document.querySelector('[data-vg-exploded-sprite]');
+    const explodedArt = document.querySelector('[data-vg-exploded-art]');
+    const explodedStart = document.querySelector('[data-vg-exploded-start]');
+    const explodedToggle = document.querySelector('[data-vg-exploded-toggle]');
+    const explodedReplay = document.querySelector('[data-vg-exploded-replay]');
+    const explodedReplayArt = document.querySelector('[data-vg-exploded-replay-art]');
+    const explodedReset = document.querySelector('[data-vg-exploded-reset]');
+    const explodedClose = document.querySelector('[data-vg-exploded-close]');
+    const explodedStatus = document.querySelector('[data-vg-exploded-status]');
+    const explodedHint = document.querySelector('[data-vg-exploded-hint]');
+    let lastImageThumb = thumbs.find(t => !t.dataset.vgVideo && !t.dataset.vgExploded);
+    let explodedState = 'idle';
+    let explodedLoadPromise = null, explodedPlayRequest = 0;
+
+    const loadExplodedFrames = () => {
+      if(!explodedSprite) return Promise.resolve(false);
+      if(explodedSprite.dataset.ready === 'true') return Promise.resolve(true);
+      if(explodedLoadPromise) return explodedLoadPromise;
+      explodedLoadPromise = new Promise(resolve => {
+        const frames = new Image();
+        frames.decoding = 'async';
+        frames.onload = () => {
+          explodedSprite.style.backgroundImage = 'url("assets/img/voltago/exploded-animation-frames.png")';
+          explodedSprite.dataset.ready = 'true';
+          if(explodedPlaceholder) explodedPlaceholder.hidden = true;
+          resolve(true);
+        };
+        frames.onerror = () => {
+          explodedLoadPromise = null;
+          resolve(false);
+        };
+        frames.src = 'assets/img/voltago/exploded-animation-frames.png';
+      });
+      return explodedLoadPromise;
+    };
+
+    const setGalleryThumb = selected => thumbs.forEach(t => {
+      const active = t === selected;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-pressed', String(active));
+    });
+    const setExplodedControls = () => {
+      const started = explodedState !== 'idle';
+      if(explodedStart) explodedStart.hidden = started;
+      if(explodedToggle){
+        explodedToggle.hidden = !started;
+        explodedToggle.disabled = !started;
+        explodedToggle.textContent = explodedState === 'playing' ? 'Pause' : 'Play';
+        explodedToggle.setAttribute('aria-label', explodedState === 'playing'
+          ? 'Pause exploded-view animation' : 'Play exploded-view animation');
+      }
+      if(explodedReplay){
+        explodedReplay.hidden = !started;
+        explodedReplay.disabled = !started;
+      }
+      if(explodedHint) explodedHint.textContent = started ? 'Tap to replay' : 'Select Explore Inside';
+      if(explodedArt) explodedArt.setAttribute('aria-label',
+        explodedState === 'playing' ? 'Replay the VoltaGo MAX exploded-view animation'
+          : 'Play the VoltaGo MAX exploded-view animation');
+    };
+    const resetExploded = (announce = true) => {
+      if(!explodedSprite) return;
+      explodedPlayRequest++;
+      explodedSprite.classList.remove('is-playing','is-paused','is-reduced-end');
+      explodedSprite.style.backgroundPosition = '';
+      explodedState = 'idle';
+      setExplodedControls();
+      if(explodedStatus) explodedStatus.textContent = announce
+        ? 'Animation reset. VoltaGo MAX is assembled.'
+        : 'Ready to explore the inside of VoltaGo MAX.';
+    };
+    const playExploded = async () => {
+      if(!explodedSprite || !explodedView || explodedView.hidden) return;
+      const request = ++explodedPlayRequest;
+      if(explodedStatus) explodedStatus.textContent = 'Preparing the exploded-view animation.';
+      const ready = await loadExplodedFrames();
+      if(request !== explodedPlayRequest || explodedView.hidden) return;
+      if(!ready){
+        if(explodedStatus) explodedStatus.textContent = 'The animation could not load. Please try again.';
+        return;
+      }
+      explodedSprite.classList.remove('is-paused','is-reduced-end','is-playing');
+      explodedSprite.style.backgroundPosition = '';
+      if(reduce){
+        explodedSprite.style.backgroundPosition = '100% 0';
+        explodedSprite.classList.add('is-reduced-end');
+        explodedState = 'complete';
+        if(explodedStatus) explodedStatus.textContent = 'Exploded view shown. Animation is reduced by your motion preference.';
+      } else {
+        /* Restart the CSS step sequence at its assembled first frame. */
+        void explodedSprite.offsetWidth;
+        explodedSprite.classList.add('is-playing');
+        explodedState = 'playing';
+        if(explodedStatus) explodedStatus.textContent = 'Exploded-view animation playing.';
+      }
+      setExplodedControls();
+    };
+    const closeExploded = (focusThumb = true) => {
+      if(!explodedView || explodedView.hidden) return;
+      resetExploded(false);
+      explodedView.hidden = true;
+      stage?.classList.remove('is-exploded-active');
+      if(main) main.hidden = false;
+      if(zoom) zoom.hidden = false;
+      if(lastImageThumb){
+        setGalleryThumb(lastImageThumb);
+        const isCampaign = lastImageThumb.dataset.vgCampaign === 'true';
+        main?.classList.toggle('is-campaign', isCampaign);
+        if(stage) stage.classList.toggle('is-product-view', lastImageThumb.dataset.src === IMG.voltago);
+      }
+      if(focusThumb && lastImageThumb) lastImageThumb.focus();
+    };
+
     thumbs.forEach(btn => btn.addEventListener('click', () => {
       if(btn.dataset.vgVideo){ ctx.openVideo && ctx.openVideo(); return; }
-      thumbs.forEach(t => { const active = t === btn; t.classList.toggle('is-active', active); t.setAttribute('aria-pressed', String(active)); });
+      if(btn.dataset.vgExploded === 'true'){
+        if(!explodedView) return;
+        lastImageThumb = lastImageThumb || thumbs[0];
+        setGalleryThumb(btn);
+        main.hidden = true;
+        if(zoom) zoom.hidden = true;
+        explodedView.hidden = false;
+        stage?.classList.add('is-exploded-active');
+        resetExploded(false);
+        loadExplodedFrames();
+        return;
+      }
+      lastImageThumb = btn;
+      setGalleryThumb(btn);
+      if(explodedView && !explodedView.hidden) closeExploded(false);
       main.classList.add('is-changing');
       const isCampaign = btn.dataset.vgCampaign === 'true';
       setTimeout(() => {
@@ -361,6 +517,31 @@ const VoltaGoPage = (() => {
         requestAnimationFrame(() => main.classList.remove('is-changing'));
       }, reduce ? 0 : 110);
     }));
+    explodedStart?.addEventListener('click', playExploded);
+    explodedReplay?.addEventListener('click', playExploded);
+    explodedReplayArt?.addEventListener('click', playExploded);
+    explodedToggle?.addEventListener('click', () => {
+      if(explodedState === 'playing'){
+        explodedSprite.classList.add('is-paused');
+        explodedState = 'paused';
+        if(explodedStatus) explodedStatus.textContent = 'Exploded-view animation paused.';
+      } else if(explodedState === 'paused'){
+        explodedSprite.classList.remove('is-paused');
+        explodedState = 'playing';
+        if(explodedStatus) explodedStatus.textContent = 'Exploded-view animation resumed.';
+      } else playExploded();
+      setExplodedControls();
+    });
+    explodedReset?.addEventListener('click', () => resetExploded());
+    explodedClose?.addEventListener('click', () => closeExploded());
+    explodedSprite?.addEventListener('animationend', e => {
+      if(e.target !== explodedSprite || explodedState !== 'playing') return;
+      explodedSprite.style.backgroundPosition = '100% 0';
+      explodedSprite.classList.remove('is-playing');
+      explodedState = 'complete';
+      setExplodedControls();
+      if(explodedStatus) explodedStatus.textContent = 'Exploded view complete. Internal components are visible.';
+    });
     document.querySelector('[data-vg-zoom]')?.addEventListener('click', () => ctx.openZoom && ctx.openZoom(main.src));
 
     /* Pointer-driven metallic reflection on the hero product image.
@@ -438,7 +619,15 @@ const VoltaGoPage = (() => {
       else if(expertVisible) expertPlay();
     });
 
-    ctx.onModalOpen = () => { if(preview) preview.pause(); expertPause(); };
+    ctx.onModalOpen = () => {
+      if(preview) preview.pause();
+      expertPause();
+      if(explodedSprite && explodedState === 'playing'){
+        explodedSprite.classList.add('is-paused');
+        explodedState = 'paused';
+        setExplodedControls();
+      }
+    };
     ctx.onModalClose = () => { if(previewVisible) previewPlay(); if(expertVisible) expertPlay(); };
     document.querySelectorAll('[data-vg-demo]').forEach(b => b.addEventListener('click', () => {
       if(ctx.openMedia) ctx.openMedia({ src:C.demoVideo.src, poster:C.demoVideo.poster, title:p.title + ' demonstration' });
