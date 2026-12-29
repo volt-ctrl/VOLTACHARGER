@@ -111,14 +111,21 @@ const VoltaComponents = (() => {
     };
   }
 
-  /* Shared Christmas campaign artwork — used on the homepage ad and the
-     VoltaGo MAX bottom banner. Exact supplied creative, no overlaid CTA. */
+  /* Shared campaign artwork. VoltaGo MAX uses its supplied wide banner at the
+     bottom of the product page; keep the existing responsive artwork as fallback. */
   function campaignBanner(variant){
+    const isProduct = variant === 'product';
+    const desktopImage = isProduct
+      ? 'assets/img/campaign/voltago-holiday-wide.png'
+      : 'assets/img/campaign/voltago-christmas-1774.webp';
+    const mobileImage = isProduct
+      ? desktopImage
+      : 'assets/img/campaign/voltago-christmas-1000.webp';
     return `<div class="xmas-campaign xmas-campaign--${variant || 'ad'}"
       role="img" aria-label="Holiday Deal: Buy VoltaGo MAX and get a free carry case">
       <picture>
-        <source media="(max-width:700px)" srcset="assets/img/campaign/voltago-christmas-1000.webp">
-        <img src="assets/img/campaign/voltago-christmas-1774.webp" width="1774" height="887"
+        <source media="(max-width:700px)" srcset="${mobileImage}">
+        <img src="${desktopImage}" width="1774" height="887"
           alt="Volta Holiday Deal: Buy VoltaGo MAX, get a free carry case" loading="lazy" decoding="async">
       </picture>
     </div>`;

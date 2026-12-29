@@ -49,8 +49,8 @@ const VoltaGoPage = (() => {
     const thumbs = [
       { src:IMG.voltago, label:'VoltaGo MAX product view' },
       { poster:'assets/video/voltago-1304418.jpg', video:true, label:'Play product demonstration' },
-      /* Offer slide: exact supplied Christmas campaign artwork, kept uncropped */
-      { src:'assets/img/campaign/voltago-christmas-1774.webp', label:'Holiday Deal Christmas campaign banner',
+      /* Portrait offer artwork fits the product gallery's portrait display. */
+      { src:'assets/img/campaign/voltago-holiday-portrait.png', label:'Holiday Deal Christmas campaign banner',
         alt:'Holiday Deal: buy VoltaGo MAX, get a FREE carry case', campaign:true },
       { poster:'assets/img/voltago/exploded-view.png', exploded:true,
         label:'Inside VoltaGo MAX — explore the exploded-view animation' }
