@@ -256,6 +256,135 @@ const VOLTAGO_DATA = {
   }
 };
 
+/* ------------------------------------------------------------------
+   VOLTAGO_COMP — supplied VoltaGo MAX master product-page design
+   (six-page PDF + full-page VoltaGo composition master).
+   Source of truth for the complete VoltaGo MAX page composition:
+   hero pricing/bundles, trust strip, campaign, benefits, performance,
+   technology, ports, comparison, customer stories, reviews, details,
+   safety, FAQ, holiday banner and newsletter. All values come from
+   the supplied Volta master; where they differ from earlier data.js
+   entries (VOLTAGO_PACKAGES / PRODUCTS.voltago.price / older estimates),
+   the conflict is recorded in PRODUCT_DATA_ISSUES for review and the
+   newer supplied master is used on this page.
+   ------------------------------------------------------------------ */
+const VOLTAGO_COMP = {
+  source:'Supplied VoltaGo MAX product page master',
+  badge:'Best seller',
+  rating:4.9, reviewCount:3421, customerCount:'350,000+',
+  title:'VoltaGo MAX – 27,000 mAh',
+  summary:'A high-capacity, laptop-ready power bank built for work, travel and everyday charging. Charge apps, phones, earbuds and more — all at once — with magnetic ease.',
+  heroSpecs:[['27,000mAh','Battery Capacity'],['140W','140W Laptop Charging'],['223W','Total Output']],
+  heroFeatures:[
+    '15W Qi2 magnetic charging',
+    'Charge up to 5 devices simultaneously',
+    '99Wh airline-safe capacity',
+    'Live power display',
+    'Panasonic 21700 battery cells'
+  ],
+  pricing:{ amount:349000, was:399000, save:50000, percent:13, currency:'NGN' },
+  bundles:[
+    { id:'solo', name:'Solo', contents:'VoltaGo MAX only', price:349000, was:null, save:null, shipping:'Free shipping' },
+    { id:'travel', name:'Travel Pack', contents:'VoltaGo MAX + Carry Case', price:398000, was:466000, save:68000, shipping:'Free shipping' },
+    { id:'power', name:'Power Bundle', contents:'VoltaGo MAX + Max Cable + Carry Case', price:518000, was:653000, save:135000, shipping:'Free shipping', badge:'Best Value', recommended:true }
+  ],
+  trust:[
+    ['delivery','Fast Delivery','Nationwide'],
+    ['shield','Secure Payment','100% Protected'],
+    ['warranty','12-Month Warranty','Covered for your peace of mind'],
+    ['people','Trusted by','350,000+ Customers']
+  ],
+  campaign:{
+    eyebrow:'VOLTAGO MAX',
+    heading:'Power that keeps up with <em>your life.</em>',
+    text:'Laptop-ready. Travel-safe. Built to power more of what you do, for longer. Wherever you are.',
+    caption:'A versatile power solution that does more — from charging a laptop to wirelessly powering your phone.',
+    cta:'Watch the Full Story', duration:'1:24',
+    image:'assets/img/needs/voltago-in-use-optimized.webp',
+    alt:'VoltaGo MAX powering a laptop and everyday devices'
+  },
+  benefits:[
+    ['140W Laptop Charging','Power your laptop at full speed with USB-C PD 3.1.','assets/img/voltago/223w-output.webp'],
+    ['223W Combined Output','Power multiple devices simultaneously without slowing down.','assets/img/voltago/dark-lcd.webp'],
+    ['15W Qi2 Magnetic Charging','A fast, secure magnetic charge that just works.','assets/img/voltago/qi2-indicator.webp'],
+    ['Live Power Display','See your remaining battery at a glance.','assets/img/voltago/dark-lcd.webp']
+  ],
+  estimates:[
+    ['MacBook Pro 16"','1.2 charges','laptop'],
+    ['iPhone 15 Pro','5.4 charges','phone'],
+    ['iPhone 13','3.5 charges','phone'],
+    ['Nintendo Switch','4.8 charges','console'],
+    ['AirPods Pro','23+ charges','earbuds']
+  ],
+  technology:{
+    lead:{ title:'Magnetic Snap-in Design', text:'A seamless, secure magnetic charge that just works.', image:'assets/img/features/magnetic-snap.webp' },
+    panels:[
+      ['Panasonic 21700 Cells','6,000mAh high-performance battery cells deliver longer life & faster recharge.'],
+      ['Airline-Safe (99Wh)','TSA-approved for carry-on travel without compromise.'],
+      ['Charge Up to 5 Devices','Power a laptop, phone, earbuds and more simultaneously.']
+    ]
+  },
+  ports:{
+    image:'assets/img/voltago/223w-output.webp',
+    alt:'VoltaGo MAX output specifications',
+    rows:[
+      ['USB-C1','140W','USB PD 3.1 — laptop fast charging'],
+      ['USB-C2','45W','Tablets and phones'],
+      ['USB-C3','20W','Phones and accessories'],
+      ['USB-A','18W','Quick Charge 3.0 compatible devices'],
+      ['Qi2 Wireless','15W','MagSafe-compatible magnetic pad']
+    ]
+  },
+  comparison:{
+    columns:['Feature','VoltaGo MAX','Regular Power Bank'],
+    rows:[
+      ['Battery Capacity','27,000mAh','10,000–20,000mAh'],
+      ['Laptop Charging','140W (USB-C PD 3.1)','10W–60W'],
+      ['Total Output','223W','10W–60W'],
+      ['Simultaneous Charging','Up to 5 devices','1–2 devices'],
+      ['Magnetic Wireless Charging','15W Qi2','Not supported'],
+      ['Recharge Time','1.5 Hours','3–6 hours'],
+      ['Airline-Safe','99Wh (TSA Approved)','No'],
+      ['Live Power Display','Yes (LCD)','No']
+    ]
+  },
+  stories:{
+    heading:'Loved by <em>350,000+ users</em>',
+    text:'Real people. Real experiences. Here’s what our customers are saying.',
+    featured:{ quote:'The best power bank I’ve used. It charges my MacBook, phone and AirPods at the same time, and the battery lasts for days.', author:'Osuol O.', role:'Verified buyer' },
+    photos:[
+      { src:'assets/img/voltago/reviews/customer-4.webp', alt:'Customer photo of VoltaGo MAX in its carry case', video:false },
+      { src:'assets/img/voltago/reviews/customer-1.webp', alt:'Customer photo of VoltaGo MAX charging with a red cable', video:false },
+      { src:'assets/img/voltago/reviews/customer-3.webp', alt:'Customer video review thumbnail of VoltaGo MAX on a laptop', video:true },
+      { src:'assets/img/voltago/reviews/customer-2.webp', alt:'Customer photo of VoltaGo MAX charging devices at a desk', video:false }
+    ]
+  },
+  reviews:{
+    rating:4.9, count:3421,
+    distribution:[['5',92],['4',6],['3',2],['2','<1%'],['1','<1%']],
+    featured:'The best power bank I’ve used. It charges my MacBook, phone and AirPods at the same time, and the battery lasts for days.'
+  },
+  details:{
+    intro:'Why VoltaGo MAX?',
+    materials:'Durable aluminum casing with a high-efficiency lithium-ion battery and an integrated LCD power display.',
+    safety:[
+      ['Overcharge Protection','Built-in overcharge protection'],
+      ['Overheat Protection','Temperature regulation while charging'],
+      ['Short-Circuit Protection','Short-circuit protection'],
+      ['Panasonic Battery Cells','6,000mAh high-performance 21700 cells']
+    ]
+  },
+  holiday:{
+    eyebrow:'Holiday Offer',
+    heading:'Save up to 20% on VoltaGo MAX bundles + free gifts.',
+    cta:'Shop the Offer',
+    url:'https://www.voltacharger.com/pages/powerbank-max-cable-offer',
+    image:'assets/img/holiday/powerbank-bundle.webp',
+    alt:'VoltaGo MAX + Volta MAX Cable holiday bundle'
+  },
+  newsletter:{ heading:'Stay in the Loop', text:'Be the first to know about new products, offers and updates from Volta.' }
+};
+
 /* Conflicts and gaps that need explicit review decisions. Documented,
    not silently resolved — no prices, handles or specs are invented here. */
 const PRODUCT_DATA_ISSUES = [
@@ -321,6 +450,13 @@ const PRODUCT_DATA_ISSUES = [
     products:['voltago','max-lite','max-cable','max-cable-only','zero'],
     detail:'seedSampleCart uses {pack,version}; PDP VoltaGo uses {package:name}; quick-add from generic cards uses {} and base price, bypassing selected variants.',
     decision:'Approve one canonical cart option contract for all entry points.'
+  },
+  {
+    id:'voltago-master-conflict',
+    severity:'high',
+    products:['voltago'],
+    detail:'The supplied VoltaGo MAX master page specifies ₦349,000 Solo / ₦398,000 Travel Pack / ₦518,000 Power Bundle, 4.9 (3,421 reviews), device estimates (1.2 / 5.4 / 3.5 / 4.8 / 23+ charges), a full regular-power-bank comparison and Panasonic 21700 cells. Earlier VOLTAGO_PACKAGES (₦193,505 / ₦223,823 / ₦287,849), PRODUCTS["voltago"].price (₦302,700) and live-page estimates differ. COMP uses the newer supplied master on the VoltaGo MAX page; other surfaces were not altered.',
+    decision:'Confirm which dataset is canonical before updating VOLTAGO_PACKAGES / PRODUCTS globally.'
   },
   {
     id:'bundle-product-relationship',

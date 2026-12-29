@@ -53,9 +53,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const pct = VoltaComponents.discountPercent(p, priceOverride());
     return pct ? pct + '% Off' : '';
   };
-  const purchaseOpts = () => VoltaComponents.purchaseOptions(p, {
-    opts:state.opts, selectedPackage:state.selectedPackage
-  });
+  const purchaseOpts = () => ctx.getPurchaseOpts
+    ? ctx.getPurchaseOpts()
+    : VoltaComponents.purchaseOptions(p, { opts:state.opts, selectedPackage:state.selectedPackage });
 
   const addButtons = [];
   const ctx = {
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(state.adding) return;
     state.adding = true;
     addButtons.forEach(b => { b.disabled = true; b.classList.add('is-adding'); });
-    addToCart(p.id, purchaseOpts(), state.qty, currentPrice());
+    addToCart(p.id, purchaseOpts(), state.qty, ctx.currentPrice());
     setTimeout(() => {
       state.adding = false;
       addButtons.forEach(b => {
@@ -119,6 +119,17 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, FIRST_ADD_DELAY + ADD_LOCK);
   };
+
+  /* VoltaGo MAX master composition: uses the same controller, cart,
+     lightbox and sticky bar via the shared ctx. */
+  if(isVoltaGo && typeof VoltaGoPage !== 'undefined'){
+    VoltaGoPage.init(ctx);
+    const overlays = document.getElementById('pdp-overlays');
+    overlays.innerHTML = PDPComponents.GalleryOverlays() + PDPComponents.MobileStickyPurchaseBar(ctx);
+    PDPComponents.bindLightbox(overlays, ctx);
+    PDPComponents.bindSticky(overlays, ctx);
+    return;
+  }
 
   /* ---------- hero: gallery + information + variants + purchase ---------- */
   const hero = document.getElementById('pdp-hero');
