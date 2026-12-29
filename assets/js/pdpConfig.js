@@ -422,14 +422,32 @@ const VOLTAGO_COMP = {
   /* Genuine customer photograph/video review thumbnails plus clearly
      labelled Unsplash portrait placeholders for forthcoming video stories. */
   feedbackVideos:[
-    { src:'assets/img/voltago/reviews/customer-3.webp', type:'video', real:true,
-      label:'Customer video review', url:STORE + '/products/voltago-max-powerbank' },
-    { src:'assets/img/stories/story-curly-640.webp', type:'placeholder',
-      label:'Video testimonial coming soon', credit:'Nolan Manning / Unsplash' },
-    { src:'assets/img/stories/story-cafe-640.webp', type:'placeholder',
-      label:'Video testimonial coming soon', credit:'İlker Kurtel / Unsplash' },
-    { src:'assets/img/stories/story-outdoor-640.webp', type:'placeholder',
-      label:'Video testimonial coming soon', credit:'Slav Romanov / Unsplash' }
+    { src:'assets/img/stories/story-curly-640.webp', label:'Video testimonial coming soon', credit:'Nolan Manning / Unsplash' },
+    { src:'assets/img/stories/story-cafe-640.webp', label:'Video testimonial coming soon', credit:'İlker Kurtel / Unsplash' },
+    { src:'assets/img/stories/story-outdoor-640.webp', label:'Video testimonial coming soon', credit:'Slav Romanov / Unsplash' },
+    { src:'assets/img/stories/story-golden-640.webp', label:'Video testimonial coming soon', credit:'Arjunsyah / Unsplash' }
+  ],
+  realCustomerVideoUrl:STORE + '/products/voltago-max-powerbank',
+  /* Full structured specifications from the supplied VoltaGo MAX master and
+     the official Volta product page specifications table. */
+  specifications:[
+    ['Battery Capacity','27,000mAh (99Wh)'],
+    ['Battery Technology','Panasonic 21700 high-performance cells · 6,000mAh cells'],
+    ['Battery Lifecycle','Over 850 charge cycles'],
+    ['Total Output','Up to 223W combined'],
+    ['USB-C1 Output','140W (USB PD 3.1)'],
+    ['USB-C2 Output','45W'],
+    ['USB-C3 Output','20W'],
+    ['USB-A Output','18W (Quick Charge 3.0)'],
+    ['Wireless Charging','15W Qi2 magnetic pad (MagSafe-compatible)'],
+    ['Simultaneous Devices','Up to 5 devices'],
+    ['Pass-Through Charging','Supported — charge the power bank and connected devices simultaneously'],
+    ['Recharge Time','Under 1.5 hours with a 60W USB-C PD charger'],
+    ['Power Display','Integrated LCD showing real-time power and port status'],
+    ['Dimensions & Weight','21 × 9.5 × 2.7 cm · 625 g'],
+    ['Travel Compliance','TSA-approved for carry-on luggage (99Wh)'],
+    ['Safety Features','Overcharge protection, temperature regulation, short-circuit protection, smart power distribution'],
+    ['Compatible Devices','MacBook Pro / Air (M1–M4), Dell XPS, ThinkPad X1, Surface Laptop, iPad Pro / Air (USB-C), iPhone 12–16, Galaxy S21–S25, Pixel 6–9, AirPods, Galaxy Watch, Nintendo Switch, Steam Deck']
   ]
 };
 
