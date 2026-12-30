@@ -298,7 +298,9 @@
 .vg-product-choice--view .vg-gallery{align-self:start}
 .vg-product-choice .vg-product-hero>.vg-product-hero__purchase-col{align-self:start}
 .vg-product-choice .vg-gallery{grid-template-rows:auto auto minmax(0,1fr)}
-.vg-product-choice--view .vg-gallery{grid-template-rows:auto auto auto}
+.vg-product-choice--view .vg-gallery{grid-template-rows:auto auto auto;gap:18px}
+.vg-product-choice--view .vg-thumb-rail{max-height:clamp(320px,38vw,520px);overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:#b9b7b2 transparent}
 .vg-product-choice .vg-purchase{padding:clamp(20px,3vw,34px);border:1px solid var(--vg-line);
   border-radius:20px;background:#fff}
 .vg-product-choice .vg-stage{aspect-ratio:auto;min-height:0}
@@ -323,7 +325,7 @@
 .vg-product-choice .vg-faq-section .vg-faq-list summary{padding:15px 0;font-size:11px}
 .vg-product-choice .vg-faq-section .vg-faq-list details>div{padding-right:18px}
 .vg-product-choice .vg-faq-section .vg-faq-list details>div>p{font-size:11px}
-.vg-product-choice--view .vg-gallery .vg-faq-section{grid-column:2;grid-row:3}
+.vg-product-choice--view .vg-gallery .vg-faq-section{grid-column:2;grid-row:3;margin-top:0}
 .vg-product-choice .vg-gallery .vg-full-spec-ports{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 6px}
 .vg-product-choice .vg-gallery .vg-full-spec-dimensions{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}
 .vg-product-choice .vg-gallery .vg-full-spec-weight{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px}
@@ -589,11 +591,12 @@
   .vg-campaign-hero__visual{min-height:400px}
   .vg-hero{grid-template-columns:minmax(0,1fr);gap:34px}
   .vg-product-choice .vg-gallery{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto}
-  .vg-product-choice--view .vg-gallery{grid-template-rows:auto auto auto auto}
+  .vg-product-choice--view .vg-gallery{grid-template-rows:auto auto auto auto;gap:14px}
   .vg-stage{grid-column:1;grid-row:1;aspect-ratio:1/1;min-height:0}
   .vg-product-choice .vg-stage{aspect-ratio:1/1}
   .vg-thumb-rail{grid-column:1;grid-row:2;flex-direction:row;overflow-x:auto;padding:2px 2px 5px;
     scrollbar-width:none;scroll-snap-type:x mandatory}
+  .vg-product-choice--view .vg-thumb-rail{max-height:none;overflow-y:hidden}
   .vg-thumb-rail::-webkit-scrollbar{display:none}
   .vg-thumb{flex:0 0 54px;width:54px;height:54px;scroll-snap-align:start}
   .vg-demo-frame{grid-column:1;grid-row:3;grid-template-columns:76px 36px minmax(0,1fr) 18px;gap:12px;padding-right:14px}
