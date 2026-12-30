@@ -22,6 +22,7 @@ const VoltaGoPage = (() => {
     const state = ctx.state;
     const expertVideo = C.expertVideos.featured;
     const isPowerbankView = new URLSearchParams(location.search).get('view') === 'powerbank';
+    if(isPowerbankView) document.body.classList.add('vg-powerbank-view-mode');
     const productImage = (typeof HERO_IMAGES !== 'undefined' && HERO_IMAGES.voltago) || IMG.voltago;
     const gallery = [
       {
@@ -287,8 +288,8 @@ const VoltaGoPage = (() => {
         <nav class="crumb vg-crumb vg-product-view-crumb" aria-label="Breadcrumb">
           <a href="index.html">Home</a><span>/</span><a href="collection.html">Shop</a><span>/</span><span>${C.title}</span>
         </nav>` : '';
-    const galleryFaq = isPowerbankView ? '' : faqSectionHTML;
-    const purchaseFaq = isPowerbankView ? faqSectionHTML : '';
+    const galleryFaq = faqSectionHTML;
+    const purchaseFaq = '';
     const productChoiceHTML = `<section class="vg-section vg-product-choice${isPowerbankView ? ' vg-product-choice--view' : ''}" id="vg-buy"
       ${isPowerbankView ? 'aria-label="VoltaGo MAX product and purchase options"' : 'aria-labelledby="vg-product-title"'}>
       <div class="vg-section-inner">
@@ -494,7 +495,10 @@ const VoltaGoPage = (() => {
       <article class="vg-view-audience-card">
         <img src="${image}" alt="${alt}" loading="lazy" decoding="async">
         <div class="vg-view-audience-card__copy">
-          <span>${String(index + 1).padStart(2,'0')} · ${audience}</span>
+          <div class="vg-view-audience-card__eyebrow">
+            <span class="vg-view-audience-card__number">${String(index + 1).padStart(2,'0')}</span>
+            <span class="vg-view-audience-card__audience">${audience}</span>
+          </div>
           <h3>${title}</h3>
           <p>${text}</p>
         </div>
@@ -611,26 +615,47 @@ const VoltaGoPage = (() => {
       <blockquote class="vg-review-quote">“${review.quote}”
         <footer>${review.author} <span>· ${review.role}</span></footer>
       </blockquote>`).join('');
-    const reviewPhotosHTML = C.stories.photos.map(photo => `
-      <figure class="vg-customer-photo${photo.video ? ' vg-customer-photo--video' : ''}">
-        <div class="vg-customer-photo__media">
-          <img src="${photo.src}" alt="${photo.alt}" loading="lazy" decoding="async">
-          ${photo.video ? '<span class="vg-customer-photo__badge" aria-hidden="true">Video preview</span>' : ''}
+    const journeyVideoCardsHTML = C.journeyVideos.map(story => `
+      <article class="vg-story-card${story.poster ? '' : ' vg-story-card--empty'}${story.illustrative ? ' vg-story-card--illustrative' : ''}">
+        <div class="vg-story-card__media">
+          ${story.poster ? `<img src="${story.poster}" alt="${story.alt}" loading="lazy" decoding="async">` : ''}
+          ${story.context ? `<span class="vg-story-card__context">${story.context}</span>` : ''}
+          <span class="vg-story-card__play" aria-hidden="true">${icon('play')}</span>
         </div>
-      </figure>`).join('');
+        <div class="vg-story-card__copy">
+          <h3>${story.title}</h3>
+          <p>${story.status}</p>
+        </div>
+      </article>`).join('');
+    const expertStory = C.expertVideos.featured;
+    const storyPortraitCredits = C.feedbackVideos
+      .map(item => item.credit?.replace(/\s*\/\s*Unsplash$/, ''))
+      .filter(Boolean).join(', ');
+    const expertStoryCardHTML = `
+      <button type="button" class="vg-story-card vg-story-card--featured" data-vg-expert-story
+        aria-label="Play ${expertStory.reviewer}’s VoltaGo MAX review">
+        <span class="vg-story-card__media">
+          <img src="${expertStory.poster}" alt="" loading="lazy" decoding="async">
+          <span class="vg-story-card__play" aria-hidden="true">${icon('play')}</span>
+        </span>
+        <span class="vg-story-card__copy">
+          <span class="vg-story-card__title">${expertStory.reviewer}’s review</span>
+          <span class="vg-story-card__status">Sponsored by Volta · Watch review</span>
+        </span>
+      </button>`;
+    const journeyStoriesHTML = `<section class="vg-section vg-video-stories" aria-labelledby="vg-video-stories-title" data-pdp-reveal>
+      <div class="vg-section-inner">
+        <h2 id="vg-video-stories-title">Real people using VoltaGo MAX on real trips.</h2>
+        <div class="vg-video-stories__grid">${journeyVideoCardsHTML}${expertStoryCardHTML}</div>
+        <p class="vg-video-stories__note">The first four story videos are coming soon. Illustrative portraits (Unsplash: ${storyPortraitCredits}) are not VoltaGo MAX customers. Joshua Vergara’s review is available to watch.</p>
+      </div>
+    </section>`;
     const customerHTML = `<section class="vg-section vg-customer" aria-labelledby="vg-customer-title" data-pdp-reveal>
       <div class="vg-section-inner">
         <div class="vg-customer-intro"><span class="vg-eyebrow"><i></i> From our community</span>
-          <h2 id="vg-customer-title">${isPowerbankView ? 'Customer reviews.' : 'What customers say—and share.'}</h2></div>
+          <h2 id="vg-customer-title">Customer reviews.</h2></div>
         <div class="vg-review-quotes">${reviewQuotesHTML}</div>
         <a class="vg-review-source" href="${C.sourceUrl}" target="_blank" rel="noopener noreferrer">Read more on Volta’s offer page ↗</a>
-        <div class="vg-customer-gallery" aria-labelledby="vg-customer-gallery-title">
-          <div class="vg-customer-gallery__heading">
-            <h3 id="vg-customer-gallery-title">Customer moments</h3>
-            <p>Photos and a video preview shared by VoltaGo MAX customers.</p>
-          </div>
-          <div class="vg-customer-photo-grid">${reviewPhotosHTML}</div>
-        </div>
       </div>
     </section>`;
 
@@ -639,8 +664,8 @@ const VoltaGoPage = (() => {
     heroHost.outerHTML = isPowerbankView ? productChoiceHTML : campaignHeroHTML;
     document.querySelector('.c > nav.crumb')?.remove();
     host.innerHTML = (isPowerbankView
-      ? [trustHTML, powerbankAudiencesHTML, powerHTML, portsHTML, engineeringHTML, specsHTML, customerHTML, roadHTML]
-      : [problemHTML, powerHTML, usageHTML, travelMomentsHTML, productChoiceHTML, specsHTML, customerHTML, roadHTML, engineeringHTML, portsHTML, trustHTML]
+      ? [trustHTML, powerbankAudiencesHTML, powerHTML, portsHTML, engineeringHTML, specsHTML, customerHTML, journeyStoriesHTML, roadHTML]
+      : [problemHTML, powerHTML, usageHTML, travelMomentsHTML, productChoiceHTML, specsHTML, customerHTML, journeyStoriesHTML, roadHTML, engineeringHTML, portsHTML, trustHTML]
     ).join('');
     document.querySelector('.tm-section')?.remove();
     const faqBand = document.querySelector('.faq-band');
@@ -860,6 +885,15 @@ const VoltaGoPage = (() => {
       typeLabel:'product demo',
       ariaLabel:`VoltaGo MAX product demonstration · ${C.demoVideo.duration}`
     }, demoVideoButton)));
+    const expertStoryButton = document.querySelector('[data-vg-expert-story]');
+    expertStoryButton?.addEventListener('click', () => ctx.openMedia?.({
+      src:C.expertVideos.featured.src,
+      poster:C.expertVideos.featured.poster,
+      title:`${C.expertVideos.featured.reviewer}’s review`,
+      kicker:'SPONSORED REVIEW · VOLTA',
+      typeLabel:'expert review',
+      ariaLabel:`${C.expertVideos.featured.reviewer}’s expert review of VoltaGo MAX`
+    }, expertStoryButton));
 
     const updateAddLabels = () => {
       const addLabel = `Add to bag · ${money({

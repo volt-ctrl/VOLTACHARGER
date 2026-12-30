@@ -444,6 +444,36 @@ const VOLTAGO_COMP = {
       source:'Volta product page'
     }
   },
+  journeyVideos:[
+    {
+      title:'Charging a laptop at the airport',
+      poster:'assets/img/stories/story-curly-640.webp',
+      alt:'Illustrative portrait of a smiling woman with curly hair',
+      status:'Video coming soon',
+      context:'Illustrative portrait'
+    },
+    {
+      title:'Packing it in a carry-on',
+      poster:'assets/img/stories/story-outdoor-640.webp',
+      alt:'Illustrative photo of a woman smiling outdoors',
+      status:'Video coming soon',
+      context:'Illustrative portrait'
+    },
+    {
+      title:'Working from a café',
+      poster:'assets/img/stories/story-cafe-640.webp',
+      alt:'Illustrative photo of a man working on a laptop in a café',
+      status:'Video coming soon',
+      context:'Illustrative portrait'
+    },
+    {
+      title:'Five devices at once',
+      poster:'assets/img/stories/story-golden-640.webp',
+      alt:'Illustrative portrait of a man in warm golden-hour light',
+      status:'Video coming soon',
+      context:'Illustrative portrait'
+    }
+  ],
   /* Genuine customer photograph/video review thumbnails plus clearly
      labelled Unsplash portrait placeholders for forthcoming video stories. */
   feedbackVideos:[
