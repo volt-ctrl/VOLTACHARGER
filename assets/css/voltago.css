@@ -294,11 +294,11 @@
 .vg-product-choice .vg-hero{gap:clamp(26px,4vw,54px)}
 .vg-product-choice--view .vg-hero{gap:clamp(18px,3vw,40px)}
 .vg-product-choice .vg-product-hero{align-items:stretch}
-.vg-product-choice--view .vg-product-hero{align-items:start}
-.vg-product-choice--view .vg-gallery{align-self:start}
+.vg-product-choice--view .vg-product-hero{align-items:stretch}
+.vg-product-choice--view .vg-gallery{--vg-view-gap:18px;--vg-view-thumb-width:58px;--vg-view-demo-height:76px;position:relative;
+  grid-template-rows:clamp(320px,38vw,520px) var(--vg-view-demo-height);gap:var(--vg-view-gap);align-self:stretch;min-height:0}
 .vg-product-choice .vg-product-hero>.vg-product-hero__purchase-col{align-self:start}
 .vg-product-choice .vg-gallery{grid-template-rows:auto auto minmax(0,1fr)}
-.vg-product-choice--view .vg-gallery{grid-template-rows:auto auto auto;gap:18px}
 .vg-product-choice--view .vg-thumb-rail{max-height:clamp(320px,38vw,520px);overflow-y:auto;
   scrollbar-width:thin;scrollbar-color:#b9b7b2 transparent}
 .vg-product-choice .vg-purchase{padding:clamp(20px,3vw,34px);border:1px solid var(--vg-line);
@@ -325,7 +325,12 @@
 .vg-product-choice .vg-faq-section .vg-faq-list summary{padding:15px 0;font-size:11px}
 .vg-product-choice .vg-faq-section .vg-faq-list details>div{padding-right:18px}
 .vg-product-choice .vg-faq-section .vg-faq-list details>div>p{font-size:11px}
-.vg-product-choice--view .vg-gallery .vg-faq-section{grid-column:2;grid-row:3;margin-top:0}
+.vg-product-choice--view .vg-gallery .vg-faq-section{position:absolute;top:calc(clamp(320px,38vw,520px) + var(--vg-view-gap) * 2 + var(--vg-view-demo-height));
+  right:0;bottom:0;left:calc(var(--vg-view-thumb-width) + var(--vg-view-gap));grid-column:auto;grid-row:auto;
+  min-height:0;height:auto;margin:0;overflow:hidden}
+.vg-product-choice--view .vg-gallery .vg-faq-section .vg-purchase-faq{min-height:0;grid-template-rows:auto minmax(0,1fr)}
+.vg-product-choice--view .vg-gallery .vg-faq-section .vg-faq-list{min-height:0;overflow-y:auto;
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9b7b2 transparent}
 .vg-product-choice .vg-gallery .vg-full-spec-ports{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 6px}
 .vg-product-choice .vg-gallery .vg-full-spec-dimensions{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}
 .vg-product-choice .vg-gallery .vg-full-spec-weight{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px}
@@ -565,6 +570,7 @@
   .vg-campaign-hero__visual{min-height:520px}
   .vg-hero{grid-template-columns:minmax(0,1fr) minmax(330px,.94fr);gap:clamp(22px,3vw,34px)}
   .vg-gallery{grid-template-columns:48px minmax(0,1fr);gap:10px}
+  .vg-product-choice--view .vg-gallery{--vg-view-gap:18px;--vg-view-thumb-width:48px;--vg-view-demo-height:76px}
   .vg-thumb{width:48px;height:48px;border-radius:11px}
   .vg-demo-frame{grid-template-columns:62px 32px minmax(0,1fr) 16px;gap:8px;padding-right:10px}
   .vg-demo-frame>img{width:62px;height:52px}
@@ -591,7 +597,9 @@
   .vg-campaign-hero__visual{min-height:400px}
   .vg-hero{grid-template-columns:minmax(0,1fr);gap:34px}
   .vg-product-choice .vg-gallery{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto}
-  .vg-product-choice--view .vg-gallery{grid-template-rows:auto auto auto auto;gap:14px}
+  .vg-product-choice--view .vg-product-hero{align-items:start}
+  .vg-product-choice--view .vg-gallery{--vg-view-gap:14px;--vg-view-thumb-width:0px;position:static;
+    grid-template-rows:auto auto auto auto;gap:14px;align-self:start;min-height:0}
   .vg-stage{grid-column:1;grid-row:1;aspect-ratio:1/1;min-height:0}
   .vg-product-choice .vg-stage{aspect-ratio:1/1}
   .vg-thumb-rail{grid-column:1;grid-row:2;flex-direction:row;overflow-x:auto;padding:2px 2px 5px;
@@ -605,7 +613,10 @@
   .vg-demo-frame b{font-size:12px}
   .vg-demo-frame small{font-size:10px}
   .vg-product-choice:not(.vg-product-choice--view) .vg-gallery .vg-faq-section{grid-column:1;grid-row:4}
-  .vg-product-choice--view .vg-gallery .vg-faq-section{grid-column:1;grid-row:4}
+  .vg-product-choice--view .vg-gallery .vg-faq-section{position:static;inset:auto;grid-column:1;grid-row:4;height:auto;
+    margin:0;overflow:visible}
+  .vg-product-choice--view .vg-gallery .vg-faq-section .vg-purchase-faq{height:auto;grid-template-rows:auto auto}
+  .vg-product-choice--view .vg-gallery .vg-faq-section .vg-faq-list{overflow-y:visible}
   .vg-view-audiences__grid{grid-template-columns:minmax(0,1fr)}
   .vg-purchase{max-width:680px}
   .vg-problem-layout,.vg-power-grid,.vg-usage-grid,.vg-ports-grid,.vg-engineering-grid,
