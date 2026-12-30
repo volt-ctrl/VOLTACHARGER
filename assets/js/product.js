@@ -6,7 +6,7 @@
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
 
-  const id = new URLSearchParams(location.search).get('id') || 'voltago';
+  const id = new URLSearchParams(location.search).get('id') || 'max-lite';
   const p = productBy(id) || PRODUCTS[0];
   const archetype = PRODUCT_PAGE_ARCHETYPES[p.category] || PRODUCT_PAGE_ARCHETYPES['magnetic-cables'];
   const isVoltaGo = p.id === 'voltago';
