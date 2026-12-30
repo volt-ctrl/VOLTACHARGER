@@ -13,17 +13,17 @@ const SHOP = 'https://cdn.shopify.com/s/files/1/1812/3983/files/';
 
 /* --- verified imagery -------------------------------------------------- */
 const IMG = {
-  liteCable:   CDN + 'maxlite-page-cable.webp?width=1400',
-  liteDual:    CDN + 'maxlite-page-dual.webp?width=1080',
-  liteElbow:   CDN + 'maxlite-page-elbow.webp?width=1080',
-  liteUsbc:    CDN + 'maxlite-page-tipon-usbc.webp?width=1080',
-  liteLight:   CDN + 'maxlite-page-tipon-light.webp?width=1080',
-  liteMicro:   CDN + 'maxlite-page-tipon-micro.webp?width=1080',
+  liteCable:   'assets/img/cable-lite/maxlite-cable.webp',
+  liteDual:    'assets/img/cable-lite/maxlite-dual.webp',
+  liteElbow:   'assets/img/cable-lite/maxlite-elbow.webp',
+  liteUsbc:    'assets/img/cable-lite/maxlite-tip-usbc.webp',
+  liteLight:   'assets/img/cable-lite/maxlite-tip-lightning.webp',
+  liteMicro:   'assets/img/cable-lite/maxlite-tip-micro.webp',
 
-  max:         CDN + 'Volta_MAX_Cable_-_With_3_tips.webp?v=1775595378&width=1080',
-  maxOnly:     CDN + 'braided_blck_xtra.webp?v=1771420482&width=1080',
-  zero:        CDN + 'Volta_Zero-240W.webp?v=1774883390&width=1070',
-  magAdapter:  CDN + 'Straight-mag_Alone.webp?v=1797454599&width=725',
+  max:         'assets/img/cable-lite/max-cable.webp',
+  maxOnly:     'assets/img/cable-lite/max-cable-only.webp',
+  zero:        'assets/img/cable-lite/zero-240w.webp',
+  magAdapter:  'assets/img/cable-lite/mag-adapter.webp',
   extension:   CDN + 'MaxExCGI.webp?v=1732722702&width=1200',
   carryCase:   CDN + 'case.jpg?v=1747042981&width=1320',
   magRing:     CDN + 'MagRingProductImage_1.png?v=1725614716&width=1200',

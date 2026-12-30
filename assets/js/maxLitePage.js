@@ -60,7 +60,7 @@ const MaxLitePage = (() => {
               <img src="${gallery[2] || p.image}" alt="Volta MAX Lite cable with its single 90-degree elbow connector" loading="lazy" decoding="async">
               <div><span>02 · PICK YOUR STYLE</span><h3>Straight or angled.</h3><p>Choose a dual head, a single straight connector or a single 90° elbow.</p></div>
             </article>
-            <article class="ml-snap-card">
+            <article class="ml-snap-card ml-snap-card--tip">
               <img src="${gallery[3] || p.image}" alt="USB-C magnetic tip for the Volta MAX Lite cable" loading="lazy" decoding="async">
               <div><span>03 · TIPS INCLUDED</span><h3>The right tip, ready.</h3><p>Each set includes USB-C, Lightning and Micro USB magnetic tips.</p></div>
             </article>
