@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const vData = isVoltaGo && typeof VOLTAGO_DATA !== 'undefined' ? VOLTAGO_DATA : null;
 
   if(isVoltaGo) document.body.classList.add('pdp-pdf');
+  if(p.id === 'max-lite') document.body.classList.add('pdp-max-lite');
 
   /* initial verified default selections (first available option) */
   const opts = {};
@@ -119,6 +120,13 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, FIRST_ADD_DELAY + ADD_LOCK);
   };
+
+  /* Volta MAX Lite uses the cable-specific editorial layout while keeping
+     shared product selection, cart, gallery and sticky-buy interactions. */
+  if(p.id === 'max-lite' && typeof MaxLitePage !== 'undefined'){
+    MaxLitePage.init(ctx);
+    return;
+  }
 
   /* VoltaGo MAX master composition: uses the same controller, cart,
      lightbox and sticky bar via the shared ctx. */

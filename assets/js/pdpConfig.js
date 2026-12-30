@@ -202,7 +202,7 @@ const VOLTAGO_DATA = {
   promo:{
     eyebrow:'Bundle & save',
     heading:'Power your whole <em>setup.</em>',
-    text:'Save up to ₦251,751 with the Power Bundle — VoltaGo MAX, 140W Giga GaN Charger and Volta MAX Cable, plus a free carry-on case.',
+    text:'Save £141.61 with the Power Bundle — VoltaGo MAX, 140W Giga GaN Charger and Volta MAX Cable, plus a free carry-on case.',
     cta:'Choose your bundle', target:'#choose-package'
   },
   statSplit:{
@@ -261,8 +261,8 @@ const VOLTAGO_DATA = {
    VOLTAGO_COMP — VoltaGo MAX page content and presentation data.
    Product education, technical artwork, trust proof and current offer
    terms are audited against the official VoltaGo MAX Offer page.
-   Existing local bundle prices remain unchanged because they do not
-   reconcile with the offer page's displayed regional price.
+    GBP bundle pricing and its dated conversion basis are maintained in
+    data.js; Solo uses the UK offer price while Travel/Power derive from NGN.
    ------------------------------------------------------------------ */
 const VOLTAGO_COMP = {
   source:'Official VoltaGo MAX offer page',
@@ -278,12 +278,6 @@ const VOLTAGO_COMP = {
     '99Wh airline-safe capacity',
     'Live power display',
     'Panasonic 21700 battery cells'
-  ],
-  pricing:{ amount:349000, was:399000, save:50000, percent:13, currency:'NGN' },
-  bundles:[
-    { id:'solo', name:'Solo', contents:'VoltaGo MAX + free Carry Case', price:349000, was:null, save:null, shipping:'Free tracked shipping' },
-    { id:'travel', name:'Travel Pack', contents:'VoltaGo MAX + Carry Case', price:398000, was:466000, save:68000, shipping:'Free tracked shipping' },
-    { id:'power', name:'Power Bundle', contents:'VoltaGo MAX + Max Cable + Carry Case', price:518000, was:653000, save:135000, shipping:'Free tracked shipping', badge:'Best Value', recommended:true }
   ],
   proof:{
     crowdfunding:'$262,100',
@@ -378,6 +372,11 @@ const VOLTAGO_COMP = {
     reviews:[
       { quote:'Too much power. Best battery charger that I have ever used. Solid built, fast, and easy to use.', author:'Chuck C. and Christopher C.', role:'Verified buyers' },
       { quote:'I keep a charge for everything everywhere I go... love it.', author:'Alfred J.', role:'Verified buyer' }
+    ],
+    backerDeliveries:[
+      { src:'assets/img/voltago/backers/M1NTYB3AN.webp', alt:'VoltaGo MAX box, power bank and open travel case photographed by a backer', name:'M1NTYB3AN', date:'22 May 2025', dateTime:'2025-05-22' },
+      { src:'assets/img/voltago/backers/LILJOE17.webp', alt:'VoltaGo MAX box and travel case photographed on a marble worktop by a backer', name:'LILJOE17', date:'21 May 2025', dateTime:'2025-05-21' },
+      { src:'assets/img/voltago/backers/haloweenhamster.webp', alt:'VoltaGo MAX in its packaging beside two travel cases, photographed by a backer', name:'haloweenhamster', date:'27 May 2025', dateTime:'2025-05-27' }
     ],
     photos:[
       { src:'assets/img/voltago/reviews/customer-4.webp', alt:'Customer photo of VoltaGo MAX in its carry case', video:false },
@@ -492,8 +491,8 @@ const PRODUCT_DATA_ISSUES = [
     id:'voltago-price-basis',
     severity:'high',
     products:['voltago'],
-    detail:'PRODUCTS["voltago"].price.amount is ₦302,700 while VOLTAGO_PACKAGES are ₦193,505 / ₦223,823 / ₦287,849. Current PDP shows the package price; other surfaces use ₦302,700.',
-    decision:'Confirm which price is the headline price and how packages relate to it.'
+    detail:'UK display price uses the £99 Solo offer (was £152); Travel Pack and Power Bundle display values are converted from the NGN package sheet.',
+    decision:'Recheck converted bundle prices against current UK offers before changing package contents.'
   },
   {
     id:'max-lite-price-basis',
@@ -505,8 +504,8 @@ const PRODUCT_DATA_ISSUES = [
   {
     id:'mixed-currencies',
     severity:'info',
-    products:['max-lite'],
-    detail:'Catalogue uses GBP for max-lite and NGN for the other 11 products. Currencies must never be assumed, converted or summed across.',
+    products:['max-lite','voltago'],
+    detail:'Catalogue uses GBP for max-lite and VoltaGo MAX, and NGN for the remaining 10 products. Currencies must never be assumed or summed across.',
     decision:'Preserve source currencies; confirm no currency conversion is wanted.'
   },
   {
@@ -548,8 +547,8 @@ const PRODUCT_DATA_ISSUES = [
     id:'voltago-master-conflict',
     severity:'high',
     products:['voltago'],
-    detail:'Bundle prices in VOLTAGO_COMP (₦349,000 / ₦398,000 / ₦518,000) conflict with VOLTAGO_PACKAGES (₦193,505 / ₦223,823 / ₦287,849), PRODUCTS["voltago"].price (₦302,700), and the official offer page’s displayed Solo price (₦195,975). Current page keeps its existing bundle prices; it does not convert or compare those prices with the offer page’s $321 accessory sum.',
-    decision:'Confirm the correct regional offer and bundle mapping before changing prices. Product specifications, estimates and trust claims now follow the official VoltaGo MAX Offer page.'
+    detail:'Solo uses the published UK offer price; Travel Pack and Power Bundle values are converted at the dated GBP/NGN reference rate documented in data.js.',
+    decision:'Keep the currency mapping explicit and verify converted bundle prices if official UK bundle prices become available.'
   },
   {
     id:'bundle-product-relationship',

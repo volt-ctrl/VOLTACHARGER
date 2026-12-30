@@ -160,9 +160,12 @@ window.VoltaVideoModal = (() => {
       currentMedia = media;
       title.textContent = media.title || 'Product demo';
       kicker.textContent = media.kicker || 'OFFICIAL PRODUCT DEMONSTRATION';
-      video.setAttribute('aria-label', media.title
+      const typeLabel = media.typeLabel || 'product demo';
+      closeButton.setAttribute('aria-label', `Close ${typeLabel}`);
+      replay.textContent = `↻ Replay ${typeLabel}`;
+      video.setAttribute('aria-label', media.ariaLabel || (media.title
         ? `${media.title} demonstration`
-        : 'Product demonstration');
+        : 'Product demonstration'));
       if(media.poster){
         video.poster = media.poster;
         /* Resolve against the document: a custom property used inside a

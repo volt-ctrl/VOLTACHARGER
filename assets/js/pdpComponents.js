@@ -317,9 +317,15 @@ const PDPComponents = (() => {
   /* ---------- 9. MobileStickyPurchaseBar ---------- */
   function MobileStickyPurchaseBar(ctx){
     const p = ctx.product;
+    const addLabel = p.id === 'voltago'
+      ? `Add to bag · ${money(ctx.currentPrice())}`
+      : '';
+    const addMarkup = addLabel
+      ? `<span data-add-label>${addLabel}</span> ${plusSVG}`
+      : `Add to bag ${plusSVG}`;
     return `<div class="stickybuy" data-sticky-bar>
       <div class="stickybuy__copy"><strong>${p.cardName || p.title}</strong><span data-sticky-price>${C.priceHTML(p, ctx.priceOverride())}</span></div>
-      <button type="button" class="btn sm" data-sticky-add>Add to bag ${plusSVG}</button>
+      <button type="button" class="btn sm" data-sticky-add>${addMarkup}</button>
     </div>`;
   }
   function bindSticky(root, ctx){

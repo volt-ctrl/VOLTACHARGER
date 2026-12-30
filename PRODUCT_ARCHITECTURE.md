@@ -6,7 +6,7 @@ Status: **Foundation implemented; no product page UI redesigned.** All values be
 
 ## 1. Product data audit
 
-`PRODUCTS` contains **12 products** across 4 categories: `magnetic-cables` (9), `chargers` (1), `power-banks` (1), `accessories` (1). Field coverage: `rating` 11/12, `reviews` 6/12, `compat` 4/12, `tag` 2/12, `options` 4/12, `gallery` 2/12, `specs` 3/12, `benefits` 2/12, `inBox` 1/12, `video` 0/12. Discounts (`price.was`): 6/12. "From" prices: 3/12. Currencies: **GBP** (`max-lite`) and **NGN** (11 products) — never assume a single currency.
+`PRODUCTS` contains **12 products** across 4 categories: `magnetic-cables` (9), `chargers` (1), `power-banks` (1), `accessories` (1). Field coverage: `rating` 11/12, `reviews` 7/12, `compat` 4/12, `tag` 2/12, `options` 4/12, `gallery` 2/12, `specs` 3/12, `benefits` 2/12, `inBox` 1/12, `video` 0/12. Discounts (`price.was`): 6/12. "From" prices: 3/12. Currencies: **GBP** (`max-lite`) and **NGN** (11 products) — never assume a single currency.
 
 | ID | Name | Category | Price (source) | Was / From | Options | Rating (reviews) | Media & content present | Demo key | Shopify handle |
 |---|---|---|---|---|---|---|---|---|---|
@@ -20,7 +20,7 @@ Status: **Foundation implemented; no product page UI redesigned.** All values be
 | `tip-case` | Tip Container | magnetic-cables | ₦14,000 (Live store) | was ₦20,000 | — | 4.7 (—) | summary only | — | `tip-container` |
 | `tips-only` | Volta Max Tips Only | magnetic-cables | ₦33,500 (Live store) | `from` | — | 4.7 (94) | summary only | — | `volta-max-tips-only` |
 | `gan-140` | 140W Giga GaN Charger | chargers | ₦164,300 (Live store) | — | — | 4.7 (—) | summary only | `gan-140` | `140w-giga-gan-charger` |
-| `voltago` | VoltaGo MAX — 27,000 mAh | power-banks | ₦302,700 (Live store) | — | 3 `VOLTAGO_PACKAGES` (₦193,505 / ₦223,823 / ₦287,849) | 4.7 (—) | description, 7 benefits, 7 specs | `voltago` | `voltago-max-powerbank` |
+| `voltago` | VoltaGo MAX — 27,000 mAh | power-banks | ₦302,700 (Live store) | — | 3 `VOLTAGO_PACKAGES` (₦193,505 / ₦223,823 / ₦287,849) | 4.7 (58) | description, 7 benefits, 7 specs | `voltago` | `voltago-max-powerbank` |
 | `carry-case` | Volta Carry Case | accessories | ₦12,700 (Live store) | was ₦18,000 | — | 4.8 (—) | summary only | — | `volta-carry-case` |
 
 **Other source-backed configurations (preserved):**

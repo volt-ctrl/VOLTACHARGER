@@ -169,8 +169,8 @@ const PRODUCTS = [
     id:'voltago', title:'VoltaGo MAX — 27,000 mAh', handle:'voltago-max-powerbank',
     category:'power-banks', image:IMG.voltago,
     demoVideoId:'voltago',
-    price:{ amount:302700, currency:'NGN', source:'Live store' },
-    rating:4.7, tag:'Best seller', availability:'In stock',
+    price:{ amount:99, was:152, currency:'GBP', source:'UK offer page' },
+    rating:4.7, reviews:58, tag:'Best seller', availability:'In stock',
     summary:'27,000 mAh airline-safe power with a clear LCD display and MagSafe compatibility.',
     description:'A high-capacity power bank with a clear LCD power display, 140W USB-C laptop speed and the ability to charge five devices at once. TSA-approved for air travel, with MagSafe compatibility and a 1.5-hour quick recharge.',
     benefits:['TSA-approved and airline-safe','140W USB-C laptop speed','Charge 5 devices at once','LCD power display','1.5 hours quick recharge','Emergency power station','MagSafe compatibility'],
@@ -366,20 +366,24 @@ const HERO_PRODUCTS = [
   }
 ];
 
-/* --- VoltaGo MAX packages (verified from the live product page) --------
-   Prices, compare-at prices, savings, shipping and inclusions are taken
-   directly from the supplied VoltaGo MAX product page reference.
+/* --- VoltaGo MAX GBP pricing -------------------------------------------
+   Solo follows the UK offer price (£99, was £152). Travel and Power bundle
+   values are converted from the existing NGN package sheet at the dated
+   mid-market reference rate below; refresh these static values when the
+   UK offer or exchange rate changes.
    --------------------------------------------------------------------- */
+const VOLTAGO_NGN_PER_GBP = 1777.72; /* Mid-market, 30 Dec 2026: £1 = ₦1,777.72; centreforenergy.org/exchange-rates/gbp-to-ngn */
+const nairaToGBP = amount => Number((amount / VOLTAGO_NGN_PER_GBP).toFixed(2));
 const VOLTAGO_PACKAGES = [
   {
-    id:'solo', name:'The Solo', price:193505, was:297700, save:104195,
+    id:'solo', name:'The Solo', price:99, was:152, save:53,
     shipping:'Free shipping', badge:'', freeCase:true,
     items:[
       { id:'voltago', name:'VoltaGo MAX — 27,000 mAh', image:IMG.voltago }
     ]
   },
   {
-    id:'travel', name:'The Travel Pack', price:223823, was:378000, save:154177,
+    id:'travel', name:'The Travel Pack', price:nairaToGBP(223823), was:nairaToGBP(378000), save:nairaToGBP(154177),
     shipping:'Expedited free shipping', badge:'', freeCase:true,
     items:[
       { id:'voltago', name:'VoltaGo MAX — 27,000 mAh', image:IMG.voltago },
@@ -387,7 +391,7 @@ const VOLTAGO_PACKAGES = [
     ]
   },
   {
-    id:'power', name:'The Power Bundle', price:287849, was:539600, save:251751,
+    id:'power', name:'The Power Bundle', price:nairaToGBP(287849), was:nairaToGBP(539600), save:nairaToGBP(251751),
     shipping:'Expedited free shipping', badge:'Best Value', freeCase:true,
     items:[
       { id:'voltago', name:'VoltaGo MAX — 27,000 mAh', image:IMG.voltago },
@@ -562,7 +566,7 @@ const CUSTOMER_STORIES = [
 function money(price){
   if(!price) return '';
   const n = price.amount;
-  if(price.currency === 'GBP') return '£' + n.toFixed(2);
+  if(price.currency === 'GBP') return '£' + n.toFixed(2).replace(/\.00$/, '');
   if(price.currency === 'NGN') return '₦' + n.toLocaleString('en-NG');
   return n + ' ' + price.currency;
 }
