@@ -91,7 +91,7 @@ const MaxLitePage = (() => {
 
     const g = ctx.gallery;
     const photo = A.desk;
-    const reviews = (typeof REVIEWS !== 'undefined' ? REVIEWS : []).slice(0, 3);
+    const reviews = (typeof REVIEWS !== 'undefined' ? REVIEWS : []);
     const liteFaqs = [
       { q:'Can one cable charge two devices at once?', a:'Yes. Choose the Dual head version for two devices at once, with up to 100W combined output. The single-head versions connect to one device.', source:'Volta MAX Lite product specifications' },
       { q:'Which connector tips come with a set?', a:'USB-C, Lightning and Micro USB magnetic tips are included in every set.', source:'Volta MAX Lite product specifications' },
@@ -129,11 +129,32 @@ const MaxLitePage = (() => {
         </button>`).join('')}
       </div>
     </div>`;
-    const storyVideos = [
-      { id:'38c7b8cc498e41f88ca743d6bc9f279b', title:'Laptop and Switch, one cable', status:'Game night · Two devices at once' },
-      { id:'d22be1476b7947b4a6ec7cf88fcb4ce6', title:'At the desk', status:'The elbow lies flat, the straight head takes the phone' },
-      { id:'0f22cf18415e462897f8d82c5a13d1e5', title:'Out the door', status:'Snag-free · the magnet lets go first' },
-      { id:'f80439d3ceaf4769ae85ffec00383baf', title:'One cable, one device. That was always the limit.', status:'Two magnetic heads, one everyday setup' }
+    /* Four everyday scenes with the exact media and copy from the official page. */
+    const placeCards = [
+      {
+        title:'Game night', stat:'2 devices', note:'nobody waits their turn',
+        text:'Console on one head, laptop on the other, and you never have to choose which one gets to charge.',
+        type:'video', id:'38c7b8cc498e41f88ca743d6bc9f279b',
+        alt:'Snapping the cable onto a laptop beside a Nintendo Switch'
+      },
+      {
+        title:'At the desk', stat:'100W', note:'shared by both heads',
+        text:'The elbow lies flat against the laptop. The straight head takes the phone. One socket feeds both.',
+        type:'image', src:A.desk,
+        alt:'Volta MAX Lite charging a phone and a laptop from one wall charger'
+      },
+      {
+        title:'Out the door', stat:'Snag-free', note:'the magnet lets go first',
+        text:'Pick up the laptop and walk. A tug, a trip or a curious cat releases the cable, not your port.',
+        type:'video', id:'d22be1476b7947b4a6ec7cf88fcb4ce6',
+        alt:'A laptop lifted off a table while the cable lets go'
+      },
+      {
+        title:'In the bag', stat:'80 g', note:'dual head, 1 m',
+        text:'Nylon braided, tangle-free, and soft enough to coil in one hand.',
+        type:'video', id:'0f22cf18415e462897f8d82c5a13d1e5',
+        alt:'Volta MAX Lite coiled in one hand'
+      }
     ];
 
     const sections = document.getElementById('pdp-sections');
@@ -226,6 +247,11 @@ const MaxLitePage = (() => {
             ${eyebrow('Your MAX Lite setup')}
             <h2 id="ml-purchase-title">Choose your <em>setup.</em></h2>
             <p>Pick a version and a pack — one for the desk, one for the bag, one for the bedside.</p>
+            <div class="ml-trust-row" aria-label="Why buy Volta MAX Lite">
+              <span><b>★★★★★ 4.6</b> on Trustpilot</span>
+              <span><b>350,000+</b> Volta customers</span>
+              <span><b>Buy 2, Get 3</b> · 33% off</span>
+            </div>
           </div>
           <div class="vg-hero">
             <div class="ml-setup-left">
@@ -292,31 +318,49 @@ const MaxLitePage = (() => {
           <div class="vg-customer-intro">
             ${eyebrow('From our community')}
             <h2 id="ml-reviews-title">Customer reviews.</h2>
-            <p>Verified feedback from Volta MAX cable customers.</p>
+            <p>Verified feedback from people who use Volta MAX cables every day.</p>
           </div>
-          <div class="vg-review-quotes">
-            ${reviews.map(r => `<blockquote class="vg-review-quote">“${r.text}”<footer>${r.name} <span>· ${r.date} · Verified review</span></footer></blockquote>`).join('')}
+          <div class="ml-review-stats" aria-label="Volta customer trust">
+            <div><b>4.6</b><span>on Trustpilot ★★★★★</span></div>
+            <div><b>350,000+</b><span>Volta customers worldwide</span></div>
+            <div><b>1,006</b><span>Kickstarter backers for MAX Lite</span></div>
+          </div>
+          <div class="ml-review-grid">
+            ${reviews.map(r => `<figure class="ml-review-card">
+              <div class="ml-review-stars" aria-label="${r.rating} out of 5 stars">${'★'.repeat(r.rating)}</div>
+              <blockquote>“${r.text}”</blockquote>
+              <figcaption><b>${r.name}</b><span>${r.date} · Verified review</span></figcaption>
+            </figure>`).join('')}
           </div>
           <a class="vg-review-source" href="${STORE}/pages/reviews" target="_blank" rel="noopener noreferrer">Read more Volta reviews ↗</a>
         </div>
       </section>
 
-      <!-- 8. Real people / in use -->
-      <section class="vg-section vg-video-stories" id="ml-in-use" aria-labelledby="ml-stories-title">
+      <!-- 8. Four everyday scenes: why MAX Lite stands out -->
+      <section class="vg-section ml-places" id="ml-in-use" aria-labelledby="ml-places-title">
         <div class="vg-section-inner">
-          <h2 id="ml-stories-title">Real people using Volta MAX Lite.</h2>
-          <div class="vg-video-stories__grid">
-            ${storyVideos.map(v => `<button type="button" class="vg-story-card vg-story-card--featured" data-ml-video="${v.id}"
-              aria-label="Play video: ${v.title}">
-              <span class="vg-story-card__media">
-                <img src="${T}${v.id}.jpg" alt="${v.title}" loading="lazy" decoding="async">
-                <span class="vg-story-card__play" aria-hidden="true">${playSVG}</span>
-              </span>
-              <span class="vg-story-card__copy">
-                <span class="vg-story-card__title">${v.title}</span>
-                <span class="vg-story-card__status">${v.status}</span>
-              </span>
-            </button>`).join('')}
+          <div class="ml-places__head">
+            <div>
+              ${eyebrow('Why Volta MAX Lite')}
+              <h2 id="ml-places-title">For the work day, game night <em>and everything between.</em></h2>
+              <p>One straight head and one 90° elbow, shaped for the places a straight cable was never practical.</p>
+            </div>
+            <a class="ml-places__cta" href="#ml-purchase">Choose your setup <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="ml-places__grid">
+            ${placeCards.map((c, i) => `<article class="ml-place-card">
+              <div class="ml-place-card__media">
+                ${c.type === 'video'
+                  ? `<video src="${V}${c.id}.mp4" poster="${T}${c.id}.jpg" muted loop playsinline preload="metadata" aria-label="${c.alt}"></video>
+                     <button type="button" class="ml-place-card__play" data-ml-place-video="${c.id}" aria-label="Play ${c.title} video">${playSVG}</button>`
+                  : `<img src="${c.src}" alt="${c.alt}" loading="lazy" decoding="async">`}
+                <span class="ml-place-card__tag"><b>${c.stat}</b>${c.note}</span>
+              </div>
+              <div class="ml-place-card__copy">
+                <h3>${c.title}</h3>
+                <p>${c.text}</p>
+              </div>
+            </article>`).join('')}
           </div>
         </div>
       </section>
@@ -444,13 +488,13 @@ const MaxLitePage = (() => {
     PDPComponents.bindLightbox(overlays, ctx);
     PDPComponents.bindSticky(overlays, ctx);
 
-    sections.querySelectorAll('[data-ml-video]').forEach(btn => {
-      const v = storyVideos.find(item => item.id === btn.dataset.mlVideo);
-      if(!v) return;
+    sections.querySelectorAll('[data-ml-place-video]').forEach(btn => {
+      const card = placeCards.find(item => item.id === btn.dataset.mlPlaceVideo);
+      if(!card) return;
       btn.addEventListener('click', () => ctx.openMedia && ctx.openMedia({
-        src:V + v.id + '.mp4',
-        poster:T + v.id + '.jpg',
-        title:v.title,
+        src:V + card.id + '.mp4',
+        poster:T + card.id + '.jpg',
+        title:card.title,
         kicker:'VOLTA MAX LITE IN USE'
       }, btn));
     });
