@@ -132,8 +132,8 @@ html.ml-scroll{scroll-behavior:smooth}
 }
 .pdp-page.pdp-max-lite .ml-hero__benefits li>span:first-child{
   display:grid;place-items:center;width:30px;height:30px;flex:none;
-  border:1px solid rgba(235,80,23,.36);border-radius:9px;
-  background:rgba(235,80,23,.13);color:var(--ml-orange)
+  border:1px solid rgba(255,255,255,.24);border-radius:9px;
+  background:rgba(255,255,255,.08);color:#fff
 }
 .pdp-page.pdp-max-lite .ml-hero__benefits svg{width:16px;height:16px}
 .pdp-page.pdp-max-lite .ml-hero__visual{
