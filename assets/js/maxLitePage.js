@@ -86,6 +86,15 @@ const MaxLitePage = (() => {
         <button type="button" data-ml-gallery-next aria-label="Next gallery item">${arrow}</button>
         <p data-ml-gallery-caption>${setupMedia[0].caption}</p>
       </div>
+      <button type="button" class="ml-setup-demo" data-ml-demo
+        aria-label="Play the Volta MAX Lite product demonstration video">
+        <span class="ml-setup-demo__media">
+          <img src="${T}38c7b8cc498e41f88ca743d6bc9f279b.jpg" alt="" loading="lazy" decoding="async">
+          <span class="ml-setup-demo__play" aria-hidden="true">${playSVG}</span>
+        </span>
+        <span class="ml-setup-demo__copy"><b>See Volta MAX Lite in action</b><small>Product demo · Laptop and Switch, one cable</small></span>
+        ${arrow}
+      </button>
       <div class="ml-setup-thumbs" role="group" aria-label="Volta MAX Lite product gallery">
         ${setupMedia.map((m,i) => `<button type="button" class="ml-setup-thumb${i === 0 ? ' is-active' : ''}" data-ml-gallery-item="${i}"
           aria-pressed="${i === 0}" aria-label="Show ${m.label}">
@@ -135,7 +144,7 @@ const MaxLitePage = (() => {
               <a href="#ml-reviews">Read reviews ↓</a>
             </div>
             <div class="ml-trust-row" aria-label="Why buy Volta MAX Lite">
-              <span><b>★★★★★ ${reviewAvg}</b> from ${reviews.length} verified reviews</span>
+              <span><span class="ml-rating-stars" aria-hidden="true">★★★★★</span> <b>${reviewAvg}</b> from ${reviews.length} verified reviews</span>
               <span><b>4.6</b> on Trustpilot · 350,000+ customers</span>
               <span><b>Buy 2, Get 3</b> · 33% off</span>
             </div>
@@ -296,7 +305,7 @@ const MaxLitePage = (() => {
             <p>${reviews.length} verified reviews · ${reviewAvg} out of 5 from people who use Volta MAX cables every day.</p>
           </div>
           <div class="ml-review-stats" aria-label="Volta customer trust">
-            <div><b>4.6</b><span>on Trustpilot ★★★★★</span></div>
+            <div><b>4.6</b><span>on Trustpilot <span class="ml-rating-stars" aria-hidden="true">★★★★★</span></span></div>
             <div><b>350,000+</b><span>Volta customers worldwide</span></div>
             <div><b>1,006</b><span>Kickstarter backers for MAX Lite</span></div>
           </div>
@@ -462,6 +471,14 @@ const MaxLitePage = (() => {
     overlays.innerHTML = PDPComponents.GalleryOverlays() + PDPComponents.MobileStickyPurchaseBar(ctx);
     PDPComponents.bindLightbox(overlays, ctx);
     PDPComponents.bindSticky(overlays, ctx);
+
+    const demoBtn = sections.querySelector('[data-ml-demo]');
+    if(demoBtn) demoBtn.addEventListener('click', () => ctx.openMedia && ctx.openMedia({
+      src:V + '38c7b8cc498e41f88ca743d6bc9f279b.mp4',
+      poster:T + '38c7b8cc498e41f88ca743d6bc9f279b.jpg',
+      title:'Volta MAX Lite in action',
+      kicker:'PRODUCT DEMO · LAPTOP AND SWITCH, ONE CABLE'
+    }, demoBtn));
 
     sections.querySelectorAll('[data-ml-place-video]').forEach(btn => {
       const card = placeCards.find(item => item.id === btn.dataset.mlPlaceVideo);
