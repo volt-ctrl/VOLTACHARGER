@@ -82,15 +82,47 @@ const MaxLitePage = (() => {
         <video data-ml-stage-video playsinline muted loop preload="none" hidden></video>
         <div class="ml-setup-compare" data-ml-compare hidden>
           <div class="ml-setup-compare__copy">
-            <h3>Your MacBook has MagSafe.<br><em>Nothing else does.</em></h3>
-            <p>Apple built it for one product line and kept it there. MAX Lite brings the same snap to your phone, controller, Kindle and earbuds case.</p>
+            <span class="ml-setup-compare__eyebrow"><i></i> MagSafe was built for one product.</span>
+            <h2>MAX Lite brings that snap to <em>every</em> cable.</h2>
+            <p>Apple built MagSafe for one product line and kept it there. MAX Lite brings the same magnetic snap to your phone, controller, Kindle and earbuds case — with one cable for all of them.</p>
           </div>
-          <div class="ml-setup-compare__table">
-            <div class="ml-setup-compare__head"><span></span><b>MAX Lite</b><b>MagSafe 3 cable</b></div>
-            <div class="ml-setup-compare__row"><span>Phones, tablets, controllers</span><b>Yes</b><i>No</i></div>
-            <div class="ml-setup-compare__row"><span>Laptops from any brand</span><b>Yes, over USB-C</b><i>MacBook only</i></div>
-            <div class="ml-setup-compare__row"><span>Data, CarPlay, Android Auto</span><b>Yes</b><i>No</i></div>
-            <div class="ml-setup-compare__row"><span>Two devices at once</span><b>Yes</b><i>No</i></div>
+          <div class="ml-setup-compare__grid">
+            <article class="ml-setup-compare__feature">
+              <h3>Works with your devices</h3>
+              <p class="ml-setup-compare__desc">Phones, tablets, controllers</p>
+              <div class="ml-setup-compare__scores">
+                <span class="ml-setup-compare__score ml-setup-compare__score--yes">✓ MAX Lite</span>
+                <span class="ml-setup-compare__score ml-setup-compare__score--no">✗ MagSafe 3</span>
+              </div>
+            </article>
+            <article class="ml-setup-compare__feature">
+              <h3>Works with every laptop</h3>
+              <p class="ml-setup-compare__desc">Any brand, over USB-C</p>
+              <div class="ml-setup-compare__scores">
+                <span class="ml-setup-compare__score ml-setup-compare__score--yes">✓ MAX Lite</span>
+                <span class="ml-setup-compare__score ml-setup-compare__score--no">✗ MacBook only</span>
+              </div>
+            </article>
+            <article class="ml-setup-compare__feature">
+              <h3>Data, CarPlay &amp; Android Auto</h3>
+              <p class="ml-setup-compare__desc">Full wired connectivity</p>
+              <div class="ml-setup-compare__scores">
+                <span class="ml-setup-compare__score ml-setup-compare__score--yes">✓ MAX Lite</span>
+                <span class="ml-setup-compare__score ml-setup-compare__score--no">✗ MagSafe 3</span>
+              </div>
+            </article>
+            <article class="ml-setup-compare__feature">
+              <h3>Two devices at once</h3>
+              <p class="ml-setup-compare__desc">Dual head charges two together</p>
+              <div class="ml-setup-compare__scores">
+                <span class="ml-setup-compare__score ml-setup-compare__score--yes">✓ MAX Lite</span>
+                <span class="ml-setup-compare__score ml-setup-compare__score--no">✗ MagSafe 3</span>
+              </div>
+            </article>
+          </div>
+          <div class="ml-setup-compare__close">
+            <span class="ml-setup-compare__badge"><span class="ml-rating-stars" aria-hidden="true">★★★★★</span> 4.6 on Trustpilot · 350,000+ customers</span>
+            <a class="ml-setup-compare__cta" href="#ml-purchase">Choose your setup <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
