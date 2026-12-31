@@ -46,52 +46,16 @@ const MaxLitePage = (() => {
     /* Reuse the .vg-* editorial design system without touching other products. */
     document.body.classList.add('pdp-pdf');
 
-    /* Dark editorial navigation for the MAX Lite page while keeping the
-       shared cart, search and mobile menu controls wired up. */
-    const header = document.getElementById('site-header');
-    if(header){
-      const nav = header.querySelector('.nav');
-      if(nav){
-        nav.innerHTML = `
-          <a class="nav-link" href="#ml-how">How it works</a>
-          <a class="nav-link" href="#ml-versions">Versions</a>
-          <a class="nav-link" href="#ml-in-use">In use</a>
-          <a class="nav-link" href="#ml-reviews">Reviews</a>
-          <a class="nav-link" href="#ml-questions">Questions</a>`;
-      }
-    }
-
-    /* ---------- Hero stays the same ---------- */
-    const hero = document.getElementById('pdp-hero');
-    hero.innerHTML = `<section class="ml-hero" aria-labelledby="ml-title">
-      <div class="ml-hero__glow" aria-hidden="true"></div>
-      <div class="ml-wrap ml-hero__grid">
-        <div class="ml-hero__copy">
-          <p class="ml-eyebrow ml-eyebrow--light"><span></span> VOLTA MAX LITE</p>
-          <h1 id="ml-title">One cable,<br>two devices,<br><em>Both charging.</em></h1>
-          <p class="ml-hero__lead">Snap your laptop and phone onto one magnetic cable and both charge at once. Your ports never take another plug, and the cable lets go if it’s pulled.</p>
-          <ul class="ml-hero__benefits">
-            <li><span aria-hidden="true">${icons.devices}</span>Two devices, one cable</li>
-            <li><span aria-hidden="true">${icons.bolt}</span>Up to 100W combined on dual head</li>
-            <li><span aria-hidden="true">${icons.snap}</span>Magnetic snap-on and quick release</li>
-          </ul>
-          <a class="ml-hero__cta" href="#ml-purchase">Buy 2, Get 3 <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="ml-hero__visual">
-          <div class="ml-hero__orbit" aria-hidden="true">
-            <span class="ml-orbit ml-orbit--outer"></span>
-            <span class="ml-orbit ml-orbit--mid"></span>
-            <span class="ml-orbit ml-orbit--inner"></span>
-          </div>
-          ${PDPComponents.ProductGallery(ctx)}
-        </div>
-      </div>
-    </section>`;
-    PDPComponents.bindGallery(hero, ctx);
+    /* No hero: the shared navigation and breadcrumb lead straight into
+       the Choose your setup section. */
+    document.getElementById('pdp-hero').innerHTML = '';
 
     const g = ctx.gallery;
     const photo = A.desk;
     const reviews = (typeof REVIEWS !== 'undefined' ? REVIEWS : []);
+    const reviewAvg = reviews.length
+      ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
+      : '';
     const liteFaqs = [
       { q:'Can one cable charge two devices at once?', a:'Yes. Choose the Dual head version for two devices at once, with up to 100W combined output. The single-head versions connect to one device.', source:'Volta MAX Lite product specifications' },
       { q:'Which connector tips come with a set?', a:'USB-C, Lightning and Micro USB magnetic tips are included in every set.', source:'Volta MAX Lite product specifications' },
@@ -157,8 +121,71 @@ const MaxLitePage = (() => {
       }
     ];
 
+    const setupSectionHTML = `
+      <!-- Choose your setup (first section on the page) -->
+      <section class="vg-section vg-product-choice" id="ml-purchase" aria-labelledby="ml-purchase-title">
+        <div class="vg-section-inner">
+          <div class="vg-product-choice__head">
+            ${eyebrow('Your MAX Lite setup')}
+            <h2 id="ml-purchase-title">Choose your <em>setup.</em></h2>
+            <p>Pick a version and a pack — one for the desk, one for the bag, one for the bedside.</p>
+            <div class="ml-rating-summary">
+              <span class="ml-rating-stars" aria-hidden="true">★★★★★</span>
+              <b>${reviewAvg}</b><span>from ${reviews.length} verified reviews</span>
+              <a href="#ml-reviews">Read reviews ↓</a>
+            </div>
+            <div class="ml-trust-row" aria-label="Why buy Volta MAX Lite">
+              <span><b>★★★★★ ${reviewAvg}</b> from ${reviews.length} verified reviews</span>
+              <span><b>4.6</b> on Trustpilot · 350,000+ customers</span>
+              <span><b>Buy 2, Get 3</b> · 33% off</span>
+            </div>
+          </div>
+          <div class="vg-hero">
+            <div class="ml-setup-left">
+              <div id="ml-versions" aria-label="Volta MAX Lite product gallery">
+                ${setupGalleryHTML}
+              </div>
+              <div class="ml-setup-faq" id="ml-questions" aria-labelledby="ml-questions-title">
+                <div class="vg-purchase-faq">
+                  <div class="vg-purchase-faq__head">
+                    ${eyebrow('Good to know')}
+                    <h2 id="ml-questions-title">Questions about your MAX Lite?</h2>
+                  </div>
+                  <div class="vg-faq-list">
+                    ${liteFaqs.map(f => `<details><summary>${f.q}<span aria-hidden="true">+</span></summary><div><p>${f.a}</p></div></details>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="vg-product-hero__purchase-col">
+              <div class="vg-purchase">
+                ${eyebrow('VOLTA MAX LITE')}
+                <h2 class="vg-purchase-title">One MAX Lite setup.<br><em>Your entire setup.</em></h2>
+                <p class="vg-summary">Snap your laptop and phone onto one magnetic cable and both charge at once. Your ports never take another plug.</p>
+                <a class="ml-purchase-rating" href="#ml-reviews">
+                  <span class="ml-rating-stars" aria-hidden="true">★★★★★</span>
+                  <b>${reviewAvg}</b><span>· ${reviews.length} verified reviews</span>
+                </a>
+                <div class="vg-hero-specs" aria-label="Key specifications">
+                  <div><b>100W</b><span>dual-head combined</span></div>
+                  <div><b>240W</b><span>single-head output</span></div>
+                  <div><b>3 tips</b><span>in every set</span></div>
+                </div>
+                <div class="vg-package-heading">
+                  <div><span class="vg-eyebrow">Choose your version &amp; pack</span><span class="ml-discount" data-pdp-discount ${ctx.discountText() ? '' : 'hidden'}>${ctx.discountText()}</span></div>
+                  <span class="vg-pricing"><b data-pdp-price>${VoltaComponents.priceHTML(p, ctx.priceOverride())}</b></span>
+                </div>
+                ${PDPComponents.ProductVariantSelector(ctx)}
+                ${PDPComponents.ProductPurchasePanel(ctx)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>`;
+
     const sections = document.getElementById('pdp-sections');
     sections.innerHTML = `
+      ${setupSectionHTML}
       <!-- 1. Problem / intro: photo left, stacked cards right -->
       <section class="vg-section vg-problem" id="ml-how" aria-labelledby="ml-how-title">
         <div class="vg-section-inner">
@@ -240,59 +267,7 @@ const MaxLitePage = (() => {
         </div>
       </section>
 
-      <!-- 5. Choose your setup: version cards + Q&A left, purchase card right -->
-      <section class="vg-section vg-product-choice" id="ml-purchase" aria-labelledby="ml-purchase-title">
-        <div class="vg-section-inner">
-          <div class="vg-product-choice__head">
-            ${eyebrow('Your MAX Lite setup')}
-            <h2 id="ml-purchase-title">Choose your <em>setup.</em></h2>
-            <p>Pick a version and a pack — one for the desk, one for the bag, one for the bedside.</p>
-            <div class="ml-trust-row" aria-label="Why buy Volta MAX Lite">
-              <span><b>★★★★★ 4.6</b> on Trustpilot</span>
-              <span><b>350,000+</b> Volta customers</span>
-              <span><b>Buy 2, Get 3</b> · 33% off</span>
-            </div>
-          </div>
-          <div class="vg-hero">
-            <div class="ml-setup-left">
-              <div id="ml-versions" aria-label="Volta MAX Lite product gallery">
-                ${setupGalleryHTML}
-              </div>
-              <div class="ml-setup-faq" id="ml-questions" aria-labelledby="ml-questions-title">
-                <div class="vg-purchase-faq">
-                  <div class="vg-purchase-faq__head">
-                    ${eyebrow('Good to know')}
-                    <h2 id="ml-questions-title">Questions about your MAX Lite?</h2>
-                  </div>
-                  <div class="vg-faq-list">
-                    ${liteFaqs.map(f => `<details><summary>${f.q}<span aria-hidden="true">+</span></summary><div><p>${f.a}</p></div></details>`).join('')}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="vg-product-hero__purchase-col">
-              <div class="vg-purchase">
-                ${eyebrow('VOLTA MAX LITE')}
-                <h2 class="vg-purchase-title">One MAX Lite setup.<br><em>Your entire setup.</em></h2>
-                <p class="vg-summary">Snap your laptop and phone onto one magnetic cable and both charge at once. Your ports never take another plug.</p>
-                <div class="vg-hero-specs" aria-label="Key specifications">
-                  <div><b>100W</b><span>dual-head combined</span></div>
-                  <div><b>240W</b><span>single-head output</span></div>
-                  <div><b>3 tips</b><span>in every set</span></div>
-                </div>
-                <div class="vg-package-heading">
-                  <div><span class="vg-eyebrow">Choose your version &amp; pack</span><span class="ml-discount" data-pdp-discount ${ctx.discountText() ? '' : 'hidden'}>${ctx.discountText()}</span></div>
-                  <span class="vg-pricing"><b data-pdp-price>${VoltaComponents.priceHTML(p, ctx.priceOverride())}</b></span>
-                </div>
-                ${PDPComponents.ProductVariantSelector(ctx)}
-                ${PDPComponents.ProductPurchasePanel(ctx)}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. The details, at a glance -->
+      <!-- 5. The details, at a glance -->
       <section class="vg-section vg-specs" id="ml-specs" aria-labelledby="ml-specs-title">
         <div class="vg-section-inner vg-spec-grid">
           <div class="vg-spec-intro">
@@ -318,7 +293,7 @@ const MaxLitePage = (() => {
           <div class="vg-customer-intro">
             ${eyebrow('From our community')}
             <h2 id="ml-reviews-title">Customer reviews.</h2>
-            <p>Verified feedback from people who use Volta MAX cables every day.</p>
+            <p>${reviews.length} verified reviews · ${reviewAvg} out of 5 from people who use Volta MAX cables every day.</p>
           </div>
           <div class="ml-review-stats" aria-label="Volta customer trust">
             <div><b>4.6</b><span>on Trustpilot ★★★★★</span></div>
