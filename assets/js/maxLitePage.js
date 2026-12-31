@@ -73,18 +73,26 @@ const MaxLitePage = (() => {
       { type:'image', src:A.heroStraight, thumb:A.heroStraight, label:'Single straight cable', caption:'Single straight · Up to 240W, 480 Mbps data', version:'Single straight' },
       { type:'video', src:V+'f7ba89cac3f0471593c80f69e93e0223.mp4', poster:T+'f7ba89cac3f0471593c80f69e93e0223.jpg', thumb:T+'f7ba89cac3f0471593c80f69e93e0223.jpg', label:'Single straight in use', caption:'Single straight, in use' },
       { type:'image', src:A.heroElbow, thumb:A.heroElbow, label:'Single 90° elbow cable', caption:'Single 90° elbow · Angled connector', version:'Single 90° elbow' },
-      { type:'video', src:V+'20271a1c9125413a84418cb6bfd25520.mp4', poster:T+'20271a1c9125413a84418cb6bfd25520.jpg', thumb:T+'20271a1c9125413a84418cb6bfd25520.jpg', label:'Single 90° elbow in use', caption:'Single 90° elbow, in use' }
+      { type:'video', src:V+'20271a1c9125413a84418cb6bfd25520.mp4', poster:T+'20271a1c9125413a84418cb6bfd25520.jpg', thumb:T+'20271a1c9125413a84418cb6bfd25520.jpg', label:'Single 90° elbow in use', caption:'Single 90° elbow, in use' },
+      { type:'compare', label:'MAX Lite vs MagSafe 3 cable' }
     ];
     const setupGalleryHTML = `<div class="ml-setup-gallery" data-ml-setup-gallery>
       <div class="ml-setup-stage" data-ml-stage>
         <img data-ml-stage-img src="${setupMedia[0].src}" alt="Volta MAX Lite ${setupMedia[0].label}" decoding="async">
         <video data-ml-stage-video playsinline muted loop preload="none" hidden></video>
-      </div>
-      <div class="ml-setup-stage__bar">
-        <button type="button" data-ml-gallery-prev aria-label="Previous gallery item">${arrow}</button>
-        <span data-ml-gallery-count aria-live="polite">01 / ${String(setupMedia.length).padStart(2,'0')}</span>
-        <button type="button" data-ml-gallery-next aria-label="Next gallery item">${arrow}</button>
-        <p data-ml-gallery-caption>${setupMedia[0].caption}</p>
+        <div class="ml-setup-compare" data-ml-compare hidden>
+          <div class="ml-setup-compare__copy">
+            <h3>Your MacBook has MagSafe.<br><em>Nothing else does.</em></h3>
+            <p>Apple built it for one product line and kept it there. MAX Lite brings the same snap to your phone, controller, Kindle and earbuds case.</p>
+          </div>
+          <div class="ml-setup-compare__table">
+            <div class="ml-setup-compare__head"><span></span><b>MAX Lite</b><b>MagSafe 3 cable</b></div>
+            <div class="ml-setup-compare__row"><span>Phones, tablets, controllers</span><b>Yes</b><i>No</i></div>
+            <div class="ml-setup-compare__row"><span>Laptops from any brand</span><b>Yes, over USB-C</b><i>MacBook only</i></div>
+            <div class="ml-setup-compare__row"><span>Data, CarPlay, Android Auto</span><b>Yes</b><i>No</i></div>
+            <div class="ml-setup-compare__row"><span>Two devices at once</span><b>Yes</b><i>No</i></div>
+          </div>
+        </div>
       </div>
       <button type="button" class="ml-setup-demo" data-ml-demo
         aria-label="Play the Volta MAX Lite product demonstration video">
@@ -96,9 +104,11 @@ const MaxLitePage = (() => {
         ${arrow}
       </button>
       <div class="ml-setup-thumbs" role="group" aria-label="Volta MAX Lite product gallery">
-        ${setupMedia.map((m,i) => `<button type="button" class="ml-setup-thumb${i === 0 ? ' is-active' : ''}" data-ml-gallery-item="${i}"
+        ${setupMedia.map((m,i) => `<button type="button" class="ml-setup-thumb${i === 0 ? ' is-active' : ''}${m.type === 'compare' ? ' ml-setup-thumb--compare' : ''}" data-ml-gallery-item="${i}"
           aria-pressed="${i === 0}" aria-label="Show ${m.label}">
-          <img src="${m.thumb}" alt="" decoding="async">
+          ${m.type === 'compare'
+            ? '<span aria-hidden="true"><b>MAX Lite</b><i>vs</i><b>MagSafe</b></span>'
+            : `<img src="${m.thumb}" alt="" decoding="async">`}
         </button>`).join('')}
       </div>
     </div>`;
@@ -138,16 +148,6 @@ const MaxLitePage = (() => {
             ${eyebrow('Your MAX Lite setup')}
             <h2 id="ml-purchase-title">Choose your <em>setup.</em></h2>
             <p>Pick a version and a pack — one for the desk, one for the bag, one for the bedside.</p>
-            <div class="ml-rating-summary">
-              <span class="ml-rating-stars" aria-hidden="true">★★★★★</span>
-              <b>${reviewAvg}</b><span>from ${reviews.length} verified reviews</span>
-              <a href="#ml-reviews">Read reviews ↓</a>
-            </div>
-            <div class="ml-trust-row" aria-label="Why buy Volta MAX Lite">
-              <span><span class="ml-rating-stars" aria-hidden="true">★★★★★</span> <b>${reviewAvg}</b> from ${reviews.length} verified reviews</span>
-              <span><b>4.6</b> on Trustpilot · 350,000+ customers</span>
-              <span><b>Buy 2, Get 3</b> · 33% off</span>
-            </div>
           </div>
           <div class="vg-hero">
             <div class="ml-setup-left">
@@ -171,10 +171,10 @@ const MaxLitePage = (() => {
                 ${eyebrow('VOLTA MAX LITE')}
                 <h2 class="vg-purchase-title">One MAX Lite setup.<br><em>Your entire setup.</em></h2>
                 <p class="vg-summary">Snap your laptop and phone onto one magnetic cable and both charge at once. Your ports never take another plug.</p>
-                <a class="ml-purchase-rating" href="#ml-reviews">
+                <span class="ml-purchase-rating">
                   <span class="ml-rating-stars" aria-hidden="true">★★★★★</span>
                   <b>${reviewAvg}</b><span>· ${reviews.length} verified reviews</span>
-                </a>
+                </span>
                 <div class="vg-hero-specs" aria-label="Key specifications">
                   <div><b>100W</b><span>dual-head combined</span></div>
                   <div><b>240W</b><span>single-head output</span></div>
@@ -235,48 +235,7 @@ const MaxLitePage = (() => {
         </div>
       </section>
 
-      <!-- 3. Power stats: copy left, dark detail visual right -->
-      <section class="vg-section vg-usage" aria-labelledby="ml-usage-title">
-        <div class="vg-section-inner vg-usage-grid">
-          <div class="vg-usage-copy">
-            ${eyebrow('Power & speed')}
-            <h2 id="ml-usage-title">100W combined.<br><em>240W on one device.</em></h2>
-            <p>Choose a dual head for two devices at once, or a single-head version for one device at full speed.</p>
-            <div class="vg-estimates">
-              <div class="vg-estimate"><b>100W</b><span>dual-head combined output</span></div>
-              <div class="vg-estimate"><b>240W</b><span>single-head power delivery</span></div>
-              <div class="vg-estimate"><b>480Mbps</b><span>single straight data transfer</span></div>
-            </div>
-          </div>
-          <figure class="vg-usage-photo">
-            <img src="${A.replace1}" alt="Replace eight cables with one Volta MAX Lite magnetic cable" loading="lazy" decoding="async">
-            <span>USB-C, Lightning &amp; Micro USB tips in every set</span>
-          </figure>
-        </div>
-      </section>
-
-      <!-- 4. Everyday moments: two airy image + copy cards -->
-      <section class="vg-section vg-moments" aria-labelledby="ml-moments-title">
-        <div class="vg-section-inner">
-          <div class="vg-moments-heading">
-            ${eyebrow('A simpler charging habit')}
-            <h2 id="ml-moments-title">Keep the tip.<br><em>Give your port a rest.</em></h2>
-            <p>Leave a magnetic tip fitted in each device and carry one cable for the essentials.</p>
-          </div>
-          <div class="vg-moments-grid">
-            <article class="vg-moment-card">
-              <img src="${photo}" alt="Volta MAX Lite charging a laptop, power bank and phone" loading="lazy" decoding="async">
-              <div><span>AT THE DESK</span><h3>Charge two devices together</h3><p>Keep the dual head close for up to 100W combined output on your laptop and phone.</p></div>
-            </article>
-            <article class="vg-moment-card">
-              <img src="${A.dataTransfer}" alt="Laptop and tablet charging with a Volta MAX Lite magnetic cable" loading="lazy" decoding="async">
-              <div><span>IN YOUR BAG</span><h3>Carry one cable for the essentials</h3><p>Leave magnetic tips in your devices, then snap the cable on when it’s time to charge.</p></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. The details, at a glance -->
+      <!-- 3. The details, at a glance -->
       <section class="vg-section vg-specs" id="ml-specs" aria-labelledby="ml-specs-title">
         <div class="vg-section-inner vg-spec-grid">
           <div class="vg-spec-intro">
@@ -291,36 +250,11 @@ const MaxLitePage = (() => {
               <div class="vg-spec-row"><dt>Compatibility</dt><dd>${(p.compat || []).join(', ')}</dd></div>
               <div class="vg-spec-row"><dt>Connection</dt><dd>Magnetic snap-on with quick release</dd></div>
             </dl>
-            <p class="vg-note">Every set includes USB-C, Lightning and Micro USB tips, a USB-A adapter and a tip tool.</p>
           </div>
         </div>
       </section>
 
-      <!-- 7. Customer reviews -->
-      <section class="vg-section vg-customer" id="ml-reviews" aria-labelledby="ml-reviews-title">
-        <div class="vg-section-inner">
-          <div class="vg-customer-intro">
-            ${eyebrow('From our community')}
-            <h2 id="ml-reviews-title">Customer reviews.</h2>
-            <p>${reviews.length} verified reviews · ${reviewAvg} out of 5 from people who use Volta MAX cables every day.</p>
-          </div>
-          <div class="ml-review-stats" aria-label="Volta customer trust">
-            <div><b>4.6</b><span>on Trustpilot <span class="ml-rating-stars" aria-hidden="true">★★★★★</span></span></div>
-            <div><b>350,000+</b><span>Volta customers worldwide</span></div>
-            <div><b>1,006</b><span>Kickstarter backers for MAX Lite</span></div>
-          </div>
-          <div class="ml-review-grid">
-            ${reviews.map(r => `<figure class="ml-review-card">
-              <div class="ml-review-stars" aria-label="${r.rating} out of 5 stars">${'★'.repeat(r.rating)}</div>
-              <blockquote>“${r.text}”</blockquote>
-              <figcaption><b>${r.name}</b><span>${r.date} · Verified review</span></figcaption>
-            </figure>`).join('')}
-          </div>
-          <a class="vg-review-source" href="${STORE}/pages/reviews" target="_blank" rel="noopener noreferrer">Read more Volta reviews ↗</a>
-        </div>
-      </section>
-
-      <!-- 8. Four everyday scenes: why MAX Lite stands out -->
+      <!-- 4. Four everyday scenes: why MAX Lite stands out -->
       <section class="vg-section ml-places" id="ml-in-use" aria-labelledby="ml-places-title">
         <div class="vg-section-inner">
           <div class="ml-places__head">
@@ -329,7 +263,6 @@ const MaxLitePage = (() => {
               <h2 id="ml-places-title">For the work day, game night <em>and everything between.</em></h2>
               <p>One straight head and one 90° elbow, shaped for the places a straight cable was never practical.</p>
             </div>
-            <a class="ml-places__cta" href="#ml-purchase">Choose your setup <span aria-hidden="true">→</span></a>
           </div>
           <div class="ml-places__grid">
             ${placeCards.map((c, i) => `<article class="ml-place-card">
@@ -349,7 +282,7 @@ const MaxLitePage = (() => {
         </div>
       </section>
 
-      <!-- 9. In the box / delivered -->
+      <!-- 5. In the box / delivered -->
       <section class="vg-section vg-road" aria-labelledby="ml-road-title">
         <div class="vg-section-inner">
           <div class="vg-road-heading">
@@ -361,54 +294,6 @@ const MaxLitePage = (() => {
             <figure class="vg-road-photo"><img src="${A.cable}" alt="Volta MAX Lite magnetic cable" loading="lazy" decoding="async"><figcaption><b>Magnetic cable</b><span>Dual head or single head</span></figcaption></figure>
             <figure class="vg-road-photo"><img src="${A.tipUsbc}" alt="USB-C magnetic tip for Volta MAX Lite" loading="lazy" decoding="async"><figcaption><b>Three magnetic tips</b><span>USB-C, Lightning and Micro USB</span></figcaption></figure>
             <figure class="vg-road-photo"><img src="${A.adapter}" alt="USB-A adapter included with Volta MAX Lite" loading="lazy" decoding="async"><figcaption><b>USB-A adapter &amp; tip tool</b><span>Included in every set</span></figcaption></figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- 10. Designed around real life -->
-      <section class="vg-section vg-engineering" aria-labelledby="ml-engineering-title">
-        <div class="vg-section-inner">
-          <div class="vg-engineering-heading">
-            <div>
-              ${eyebrow('Considered design')}
-              <h2 id="ml-engineering-title">Designed around real life.<br><em>Not a spec sheet.</em></h2>
-              <p>A magnetic connection built for the ports you plug in every day — snap on when you need power, let go when the cable is pulled.</p>
-            </div>
-          </div>
-          <div class="vg-engineering-grid">
-            <figure class="vg-exploded"><img src="${A.cable}" alt="Volta MAX Lite dual-head magnetic cable with floating tips" loading="lazy" decoding="async"><figcaption>Volta MAX Lite</figcaption></figure>
-            <div class="vg-tech-list">
-              <article class="vg-tech-item"><span>01</span><div><h3>Magnetic snap-on</h3><p>Keep the tip in your device and snap the cable on in a moment.</p></div></article>
-              <article class="vg-tech-item"><span>02</span><div><h3>Pulls free safely</h3><p>The cable lets go if it’s pulled, helping reduce strain on your ports.</p></div></article>
-              <article class="vg-tech-item"><span>03</span><div><h3>Two ways to charge</h3><p>Dual head for two devices at once, or single head for one device at full speed.</p></div></article>
-              <article class="vg-tech-item"><span>04</span><div><h3>Every tip included</h3><p>USB-C, Lightning and Micro USB tips, a USB-A adapter and a tip tool in every set.</p></div></article>
-            </div>
-          </div>
-          <div class="vg-certifications">
-            <div class="vg-certifications__visual"><img src="${A.tipL}" alt="Magnetic connector tip for Volta MAX Lite" loading="lazy" decoding="async"></div>
-            <div class="vg-certifications__copy">
-              <span class="vg-certifications__eyebrow">Every tip in the box</span>
-              <h3>USB-C, Lightning and Micro USB.</h3>
-              <p>Every MAX Lite set includes all three magnetic tips, plus a USB-A adapter and a tip tool.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 11. Versions / connections -->
-      <section class="vg-section vg-ports" aria-labelledby="ml-connections-title">
-        <div class="vg-section-inner vg-ports-grid">
-          <div class="vg-ports-art"><img src="${A.elbow}" alt="Volta MAX Lite single 90-degree elbow cable with magnetic tips" loading="lazy" decoding="async"></div>
-          <div class="vg-ports-copy">
-            ${eyebrow('Your version')}
-            <h2 id="ml-connections-title">Three versions.<br><em>One easy connection.</em></h2>
-            <p>Pick the cable style that fits your devices. You can change your selection in the <a href="#ml-purchase">setup panel above</a>.</p>
-            <ul class="vg-port-list" aria-label="Volta MAX Lite versions">
-              <li><div class="vg-port"><span class="vg-port__name">Dual head</span><b>100W</b><span class="vg-port__desc">Two devices at once · 80 g</span></div></li>
-              <li><div class="vg-port"><span class="vg-port__name">Single straight</span><b>240W</b><span class="vg-port__desc">One device · 480 Mbps data · 46 g</span></div></li>
-              <li><div class="vg-port"><span class="vg-port__name">Single 90° elbow</span><b>Angled</b><span class="vg-port__desc">A single-device cable with a 90° elbow connector</span></div></li>
-            </ul>
-            <p class="vg-combined"><b>3 tips</b><span>USB-C, Lightning and Micro USB included in every set</span></p>
           </div>
         </div>
       </section>`;
@@ -425,39 +310,39 @@ const MaxLitePage = (() => {
     /* Interactive product gallery in the setup section, linked to version choice. */
     const setupGallery = sections.querySelector('[data-ml-setup-gallery]');
     if(setupGallery){
+      const stage = setupGallery.querySelector('[data-ml-stage]');
       const stageImg = setupGallery.querySelector('[data-ml-stage-img]');
       const stageVideo = setupGallery.querySelector('[data-ml-stage-video]');
-      const caption = setupGallery.querySelector('[data-ml-gallery-caption]');
-      const count = setupGallery.querySelector('[data-ml-gallery-count]');
+      const comparePanel = setupGallery.querySelector('[data-ml-compare]');
       const thumbs = [...setupGallery.querySelectorAll('[data-ml-gallery-item]')];
       let current = 0;
       const showSetupMedia = index => {
         current = (index + setupMedia.length) % setupMedia.length;
         const media = setupMedia[current];
+        stageVideo.pause();
+        stageVideo.hidden = true;
+        stageVideo.removeAttribute('src');
+        stageImg.hidden = true;
+        comparePanel.hidden = true;
+        stage.classList.toggle('is-compare', media.type === 'compare');
         if(media.type === 'video'){
-          stageImg.hidden = true;
           stageVideo.hidden = false;
           stageVideo.poster = media.poster;
           stageVideo.src = media.src;
           stageVideo.play().catch(() => {});
+        }else if(media.type === 'compare'){
+          comparePanel.hidden = false;
         }else{
-          stageVideo.pause();
-          stageVideo.hidden = true;
-          stageVideo.removeAttribute('src');
           stageImg.hidden = false;
           stageImg.src = media.src;
           stageImg.alt = 'Volta MAX Lite ' + media.label;
         }
-        caption.textContent = media.caption;
-        count.textContent = String(current + 1).padStart(2,'0') + ' / ' + String(setupMedia.length).padStart(2,'0');
         thumbs.forEach((btn, i) => {
           const active = i === current;
           btn.classList.toggle('is-active', active);
           btn.setAttribute('aria-pressed', String(active));
         });
       };
-      setupGallery.querySelector('[data-ml-gallery-prev]').addEventListener('click', () => showSetupMedia(current - 1));
-      setupGallery.querySelector('[data-ml-gallery-next]').addEventListener('click', () => showSetupMedia(current + 1));
       thumbs.forEach((btn, i) => btn.addEventListener('click', () => showSetupMedia(i)));
       sections.querySelectorAll('[data-opt="version"]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -516,6 +401,19 @@ const MaxLitePage = (() => {
       </div>
     </section>`;
 
+    /* Show the live selected price on the Buy now CTA as well. */
+    const refreshPrice = ctx.refreshPrice;
+    ctx.refreshPrice = () => {
+      refreshPrice();
+      const buyNow = document.getElementById('p-buy-now');
+      if(!buyNow) return;
+      let label = buyNow.querySelector('[data-buy-now-price]');
+      if(!label){
+        buyNow.insertAdjacentHTML('beforeend', ' <span data-buy-now-price></span>');
+        label = buyNow.querySelector('[data-buy-now-price]');
+      }
+      label.textContent = '· ' + VoltaComponents.priceHTML(p, ctx.priceOverride());
+    };
     ctx.refreshPrice();
   }
 
