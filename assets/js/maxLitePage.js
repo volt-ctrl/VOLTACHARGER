@@ -67,7 +67,6 @@ const MaxLitePage = (() => {
     const setupMedia = [
       { type:'image', src:A.heroDual, thumb:A.heroDual, label:'Dual head cable', caption:'Dual head · Up to 100W combined, two devices', version:'Dual head' },
       { type:'image', src:A.dataTransfer, thumb:A.dataTransfer, label:'Charging and data transfer', caption:'480 Mbps data on the single straight version' },
-      { type:'image', src:A.replace1, thumb:A.replace1, label:'Replace eight cables with one', caption:'USB-C, Lightning and Micro USB tips in every set' },
       { type:'image', src:A.compat, thumb:A.compat, label:'Worldwide device compatibility', caption:'One cable for laptops, phones, tablets and controllers' },
       { type:'image', src:A.replaceAll, thumb:A.replaceAll, label:'One cable for all your devices', caption:'Leave the right tip in each device and snap on' },
       { type:'image', src:A.heroStraight, thumb:A.heroStraight, label:'Single straight cable', caption:'Single straight · Up to 240W, 480 Mbps data', version:'Single straight' },
