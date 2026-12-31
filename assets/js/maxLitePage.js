@@ -1,21 +1,50 @@
 /* ============================================================
    VOLTA — Volta MAX Lite product page
-   Editorial cable layout with a dark hero, alternating warm
-   sections and the shared PDP gallery, variants, cart and FAQ.
+   Dark editorial hero followed by the VoltaGo-style information
+   structure, filled entirely with Volta MAX Lite product data.
+   Reuses the .vg-* editorial design system and shared PDP
+   gallery, variants, cart, FAQ and sticky-purchase bindings.
    ============================================================ */
 const MaxLitePage = (() => {
   const arrow = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const playSVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
   const icons = {
     devices:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="12" height="15" rx="2"/><rect x="13.5" y="8.5" width="8" height="11.5" rx="2"/><path d="M6.5 15.5h4M16.5 17h2"/></svg>',
     bolt:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.6 5.7 13h5.1l-1 8.4L18.3 10h-5.4z"/></svg>',
     snap:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5v6.2a7 7 0 0 0 14 0V4.5h-4v6.2a3 3 0 0 1-6 0V4.5z"/><path d="M5 8.5h4M15 8.5h4"/></svg>'
   };
+  const eyebrow = text => `<span class="vg-eyebrow"><i></i> ${text}</span>`;
+  /* Locally stored assets from the official Volta MAX Lite (2-in-1) page. */
+  const A = {
+    dual:'assets/img/cable-lite/maxlite-page-dual.webp',
+    straight:'assets/img/cable-lite/maxlite-page-straight.webp',
+    elbow:'assets/img/cable-lite/maxlite-page-elbow.webp',
+    cable:'assets/img/cable-lite/maxlite-page-cable.webp',
+    desk:'assets/img/cable-lite/maxlite-page-desk.webp',
+    tipL:'assets/img/cable-lite/maxlite-page-tipL.webp',
+    tipR:'assets/img/cable-lite/maxlite-page-tipR.webp',
+    tipUsbc:'assets/img/cable-lite/maxlite-page-tipon-usbc.webp',
+    tipLight:'assets/img/cable-lite/maxlite-page-tipon-light.webp',
+    tipMicro:'assets/img/cable-lite/maxlite-page-tipon-micro.webp',
+    heroDual:'assets/img/cable-lite/site-Hero_1.webp',
+    heroStraight:'assets/img/cable-lite/site-Hero_2.webp',
+    heroElbow:'assets/img/cable-lite/site-Hero_3.webp',
+    dataTransfer:'assets/img/cable-lite/site-Data_Transfer.webp',
+    replace1:'assets/img/cable-lite/site-Replace_8_with_2i.webp',
+    replaceAll:'assets/img/cable-lite/site-Replace_8_with_2.webp',
+    compat:'assets/img/cable-lite/site-worldwide_Compatibility.webp',
+    adapter:'assets/img/cable-lite/mag-adapter.webp'
+  };
+  const V = 'assets/video/cable-lite/';
+  const T = 'assets/img/cable-lite/site-thumb-';
 
   function init(ctx){
     const p = ctx.product;
     const heroImage = (typeof HERO_IMAGES !== 'undefined' && HERO_IMAGES[p.id]) || p.image;
     ctx.gallery = [heroImage, ...(p.gallery || []).slice(1)];
     document.documentElement.classList.add('ml-scroll');
+    /* Reuse the .vg-* editorial design system without touching other products. */
+    document.body.classList.add('pdp-pdf');
 
     /* Dark editorial navigation for the MAX Lite page while keeping the
        shared cart, search and mobile menu controls wired up. */
@@ -24,19 +53,15 @@ const MaxLitePage = (() => {
       const nav = header.querySelector('.nav');
       if(nav){
         nav.innerHTML = `
-          <a class="nav-link" href="#ml-snap">How it works</a>
+          <a class="nav-link" href="#ml-how">How it works</a>
           <a class="nav-link" href="#ml-versions">Versions</a>
           <a class="nav-link" href="#ml-in-use">In use</a>
           <a class="nav-link" href="#ml-reviews">Reviews</a>
           <a class="nav-link" href="#ml-questions">Questions</a>`;
       }
-      const actions = header.querySelector('.hdr-actions');
-      if(actions && !actions.querySelector('.ml-nav-cta')){
-        actions.insertAdjacentHTML('afterbegin',
-          '<a class="ml-nav-cta" href="#ml-purchase">Buy 2, Get 3 <span aria-hidden="true">→</span></a>');
-      }
     }
 
+    /* ---------- Hero stays the same ---------- */
     const hero = document.getElementById('pdp-hero');
     hero.innerHTML = `<section class="ml-hero" aria-labelledby="ml-title">
       <div class="ml-hero__glow" aria-hidden="true"></div>
@@ -50,6 +75,7 @@ const MaxLitePage = (() => {
             <li><span aria-hidden="true">${icons.bolt}</span>Up to 100W combined on dual head</li>
             <li><span aria-hidden="true">${icons.snap}</span>Magnetic snap-on and quick release</li>
           </ul>
+          <a class="ml-hero__cta" href="#ml-purchase">Buy 2, Get 3 <span aria-hidden="true">→</span></a>
         </div>
         <div class="ml-hero__visual">
           <div class="ml-hero__orbit" aria-hidden="true">
@@ -61,197 +87,303 @@ const MaxLitePage = (() => {
         </div>
       </div>
     </section>`;
-
     PDPComponents.bindGallery(hero, ctx);
 
-    const gallery = ctx.gallery;
-    const sections = document.getElementById('pdp-sections');
+    const g = ctx.gallery;
+    const photo = A.desk;
     const reviews = (typeof REVIEWS !== 'undefined' ? REVIEWS : []).slice(0, 3);
-    const reviewsHTML = reviews.length ? `<section class="ml-reviews" id="ml-reviews" aria-labelledby="ml-reviews-title">
-        <div class="ml-wrap">
-          <div class="ml-section-heading">
-            <p class="ml-eyebrow"><span></span> Verified reviews</p>
-            <h2 id="ml-reviews-title">Trusted by <em>cable customers.</em></h2>
-            <p>Real feedback from verified Volta MAX cable customers.</p>
-          </div>
-          <div class="ml-review-grid">
-            ${reviews.map(r => `<figure class="ml-review-card">
-              <div class="ml-review-stars" aria-label="${r.rating} out of 5 stars">${'★'.repeat(r.rating)}</div>
-              <blockquote>“${r.text}”</blockquote>
-              <figcaption><b>${r.name}</b><span>${r.date} · Verified review</span></figcaption>
-            </figure>`).join('')}
-          </div>
-          <a class="ml-text-link" href="${STORE}/pages/reviews" target="_blank" rel="noopener noreferrer">Read more Volta reviews ${arrow}</a>
-        </div>
-      </section>` : '';
+    const liteFaqs = [
+      { q:'Can one cable charge two devices at once?', a:'Yes. Choose the Dual head version for two devices at once, with up to 100W combined output. The single-head versions connect to one device.', source:'Volta MAX Lite product specifications' },
+      { q:'Which connector tips come with a set?', a:'USB-C, Lightning and Micro USB magnetic tips are included in every set.', source:'Volta MAX Lite product specifications' },
+      { q:'What is the difference between the three versions?', a:'Choose Dual head for two devices, Single straight for one device, or Single 90° elbow for one device with an angled connector.', source:'Volta MAX Lite product options' },
+      { q:'How much power can it deliver?', a:'The Dual head version delivers up to 100W combined. The Single straight version supports up to 240W Power Delivery.', source:'Volta MAX Lite product specifications' },
+      { q:'What comes in the box?', a:'Each set includes a magnetic cable, USB-C, Lightning and Micro USB tips, a USB-A adapter and a tip tool.', source:'Volta MAX Lite product details' },
+      { q:'How does the magnetic connection help protect my device?', a:'The magnetic tip stays fitted in the port. The cable disconnects with a firm pull, helping reduce repeated plugging and unplugging.', source:'Volta Design System 2.0' }
+    ];
+    const setupMedia = [
+      { type:'image', src:A.heroDual, thumb:A.heroDual, label:'Dual head cable', caption:'Dual head · Up to 100W combined, two devices', version:'Dual head' },
+      { type:'image', src:A.dataTransfer, thumb:A.dataTransfer, label:'Charging and data transfer', caption:'480 Mbps data on the single straight version' },
+      { type:'image', src:A.replace1, thumb:A.replace1, label:'Replace eight cables with one', caption:'USB-C, Lightning and Micro USB tips in every set' },
+      { type:'image', src:A.compat, thumb:A.compat, label:'Worldwide device compatibility', caption:'One cable for laptops, phones, tablets and controllers' },
+      { type:'image', src:A.replaceAll, thumb:A.replaceAll, label:'One cable for all your devices', caption:'Leave the right tip in each device and snap on' },
+      { type:'image', src:A.heroStraight, thumb:A.heroStraight, label:'Single straight cable', caption:'Single straight · Up to 240W, 480 Mbps data', version:'Single straight' },
+      { type:'video', src:V+'f7ba89cac3f0471593c80f69e93e0223.mp4', poster:T+'f7ba89cac3f0471593c80f69e93e0223.jpg', thumb:T+'f7ba89cac3f0471593c80f69e93e0223.jpg', label:'Single straight in use', caption:'Single straight, in use' },
+      { type:'image', src:A.heroElbow, thumb:A.heroElbow, label:'Single 90° elbow cable', caption:'Single 90° elbow · Angled connector', version:'Single 90° elbow' },
+      { type:'video', src:V+'20271a1c9125413a84418cb6bfd25520.mp4', poster:T+'20271a1c9125413a84418cb6bfd25520.jpg', thumb:T+'20271a1c9125413a84418cb6bfd25520.jpg', label:'Single 90° elbow in use', caption:'Single 90° elbow, in use' }
+    ];
+    const setupGalleryHTML = `<div class="ml-setup-gallery" data-ml-setup-gallery>
+      <div class="ml-setup-stage" data-ml-stage>
+        <img data-ml-stage-img src="${setupMedia[0].src}" alt="Volta MAX Lite ${setupMedia[0].label}" decoding="async">
+        <video data-ml-stage-video playsinline muted loop preload="none" hidden></video>
+      </div>
+      <div class="ml-setup-stage__bar">
+        <button type="button" data-ml-gallery-prev aria-label="Previous gallery item">${arrow}</button>
+        <span data-ml-gallery-count aria-live="polite">01 / ${String(setupMedia.length).padStart(2,'0')}</span>
+        <button type="button" data-ml-gallery-next aria-label="Next gallery item">${arrow}</button>
+        <p data-ml-gallery-caption>${setupMedia[0].caption}</p>
+      </div>
+      <div class="ml-setup-thumbs" role="group" aria-label="Volta MAX Lite product gallery">
+        ${setupMedia.map((m,i) => `<button type="button" class="ml-setup-thumb${i === 0 ? ' is-active' : ''}" data-ml-gallery-item="${i}"
+          aria-pressed="${i === 0}" aria-label="Show ${m.label}">
+          <img src="${m.thumb}" alt="" decoding="async">
+        </button>`).join('')}
+      </div>
+    </div>`;
+    const storyVideos = [
+      { id:'38c7b8cc498e41f88ca743d6bc9f279b', title:'Laptop and Switch, one cable', status:'Game night · Two devices at once' },
+      { id:'d22be1476b7947b4a6ec7cf88fcb4ce6', title:'At the desk', status:'The elbow lies flat, the straight head takes the phone' },
+      { id:'0f22cf18415e462897f8d82c5a13d1e5', title:'Out the door', status:'Snag-free · the magnet lets go first' },
+      { id:'f80439d3ceaf4769ae85ffec00383baf', title:'One cable, one device. That was always the limit.', status:'Two magnetic heads, one everyday setup' }
+    ];
 
-    sections.innerHTML = `<section class="ml-buy" id="ml-purchase" aria-labelledby="ml-buy-title">
-        <div class="ml-wrap">
-          <div class="ml-buy-card">
-            <div class="ml-buy-card__head">
-              <div class="ml-buy-card__title">
-                <p class="ml-eyebrow"><span></span> Your MAX Lite setup</p>
-                <h2 id="ml-buy-title">Choose your <em>version.</em></h2>
-                <p>Pick a single set or the 3-set offer — one for the desk, one for the bag, one for the bedside.</p>
+    const sections = document.getElementById('pdp-sections');
+    sections.innerHTML = `
+      <!-- 1. Problem / intro: photo left, stacked cards right -->
+      <section class="vg-section vg-problem" id="ml-how" aria-labelledby="ml-how-title">
+        <div class="vg-section-inner">
+          <div class="vg-problem-heading">
+            ${eyebrow('The everyday charging scramble')}
+            <h2 id="ml-how-title">Your ports wear out at the <em>worst moment.</em></h2>
+            <p>Repeated plugging and unplugging puts wear on the ports you use every day. Keep the magnetic tip in your device and let the cable snap on when it’s time to charge.</p>
+          </div>
+          <div class="vg-problem-layout">
+            <figure class="vg-problem-photo">
+              <img src="${photo}" alt="Volta MAX Lite cable charging a laptop, power bank and phone" loading="lazy" decoding="async">
+            </figure>
+            <div class="vg-problem-cards">
+              <article class="vg-problem-card"><span aria-hidden="true">01</span><div><h3>One port, one plug too many.</h3><p>A laptop, phone and everyday accessories can mean a different cable for every device.</p></div></article>
+              <article class="vg-problem-card"><span aria-hidden="true">02</span><div><h3>Your ports take the wear.</h3><p>Frequent plugging and unplugging puts strain on the connectors you rely on most.</p></div></article>
+              <article class="vg-problem-card"><span aria-hidden="true">03</span><div><h3>A sudden pull drags the port.</h3><p>Volta MAX Lite lets go with a firm pull, helping keep your devices on the desk.</p></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Dark feature split: product left, numbered features right -->
+      <section class="vg-section vg-power" aria-labelledby="ml-power-title">
+        <div class="vg-section-inner vg-power-grid">
+          <figure class="vg-power-visual">
+            <img src="${A.heroDual}" alt="Volta MAX Lite dual-head magnetic cable with floating magnetic tips" loading="lazy" decoding="async">
+          </figure>
+          <div class="vg-power-copy">
+            ${eyebrow('One cable does the lot')}
+            <h2 id="ml-power-title">Snap on for work.<br><em>Let go for the rest.</em></h2>
+            <p>Keep a magnetic tip in each device. One cable charges your laptop and phone together, and lets go if it’s pulled.</p>
+            <div class="vg-power-features">
+              <article class="vg-power-feature"><span aria-hidden="true">01</span><div><h3>Two devices, one cable</h3><p>The dual head charges two devices at once with up to 100W combined output.</p></div></article>
+              <article class="vg-power-feature"><span aria-hidden="true">02</span><div><h3>Magnetic snap-on</h3><p>Leave the magnetic tip in the port and snap the cable on in a moment.</p></div></article>
+              <article class="vg-power-feature"><span aria-hidden="true">03</span><div><h3>Quick release</h3><p>The cable lets go with a firm pull, helping reduce strain on your ports.</p></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Power stats: copy left, dark detail visual right -->
+      <section class="vg-section vg-usage" aria-labelledby="ml-usage-title">
+        <div class="vg-section-inner vg-usage-grid">
+          <div class="vg-usage-copy">
+            ${eyebrow('Power & speed')}
+            <h2 id="ml-usage-title">100W combined.<br><em>240W on one device.</em></h2>
+            <p>Choose a dual head for two devices at once, or a single-head version for one device at full speed.</p>
+            <div class="vg-estimates">
+              <div class="vg-estimate"><b>100W</b><span>dual-head combined output</span></div>
+              <div class="vg-estimate"><b>240W</b><span>single-head power delivery</span></div>
+              <div class="vg-estimate"><b>480Mbps</b><span>single straight data transfer</span></div>
+            </div>
+          </div>
+          <figure class="vg-usage-photo">
+            <img src="${A.replace1}" alt="Replace eight cables with one Volta MAX Lite magnetic cable" loading="lazy" decoding="async">
+            <span>USB-C, Lightning &amp; Micro USB tips in every set</span>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 4. Everyday moments: two airy image + copy cards -->
+      <section class="vg-section vg-moments" aria-labelledby="ml-moments-title">
+        <div class="vg-section-inner">
+          <div class="vg-moments-heading">
+            ${eyebrow('A simpler charging habit')}
+            <h2 id="ml-moments-title">Keep the tip.<br><em>Give your port a rest.</em></h2>
+            <p>Leave a magnetic tip fitted in each device and carry one cable for the essentials.</p>
+          </div>
+          <div class="vg-moments-grid">
+            <article class="vg-moment-card">
+              <img src="${photo}" alt="Volta MAX Lite charging a laptop, power bank and phone" loading="lazy" decoding="async">
+              <div><span>AT THE DESK</span><h3>Charge two devices together</h3><p>Keep the dual head close for up to 100W combined output on your laptop and phone.</p></div>
+            </article>
+            <article class="vg-moment-card">
+              <img src="${A.dataTransfer}" alt="Laptop and tablet charging with a Volta MAX Lite magnetic cable" loading="lazy" decoding="async">
+              <div><span>IN YOUR BAG</span><h3>Carry one cable for the essentials</h3><p>Leave magnetic tips in your devices, then snap the cable on when it’s time to charge.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Choose your setup: version cards + Q&A left, purchase card right -->
+      <section class="vg-section vg-product-choice" id="ml-purchase" aria-labelledby="ml-purchase-title">
+        <div class="vg-section-inner">
+          <div class="vg-product-choice__head">
+            ${eyebrow('Your MAX Lite setup')}
+            <h2 id="ml-purchase-title">Choose your <em>setup.</em></h2>
+            <p>Pick a version and a pack — one for the desk, one for the bag, one for the bedside.</p>
+          </div>
+          <div class="vg-hero">
+            <div class="ml-setup-left">
+              <div id="ml-versions" aria-label="Volta MAX Lite product gallery">
+                ${setupGalleryHTML}
               </div>
-              <div class="ml-price-block">
-                <span class="ml-price-label">Your price</span>
-                <div class="ml-price">
-                  <span data-pdp-price>${VoltaComponents.priceHTML(p, ctx.priceOverride())}</span>
-                  <span class="ml-discount" data-pdp-discount ${ctx.discountText() ? '' : 'hidden'}>${ctx.discountText()}</span>
+              <div class="ml-setup-faq" id="ml-questions" aria-labelledby="ml-questions-title">
+                <div class="vg-purchase-faq">
+                  <div class="vg-purchase-faq__head">
+                    ${eyebrow('Good to know')}
+                    <h2 id="ml-questions-title">Questions about your MAX Lite?</h2>
+                  </div>
+                  <div class="vg-faq-list">
+                    ${liteFaqs.map(f => `<details><summary>${f.q}<span aria-hidden="true">+</span></summary><div><p>${f.a}</p></div></details>`).join('')}
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="ml-buy-card__body">
-              ${PDPComponents.ProductVariantSelector(ctx)}
-              ${PDPComponents.ProductPurchasePanel(ctx)}
+            <div class="vg-product-hero__purchase-col">
+              <div class="vg-purchase">
+                ${eyebrow('VOLTA MAX LITE')}
+                <h2 class="vg-purchase-title">One MAX Lite setup.<br><em>Your entire setup.</em></h2>
+                <p class="vg-summary">Snap your laptop and phone onto one magnetic cable and both charge at once. Your ports never take another plug.</p>
+                <div class="vg-hero-specs" aria-label="Key specifications">
+                  <div><b>100W</b><span>dual-head combined</span></div>
+                  <div><b>240W</b><span>single-head output</span></div>
+                  <div><b>3 tips</b><span>in every set</span></div>
+                </div>
+                <div class="vg-package-heading">
+                  <div><span class="vg-eyebrow">Choose your version &amp; pack</span><span class="ml-discount" data-pdp-discount ${ctx.discountText() ? '' : 'hidden'}>${ctx.discountText()}</span></div>
+                  <span class="vg-pricing"><b data-pdp-price>${VoltaComponents.priceHTML(p, ctx.priceOverride())}</b></span>
+                </div>
+                ${PDPComponents.ProductVariantSelector(ctx)}
+                ${PDPComponents.ProductPurchasePanel(ctx)}
+              </div>
             </div>
           </div>
         </div>
       </section>
-      <section class="ml-proof" aria-label="Volta MAX Lite key features">
-        <div class="ml-wrap ml-proof__grid">
-          <div class="ml-proof__intro">
-            <p class="ml-eyebrow"><span></span> Why MAX Lite</p>
-            <p class="ml-proof__line">One compact cable for the devices you carry every day.</p>
+
+      <!-- 6. The details, at a glance -->
+      <section class="vg-section vg-specs" id="ml-specs" aria-labelledby="ml-specs-title">
+        <div class="vg-section-inner vg-spec-grid">
+          <div class="vg-spec-intro">
+            ${eyebrow('Technical details')}
+            <h2 id="ml-specs-title">The details,<br><em>at a glance.</em></h2>
+            <p>Key specifications and in-box items for Volta MAX Lite.</p>
           </div>
-          <div class="ml-proof__stat"><b>100W</b><span>dual-head combined output</span></div>
-          <div class="ml-proof__stat"><b>240W</b><span>single-head power delivery</span></div>
-          <div class="ml-proof__stat"><b>3 tips</b><span>USB-C, Lightning, Micro USB</span></div>
-        </div>
-      </section>
-      <section class="ml-snap" id="ml-snap" aria-labelledby="ml-snap-title">
-        <div class="ml-wrap ml-snap__grid">
-          <figure class="ml-snap__visual">
-            <img src="${gallery[0]}" alt="Volta MAX Lite dual-head magnetic cable with floating magnetic tips" loading="lazy" decoding="async">
-          </figure>
-          <div class="ml-snap__copy">
-            <p class="ml-eyebrow"><span></span> How it works</p>
-            <h2 id="ml-snap-title">Snap. Charge. <em>Done.</em></h2>
-            <p class="ml-section-lead">Keep a magnetic tip in each device. When you need power, the cable snaps on in a moment — and lets go if it’s pulled.</p>
-            <ul class="ml-snap__features">
-              <li><span>01</span><div><h3>Two devices, one cable</h3><p>The dual head charges two devices at once with up to 100W combined output.</p></div></li>
-              <li><span>02</span><div><h3>Pick your style</h3><p>Choose a dual head, a single straight connector or a single 90° elbow.</p></div></li>
-              <li><span>03</span><div><h3>Tips included</h3><p>Each set includes USB-C, Lightning and Micro USB magnetic tips.</p></div></li>
-            </ul>
+          <div class="vg-spec-content">
+            <dl class="vg-spec-list">
+              ${(p.specs || []).map(([label, value]) => `<div class="vg-spec-row"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
+              <div class="vg-spec-row"><dt>In the box</dt><dd>${(p.inBox || []).join(', ')}</dd></div>
+              <div class="vg-spec-row"><dt>Compatibility</dt><dd>${(p.compat || []).join(', ')}</dd></div>
+              <div class="vg-spec-row"><dt>Connection</dt><dd>Magnetic snap-on with quick release</dd></div>
+            </dl>
+            <p class="vg-note">Every set includes USB-C, Lightning and Micro USB tips, a USB-A adapter and a tip tool.</p>
           </div>
         </div>
       </section>
-      <section class="ml-story" aria-labelledby="ml-story-title">
-        <div class="ml-wrap ml-story__grid">
-          <figure class="ml-story__media">
-            <img src="${gallery[1] || p.image}" alt="Volta MAX Lite magnetic cable with its connector tips" loading="lazy" decoding="async">
-            <figcaption><span>Magnetic by design</span><b>Snap on. Pull free.</b></figcaption>
-          </figure>
-          <div class="ml-story__copy">
-            <p class="ml-eyebrow"><span></span> Less plugging in and out</p>
-            <h2 id="ml-story-title">Keep the tip.<br><em>Give your port a rest.</em></h2>
-            <p>Leave a magnetic tip fitted in each device. The cable connects at the tip, so everyday charging means less plugging and unplugging — and the cable lets go if it’s pulled.</p>
-            <a class="ml-text-link" href="#ml-tips">See the three connector tips ${arrow}</a>
+
+      <!-- 7. Customer reviews -->
+      <section class="vg-section vg-customer" id="ml-reviews" aria-labelledby="ml-reviews-title">
+        <div class="vg-section-inner">
+          <div class="vg-customer-intro">
+            ${eyebrow('From our community')}
+            <h2 id="ml-reviews-title">Customer reviews.</h2>
+            <p>Verified feedback from Volta MAX cable customers.</p>
+          </div>
+          <div class="vg-review-quotes">
+            ${reviews.map(r => `<blockquote class="vg-review-quote">“${r.text}”<footer>${r.name} <span>· ${r.date} · Verified review</span></footer></blockquote>`).join('')}
+          </div>
+          <a class="vg-review-source" href="${STORE}/pages/reviews" target="_blank" rel="noopener noreferrer">Read more Volta reviews ↗</a>
+        </div>
+      </section>
+
+      <!-- 8. Real people / in use -->
+      <section class="vg-section vg-video-stories" id="ml-in-use" aria-labelledby="ml-stories-title">
+        <div class="vg-section-inner">
+          <h2 id="ml-stories-title">Real people using Volta MAX Lite.</h2>
+          <div class="vg-video-stories__grid">
+            ${storyVideos.map(v => `<button type="button" class="vg-story-card vg-story-card--featured" data-ml-video="${v.id}"
+              aria-label="Play video: ${v.title}">
+              <span class="vg-story-card__media">
+                <img src="${T}${v.id}.jpg" alt="${v.title}" loading="lazy" decoding="async">
+                <span class="vg-story-card__play" aria-hidden="true">${playSVG}</span>
+              </span>
+              <span class="vg-story-card__copy">
+                <span class="vg-story-card__title">${v.title}</span>
+                <span class="vg-story-card__status">${v.status}</span>
+              </span>
+            </button>`).join('')}
           </div>
         </div>
       </section>
-      <section class="ml-in-use" id="ml-in-use" aria-labelledby="ml-in-use-title">
-        <div class="ml-wrap">
-          <div class="ml-in-use__head">
-            <div class="ml-section-heading">
-              <p class="ml-eyebrow"><span></span> In use</p>
-              <h2 id="ml-in-use-title">Made for the way <em>you charge.</em></h2>
+
+      <!-- 9. In the box / delivered -->
+      <section class="vg-section vg-road" aria-labelledby="ml-road-title">
+        <div class="vg-section-inner">
+          <div class="vg-road-heading">
+            <div>${eyebrow('What you get')}<h2 id="ml-road-title">In the box.<br><em>Ready to snap on.</em></h2>
+              <p>Everything that comes in every Volta MAX Lite set.</p>
             </div>
-            <p class="ml-in-use__lead">From the desk to the bedside table, one magnetic cable keeps your everyday devices topped up without swapping plugs.</p>
           </div>
-          <div class="ml-in-use__layout">
-            <figure class="ml-in-use__photo">
-              <img src="assets/img/about/volta-max-lite.webp" alt="Volta MAX Lite cable connecting a laptop, power bank and phone" loading="lazy" decoding="async">
-              <figcaption>Laptop, power bank and phone. One cable.</figcaption>
-            </figure>
-            <div class="ml-in-use__cards">
-              <article><span>01</span><div><h3>At the desk</h3><p>Keep the dual head connected to your laptop and phone for up to 100W combined output.</p></div></article>
-              <article><span>02</span><div><h3>By the bed</h3><p>Snap the cable on when it’s time to charge, then release it with a firm pull.</p></div></article>
-              <article><span>03</span><div><h3>In the bag</h3><p>Leave a magnetic tip in each device and carry one cable for the essentials.</p></div></article>
-            </div>
+          <div class="vg-road-grid">
+            <figure class="vg-road-photo"><img src="${A.cable}" alt="Volta MAX Lite magnetic cable" loading="lazy" decoding="async"><figcaption><b>Magnetic cable</b><span>Dual head or single head</span></figcaption></figure>
+            <figure class="vg-road-photo"><img src="${A.tipUsbc}" alt="USB-C magnetic tip for Volta MAX Lite" loading="lazy" decoding="async"><figcaption><b>Three magnetic tips</b><span>USB-C, Lightning and Micro USB</span></figcaption></figure>
+            <figure class="vg-road-photo"><img src="${A.adapter}" alt="USB-A adapter included with Volta MAX Lite" loading="lazy" decoding="async"><figcaption><b>USB-A adapter &amp; tip tool</b><span>Included in every set</span></figcaption></figure>
           </div>
         </div>
       </section>
-      <section class="ml-versions" id="ml-versions" aria-labelledby="ml-versions-title">
-        <div class="ml-wrap">
-          <div class="ml-section-heading">
-            <p class="ml-eyebrow"><span></span> Versions</p>
-            <h2 id="ml-versions-title">Three unique versions.<br><em>One easy connection.</em></h2>
-            <p>Pick the cable style that fits your devices. You can change your selection in the <a href="#ml-purchase">order panel</a> above.</p>
-          </div>
-          <div class="ml-version-grid">
-            <article class="ml-version-card">
-              <div class="ml-version-card__media">
-                <img src="${gallery[1] || p.image}" alt="Volta MAX Lite dual-head cable" loading="lazy" decoding="async">
-                <span class="ml-version-card__tag">Two devices</span>
-              </div>
-              <div class="ml-version-card__body"><span>DUAL HEAD</span><h3>Charge two devices</h3><p>Up to 100W combined output · 80g</p></div>
-            </article>
-            <article class="ml-version-card">
-              <div class="ml-version-card__media">
-                <img src="${gallery[0]}" alt="Volta MAX Lite single straight cable and magnetic tips" loading="lazy" decoding="async">
-                <span class="ml-version-card__tag">One device</span>
-              </div>
-              <div class="ml-version-card__body"><span>SINGLE STRAIGHT</span><h3>One device, full speed</h3><p>Up to 240W · 480Mbps data · 46g</p></div>
-            </article>
-            <article class="ml-version-card">
-              <div class="ml-version-card__media">
-                <img src="${gallery[2] || p.image}" alt="Volta MAX Lite single cable with a 90-degree elbow connector" loading="lazy" decoding="async">
-                <span class="ml-version-card__tag">Angled</span>
-              </div>
-              <div class="ml-version-card__body"><span>SINGLE 90° ELBOW</span><h3>A different angle</h3><p>A single-device cable with a 90° elbow connector.</p></div>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="ml-tips" id="ml-tips" aria-labelledby="ml-tips-title">
-        <div class="ml-wrap">
-          <div class="ml-section-heading">
-            <p class="ml-eyebrow"><span></span> Tips included</p>
-            <h2 id="ml-tips-title">USB-C, Lightning<br><em>and Micro USB.</em></h2>
-            <p>Every set comes with three magnetic tips, plus a USB-A adapter and tip tool, so the connectors you need stay close to your devices.</p>
-          </div>
-          <div class="ml-tip-grid">
-            <article><div class="ml-tip-media"><img src="${gallery[3] || p.image}" alt="USB-C tip for Volta MAX Lite" loading="lazy" decoding="async"></div><h3>USB-C</h3><p>For compatible USB-C devices.</p></article>
-            <article><div class="ml-tip-media"><img src="${gallery[4] || p.image}" alt="Lightning tip for Volta MAX Lite" loading="lazy" decoding="async"></div><h3>Lightning</h3><p>For compatible Lightning devices.</p></article>
-            <article><div class="ml-tip-media"><img src="${gallery[5] || p.image}" alt="Micro USB tip for Volta MAX Lite" loading="lazy" decoding="async"></div><h3>Micro USB</h3><p>For compatible Micro USB devices.</p></article>
-          </div>
-        </div>
-      </section>
-      <section class="ml-orange" aria-label="Designed to reduce everyday port wear">
-        <div class="ml-wrap ml-orange__inner">
-          <div>
-            <p class="ml-eyebrow"><span></span> A better everyday charging habit</p>
-            <h2>Connect at the tip.<br><em>Not at the port.</em></h2>
-          </div>
-          <div class="ml-orange__side">
-            <p>Keep the magnetic tip in your device and let the cable snap on when it’s time to charge. The cable lets go if it’s pulled.</p>
-            <a href="#ml-purchase">Find your MAX Lite setup ${arrow}</a>
-          </div>
-        </div>
-      </section>
-      <section class="ml-spec-band" aria-label="Volta MAX Lite key specifications">
-        <div class="ml-wrap ml-spec-band__grid">
-          <div><b>100W</b><span>dual-head combined</span></div>
-          <div><b>240W</b><span>single-head output</span></div>
-          <div><b>480Mbps</b><span>single straight data</span></div>
-          <div><b>80g</b><span>dual-head cable</span></div>
-        </div>
-      </section>
-      <section class="ml-final" aria-labelledby="ml-final-title">
-        <div class="ml-wrap">
-          <div class="ml-final__inner">
+
+      <!-- 10. Designed around real life -->
+      <section class="vg-section vg-engineering" aria-labelledby="ml-engineering-title">
+        <div class="vg-section-inner">
+          <div class="vg-engineering-heading">
             <div>
-              <p class="ml-eyebrow"><span></span> Your desk, bag and bedside</p>
-              <h2 id="ml-final-title">Choose your cable.<br><em>Keep charging simple.</em></h2>
-              <p>Choose a single set or pick the 3-set offer for your everyday charging spots.</p>
+              ${eyebrow('Considered design')}
+              <h2 id="ml-engineering-title">Designed around real life.<br><em>Not a spec sheet.</em></h2>
+              <p>A magnetic connection built for the ports you plug in every day — snap on when you need power, let go when the cable is pulled.</p>
             </div>
-            <a class="ml-button" href="#ml-purchase">Choose your setup ${arrow}</a>
+          </div>
+          <div class="vg-engineering-grid">
+            <figure class="vg-exploded"><img src="${A.cable}" alt="Volta MAX Lite dual-head magnetic cable with floating tips" loading="lazy" decoding="async"><figcaption>Volta MAX Lite</figcaption></figure>
+            <div class="vg-tech-list">
+              <article class="vg-tech-item"><span>01</span><div><h3>Magnetic snap-on</h3><p>Keep the tip in your device and snap the cable on in a moment.</p></div></article>
+              <article class="vg-tech-item"><span>02</span><div><h3>Pulls free safely</h3><p>The cable lets go if it’s pulled, helping reduce strain on your ports.</p></div></article>
+              <article class="vg-tech-item"><span>03</span><div><h3>Two ways to charge</h3><p>Dual head for two devices at once, or single head for one device at full speed.</p></div></article>
+              <article class="vg-tech-item"><span>04</span><div><h3>Every tip included</h3><p>USB-C, Lightning and Micro USB tips, a USB-A adapter and a tip tool in every set.</p></div></article>
+            </div>
+          </div>
+          <div class="vg-certifications">
+            <div class="vg-certifications__visual"><img src="${A.tipL}" alt="Magnetic connector tip for Volta MAX Lite" loading="lazy" decoding="async"></div>
+            <div class="vg-certifications__copy">
+              <span class="vg-certifications__eyebrow">Every tip in the box</span>
+              <h3>USB-C, Lightning and Micro USB.</h3>
+              <p>Every MAX Lite set includes all three magnetic tips, plus a USB-A adapter and a tip tool.</p>
+            </div>
           </div>
         </div>
       </section>
-      ${reviewsHTML}`;
+
+      <!-- 11. Versions / connections -->
+      <section class="vg-section vg-ports" aria-labelledby="ml-connections-title">
+        <div class="vg-section-inner vg-ports-grid">
+          <div class="vg-ports-art"><img src="${A.elbow}" alt="Volta MAX Lite single 90-degree elbow cable with magnetic tips" loading="lazy" decoding="async"></div>
+          <div class="vg-ports-copy">
+            ${eyebrow('Your version')}
+            <h2 id="ml-connections-title">Three versions.<br><em>One easy connection.</em></h2>
+            <p>Pick the cable style that fits your devices. You can change your selection in the <a href="#ml-purchase">setup panel above</a>.</p>
+            <ul class="vg-port-list" aria-label="Volta MAX Lite versions">
+              <li><div class="vg-port"><span class="vg-port__name">Dual head</span><b>100W</b><span class="vg-port__desc">Two devices at once · 80 g</span></div></li>
+              <li><div class="vg-port"><span class="vg-port__name">Single straight</span><b>240W</b><span class="vg-port__desc">One device · 480 Mbps data · 46 g</span></div></li>
+              <li><div class="vg-port"><span class="vg-port__name">Single 90° elbow</span><b>Angled</b><span class="vg-port__desc">A single-device cable with a 90° elbow connector</span></div></li>
+            </ul>
+            <p class="vg-combined"><b>3 tips</b><span>USB-C, Lightning and Micro USB included in every set</span></p>
+          </div>
+        </div>
+      </section>`;
 
     sections.querySelectorAll('[data-pdp-add]').forEach(btn => {
       if(btn.querySelector('[data-add-label]')) return;
@@ -262,31 +394,92 @@ const MaxLitePage = (() => {
     PDPComponents.bindVariants(sections, ctx);
     PDPComponents.bindPurchase(sections, ctx);
 
+    /* Interactive product gallery in the setup section, linked to version choice. */
+    const setupGallery = sections.querySelector('[data-ml-setup-gallery]');
+    if(setupGallery){
+      const stageImg = setupGallery.querySelector('[data-ml-stage-img]');
+      const stageVideo = setupGallery.querySelector('[data-ml-stage-video]');
+      const caption = setupGallery.querySelector('[data-ml-gallery-caption]');
+      const count = setupGallery.querySelector('[data-ml-gallery-count]');
+      const thumbs = [...setupGallery.querySelectorAll('[data-ml-gallery-item]')];
+      let current = 0;
+      const showSetupMedia = index => {
+        current = (index + setupMedia.length) % setupMedia.length;
+        const media = setupMedia[current];
+        if(media.type === 'video'){
+          stageImg.hidden = true;
+          stageVideo.hidden = false;
+          stageVideo.poster = media.poster;
+          stageVideo.src = media.src;
+          stageVideo.play().catch(() => {});
+        }else{
+          stageVideo.pause();
+          stageVideo.hidden = true;
+          stageVideo.removeAttribute('src');
+          stageImg.hidden = false;
+          stageImg.src = media.src;
+          stageImg.alt = 'Volta MAX Lite ' + media.label;
+        }
+        caption.textContent = media.caption;
+        count.textContent = String(current + 1).padStart(2,'0') + ' / ' + String(setupMedia.length).padStart(2,'0');
+        thumbs.forEach((btn, i) => {
+          const active = i === current;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      };
+      setupGallery.querySelector('[data-ml-gallery-prev]').addEventListener('click', () => showSetupMedia(current - 1));
+      setupGallery.querySelector('[data-ml-gallery-next]').addEventListener('click', () => showSetupMedia(current + 1));
+      thumbs.forEach((btn, i) => btn.addEventListener('click', () => showSetupMedia(i)));
+      sections.querySelectorAll('[data-opt="version"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = setupMedia.findIndex(m => m.version === btn.dataset.value);
+          if(idx >= 0) showSetupMedia(idx);
+        });
+      });
+    }
+
     const overlays = document.getElementById('pdp-overlays');
     overlays.innerHTML = PDPComponents.GalleryOverlays() + PDPComponents.MobileStickyPurchaseBar(ctx);
     PDPComponents.bindLightbox(overlays, ctx);
     PDPComponents.bindSticky(overlays, ctx);
 
-    document.getElementById('p-reviews-summary').innerHTML = '';
-    const liteFaqs = [
-      { q:'Can one cable charge two devices at once?', a:'Yes. Choose the Dual head version for two devices at once, with up to 100W combined output. The single-head versions connect to one device.', source:'Volta MAX Lite product specifications' },
-      { q:'Which connector tips come with a set?', a:'USB-C, Lightning and Micro USB magnetic tips are included in every set.', source:'Volta MAX Lite product specifications' },
-      { q:'What is the difference between the three versions?', a:'Choose Dual head for two devices, Single straight for one device, or Single 90° elbow for one device with an angled connector.', source:'Volta MAX Lite product options' },
-      { q:'How much power can it deliver?', a:'The Dual head version delivers up to 100W combined. The Single straight version supports up to 240W Power Delivery.', source:'Volta MAX Lite product specifications' },
-      { q:'What comes in the box?', a:'Each set includes a magnetic cable, USB-C, Lightning and Micro USB tips, a USB-A adapter and a tip tool.', source:'Volta MAX Lite product details' },
-      { q:'How does the magnetic connection help protect my device?', a:'The magnetic tip stays fitted in the port. The cable disconnects with a firm pull, helping reduce repeated plugging and unplugging.', source:'Volta Design System 2.0' }
-    ];
-    document.getElementById('accordion').innerHTML = PDPComponents.ProductTwoColumnFAQ(ctx, liteFaqs);
-    document.getElementById('related').innerHTML = PDPComponents.RelatedProducts(ctx);
+    sections.querySelectorAll('[data-ml-video]').forEach(btn => {
+      const v = storyVideos.find(item => item.id === btn.dataset.mlVideo);
+      if(!v) return;
+      btn.addEventListener('click', () => ctx.openMedia && ctx.openMedia({
+        src:V + v.id + '.mp4',
+        poster:T + v.id + '.jpg',
+        title:v.title,
+        kicker:'VOLTA MAX LITE IN USE'
+      }, btn));
+    });
 
+    /* Q&A lives in the setup section; hide the shared page-level widgets. */
+    document.getElementById('p-reviews-summary').innerHTML = '';
+    document.querySelector('.tm-section')?.remove();
     const faqBand = document.querySelector('.faq-band');
-    if(faqBand){
-      faqBand.id = 'ml-questions';
-      const hiddenHead = faqBand.querySelector('.faq-section-head h2');
-      if(hiddenHead) hiddenHead.removeAttribute('id');
-      const faqHead = faqBand.querySelector('.pdp-faq-two__head h2');
-      if(faqHead) faqHead.id = 'faq-title';
-    }
+    if(faqBand){ faqBand.hidden = true; faqBand.removeAttribute('id'); }
+    document.getElementById('accordion').innerHTML = '';
+    document.getElementById('pdp-detailed-reviews').innerHTML = '';
+    document.getElementById('related').replaceChildren();
+    document.querySelector('.pdp-related-section')?.setAttribute('hidden', '');
+
+    document.getElementById('pdp-closing').innerHTML = `<section class="vg-close" aria-labelledby="ml-close-title">
+      <div class="vg-close-inner">
+        <div class="vg-close-copy">
+          ${eyebrow('Your desk, bag and bedside')}
+          <h2 id="ml-close-title">For work, study and <em>everyday charging.</em></h2>
+          <p>Choose a single set or the 3-set offer — one for the desk, one for the bag, one for the bedside.</p>
+          <a class="vg-campaign-cta" href="#ml-purchase">Choose your setup <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="vg-close-visual">
+          <img src="${photo}" alt="Volta MAX Lite charging a laptop, power bank and phone" loading="lazy" decoding="async">
+          <figcaption>Laptop, power bank and phone. One cable.</figcaption>
+        </figure>
+      </div>
+    </section>`;
+
     ctx.refreshPrice();
   }
 
